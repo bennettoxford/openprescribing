@@ -16,7 +16,7 @@ packaging==26.4
     # via black
 pathspec==1.1.1
     # via black
-platformdirs==4.14.8
+platformdirs==4.14.9
     # via black
 pycodestyle==2.15.0
     # via flake8
