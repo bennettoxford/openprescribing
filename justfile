@@ -129,6 +129,15 @@ assets-clean:
     git clean --force -dX -- openprescribing/static
     rm --force --recursive openprescribing/assets
 
+# Download the latest version of the MatrixStore
+[group("Services")]
+matrixstore-download:
+    scripts/download_matrixstore.sh largeweb2.ebmdatalab.net /mnt/database/matrixstore
+
+# Set the live version of the MatrixStore
+[group("Services")]
+matrixstore-set-live *args: (manage "matrixstore_set_live" args)
+
 # Docker recipes
 # --------------------------------------------------------------------------------------
 
