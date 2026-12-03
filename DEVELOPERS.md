@@ -43,7 +43,7 @@ See [TESTING.md][] for more information.
 The "[Installing geospatial libraries][2]" page in the GeoDjango docs has instructions for installing them.
 Note that you need not install the other geospatial libraries mentioned on that page.
 If you install GDAL and GEOS with Homebrew on macOS,
-then you will need to add simlinks from the Homebrew library directory to the default library directory:
+then you will need to add symlinks from the Homebrew library directory to the default library directory:
 
 ```sh
 ln -s /opt/homebrew/lib/libgdal.dylib /usr/local/lib/libgdal.dylib
