@@ -5,6 +5,24 @@ then start by running `just`.
 Never heard of [Just][]?
 Then start by [installing it][1].
 
+## Quick start
+
+Clone the repository, install the system dependencies, and run:
+
+* `just devenv`
+* `just migrate`
+
+If you need a subset of the production database's tables
+and the latest version of the MatrixStore, then run:
+
+* `just db-load`
+* `just matrixstore-download`
+* `just matrixstore-set-live`
+
+But beware: the above will download several gigabytes of data.
+
+Finally, run `just run`.
+
 ## System dependencies
 
 Just aside,
@@ -25,7 +43,7 @@ See [TESTING.md][] for more information.
 The "[Installing geospatial libraries][2]" page in the GeoDjango docs has instructions for installing them.
 Note that you need not install the other geospatial libraries mentioned on that page.
 If you install GDAL and GEOS with Homebrew on macOS,
-then you will need to add simlinks from the Homebrew library directory to the default library directory:
+then you will need to add symlinks from the Homebrew library directory to the default library directory:
 
 ```sh
 ln -s /opt/homebrew/lib/libgdal.dylib /usr/local/lib/libgdal.dylib
