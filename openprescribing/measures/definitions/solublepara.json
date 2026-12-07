@@ -21,22 +21,18 @@
   "is_cost_based": false,
   "low_is_good": true,
   "numerator_type": "bnf_items",
-  "numerator_bnf_codes_filter": [
-    "0407010F0%AC # Co-Codamol Eff_Tab 8mg/500mg (brands and generic)",
-    "0407010F0%AF # Co-Codamol Eff_Tab 30mg/500mg (brands and generic)",
-    "0407010H0%AQ # Paracet_Tab Solb 500mg (brands and generic)"
+  "numerator_bnf_codes_query": [
+    "SELECT DISTINCT bnf_code ",
+    "FROM {measures}.vw__dmd_amps_vmps_with_formulation ",
+    "WHERE vtm in (777067000, 44102411000001107) ",
+    "AND LOWER(formulation) in ("effervescent tablet", "soluble tablet")"
   ],
   "denominator_type": "bnf_items",
-  "denominator_bnf_codes_filter": [
-    "0407010F0%AA # Co-Codamol_Tab 8mg/500mg (brands and generic)",
-    "0407010F0%AB # Co-Codamol_Cap 8mg/500mg (brands and generic)",
-    "0407010F0%AC # Co-Codamol Eff_Tab 8mg/500mg (brands and generic)",
-    "0407010F0%AD # Co-Codamol_Cap 30mg/500mg (brands and generic)",
-    "0407010F0%AF # Co-Codamol Eff_Tab 30mg/500mg (brands and generic)",
-    "0407010F0%AH # Co-Codamol_Tab 30mg/500mg (brands and generic)",
-    "0407010H0%AA # Paracet_Cap 500mg (brands and generic)",
-    "0407010H0%AM # Paracet_Tab 500mg (brands and generic)",
-    "0407010H0%AQ # Paracet_Tab Solb 500mg (brands and generic)"
+  "denominator_bnf_codes_query": [
+    "SELECT DISTINCT bnf_code ",
+    "FROM {measures}.vw__dmd_amps_vmps_with_formulation ",
+    "WHERE vtm in (777067000, 44102411000001107) ",
+    "AND LOWER(formulation) in ("effervescent tablet", "soluble tablet", "oral tablet", "oral capsule")"
   ],
   "date_reviewed": "2026-30-11",
   "next_review": "2028-30-11",
