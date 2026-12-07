@@ -80,7 +80,6 @@ def _normalise_org_type(q, is_exact, org_type):
     # If an org_type is supplied just use that (correcting the case for CCG and translating org types like sicbl to ccg)
     if org_type:
         return utils.translate_org_type(org_type)
-    
     # Otherwise we determine the default based on the behaviour of the old API
     if is_exact:
         if len(q) in [3, 5]:
