@@ -8,6 +8,7 @@ WITH vmps AS (
     id AS snomed_id,
     bnf_code,
     nm AS name,
+    vtm AS vtm,
     form.descr AS formulation
   FROM ebmdatalab.dmd.vmp
   INNER JOIN ebmdatalab.dmd.dform ON vmp.id = dform.vmp
@@ -24,6 +25,7 @@ amps AS (
     id AS snomed_id,
     amp.bnf_code,
     amp.descr AS name,
+    vmps.vtm AS vtm,
     formulation
   FROM ebmdatalab.dmd.amp
   INNER JOIN vmps ON amp.vmp = vmps.vpid
@@ -45,6 +47,7 @@ SELECT
   all_objs.bnf_code,
   all_objs.name AS dmd_name,
   presentation.name AS bnf_name,
+  all_objs.vtm AS vtm,
   formulation
 FROM all_objs
 INNER JOIN ebmdatalab.hscic.presentation
