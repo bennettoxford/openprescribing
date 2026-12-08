@@ -19,12 +19,13 @@
   "low_is_good": true,
   "numerator_type": "bnf_cost",
   "numerator_bnf_codes_filter": [
+    "0913101A0 # Powder extensively hydrolysed formula (0913101)",
+    "0913101B0 # Powder extensively hydrolysed formula rice based (0913101)",
 		"0913107A0 # Powder amino acid formula (0913107)",
 		"0913131A0 # Powder amino acid formula (0913131)",
 		"0913131B0 # Powder amino acid semi solid  (0913131)",
 		"0913355A0 # Powder discontinued amino acid formula (0913355)",
 		"0913361A0 # Powder discontinued amino acid formula (0913361)",
-		"0913101A0 # Powder extensively hydrolysed formula (0913101)",
 		"0913132A0 # Powder extensively hydrolysed formula (0913132)",
 		"0913351A0 # Powder discontinued extensively hydrolysed formula (0913351)"
   ],
