@@ -10,9 +10,9 @@ WITH vmps AS (
     nm AS name,
     vtm AS vtm,
     form.descr AS formulation
-  FROM ebmdatalab.dmd.vmp
-  INNER JOIN ebmdatalab.dmd.dform ON vmp.id = dform.vmp
-  INNER JOIN ebmdatalab.dmd.form ON dform.form = form.cd
+  FROM {project}.{dmd}.vmp
+  INNER JOIN {project}.{dmd}.dform ON vmp.id = dform.vmp
+  INNER JOIN {project}.{dmd}.form ON dform.form = form.cd
 
 ),
 
@@ -27,7 +27,7 @@ amps AS (
     amp.descr AS name,
     vmps.vtm AS vtm,
     formulation
-  FROM ebmdatalab.dmd.amp
+  FROM {project}.{dmd}.amp
   INNER JOIN vmps ON amp.vmp = vmps.vpid
   WHERE vmp in (SELECT vpid FROM vmps) AND amp.bnf_code IS NOT NULL
 ),
@@ -50,6 +50,6 @@ SELECT
   all_objs.vtm AS vtm,
   formulation
 FROM all_objs
-INNER JOIN ebmdatalab.hscic.presentation
+INNER JOIN {project}.{hscic}.presentation
   ON all_objs.bnf_code = presentation.bnf_code
 ORDER BY bnf_code, order_key
