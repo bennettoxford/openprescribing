@@ -30,11 +30,21 @@
     "0802020G0 # Ciclosporin (Systemic) (brand and generic)",
     "0802020T0 # Tacrolimus (Systemic) (brand and generic)"
   ],
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-12",
-  "next_review": "2026-02-12",
+  "date_reviewed": "2026-12-08",
+  "next_review": "2028-12-08",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2016-02-12",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    },
+    {
+      "date": "2026-12-08",
+      "description": "Measure reviewed - no change needed.",
+      "action_by": "christopher.wood@phc.ox.ac.uk"
+    }
+  ],
 }
