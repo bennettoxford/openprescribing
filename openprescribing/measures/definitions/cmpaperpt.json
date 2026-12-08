@@ -52,5 +52,9 @@
       "action_by": "christopher.wood@phc.ox.ac.uk",
       "checked_by": "TBC"
     }
+  ],
+  "design_notes": [
+    "Products within BNF section 0913 (Oral nutrition) were reviewed to identify formula indicated specifically or primarily for cow's milk protein allergy (CMPA). ",
+    "Where necessary, indications were cross-checked against Part XV (Borderline Substances) of the Drug Tariff."
   ]
 }
