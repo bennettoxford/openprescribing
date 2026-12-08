@@ -49,8 +49,8 @@
   "(p.bnf_code NOT LIKE '0301011R0%' --Salbutamol \n",
   "AND ",
   "p.bnf_code NOT IN (\n",
-  "--'0302000C0BPABBF', --Clenil Modulite 100micrograms/dose inhaler WAITING ON PROPELLANT CHANGE LIKELY 2026-11 \n",
-  "--'0302000C0BPACBV',  --Clenil Modulite 200micrograms/dose inhaler  WAITING ON PROPELLANT CHANGE LIKELY 2026-11 \n",
+  "'0302000C0BPABBF', --Clenil Modulite 100micrograms/dose inhaler \n",
+  "'0302000C0BPACBV',  --Clenil Modulite 200micrograms/dose inhaler \n",
   "'0302000Y0BBAAAA', --Trixeo Aerosphere 5micrograms/dose / 7.2micrograms/dose / 160micrograms/dose pressurised inhaler (AMP level) \n",
   "'0302000Y0AAAAAA' --Generic Trixeo (VMP level) \n",
   ")",
@@ -60,8 +60,8 @@
   "numerator_bnf_codes_query": [
   "SELECT DISTINCT bnf_code FROM measures.vw__dmd_objs_with_form_route WHERE form_route = 'pressurizedinhalation.inhalation' AND (bnf_code LIKE '03%' AND (bnf_code NOT LIKE '0301011R0%' AND ",
   "bnf_code NOT IN (\n",
-  "--'0302000C0BPABBF', --Clenil Modulite 100micrograms/dose inhaler WAITING ON PROPELLANT CHANGE LIKELY 2026-11 \n",
-  "--'0302000C0BPACBV',  --Clenil Modulite 200micrograms/dose inhaler  WAITING ON PROPELLANT CHANGE LIKELY 2026-11 \n",
+  "'0302000C0BPABBF', --Clenil Modulite 100micrograms/dose inhaler \n",
+  "'0302000C0BPACBV',  --Clenil Modulite 200micrograms/dose inhaler \n",
   "'0302000Y0BBAAAA', --Trixeo Aerosphere 5micrograms/dose / 7.2micrograms/dose / 160micrograms/dose pressurised inhaler (AMP level) \n",
   "'0302000Y0AAAAAA' --Generic Trixeo (VMP level) \n",
   ")",
@@ -84,8 +84,8 @@
   "p.bnf_code NOT LIKE '0301011R0%' --Salbutamol \n",
   ")"
   ],
-  "date_reviewed": "2026-10-26",
-  "next_review": "2027-10-26",
+  "date_reviewed": "2026-12-08",
+  "next_review": "2027-12-08",
   "measure_complexity": "medium",
   "measure_type": "dmd",
   "radar_exclude": false,
@@ -101,12 +101,21 @@
       "description": "Updated to exclude inhalers with newer lower GWP propellants from the numerator.",
       "action_by": "richard.croker@phc.ox.ac.uk",
       "checked_by": "christopher.wood@phc.ox.ac.uk"
+    },
+      {
+      "date": "2026-12-08",
+      "description": "Updated to exclude Clenil 100 an 200 from the numerator as propellant HFA-152a now in use.",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
     }
   ],
   "design_notes": [
   "This measure uses vw__dmd_objs_with_form_route, which collates BNF codes at VMP, VMPP, AMP and AMPP level into a single view, along with a formulation route (e.g. oral.tablet).  This allows us to easily filter for numerator ('pressurizedinhalation.inhalation') ",
   "and denominator ('pressurizedinhalation.inhalation', 'powderinhalation.inhalation', 'inhalationsolution.inhalation'). ",
   "Note: We have to manually curate MDIs with the newer propellants, as the dm+d currently doesn't not contain excipients, and we haven't yet found a workable alternative solution.  This may be a suitable consideration during a review.",
+  "The following links search the emc website for SPCs containing the newer propellants, which can be used to identify further inhalers to exclude from the numerator:",
+  "HFA-1234ze(E) https://www.medicines.org.uk/emc/search?meta=false&type=sbs&sections=c%5B6_1,HFO-1234%5D&advanced=True",
+  "HFA-152a https://www.medicines.org.uk/emc/search?meta=false&type=sbs&sections=c%5B6_1,HFA-152%5D&advanced=True",
   "Also note: there may be multiple form_route for each presentation, hence the use of DISTINCT bnf_code, to ensure we don't get multiple counts, leading to incorrect values."
   ]
 }
