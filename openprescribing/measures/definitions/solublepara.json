@@ -6,7 +6,7 @@
   "denominator_short": "All paracetamol and co-codamol tabs and caps",
   "y_label": "Percentage of paracetamol and co-codamol tablets/capsules prescribed as soluble form",
   "why_it_matters": [
-    "Soluble and effervescent preparations of analgesics contain <a href='https://www.sps.nhs.uk/articles/sodium-content-of-cold-and-flu-preparations-and-painkillers/'>",
+    "Soluble and effervescent preparations of analgesics contain <a href='https://sps.nhs.uk/articles/assessing-the-clinical-impact-of-sodium-content-in-medicines/#:~:text=high%20sodium%20content'>",
     "high sodium content.</a> 8 soluble paracetamol per day will exceed the recommended sodium intake for an adult of 2.4g (6g salt). ",
     "In addition, these products are considerably more expensive than standard tablets or capsules. ",
     "Therefore, ideally they should only be recommended in patients with genuine swallowing difficulties."
@@ -21,28 +21,39 @@
   "is_cost_based": false,
   "low_is_good": true,
   "numerator_type": "bnf_items",
-  "numerator_bnf_codes_filter": [
-    "0407010F0%AC # Co-Codamol Eff_Tab 8mg/500mg (brands and generic)",
-    "0407010F0%AF # Co-Codamol Eff_Tab 30mg/500mg (brands and generic)",
-    "0407010H0%AQ # Paracet_Tab Solb 500mg (brands and generic)"
+  "numerator_bnf_codes_query": [
+    "SELECT DISTINCT bnf_code ",
+    "FROM {measures}.vw__dmd_amps_vmps_with_formulation ",
+    "WHERE vtm in (777067000, 44102411000001107) ",
+    "AND LOWER(formulation) in ('effervescent tablet', 'soluble tablet')"
   ],
   "denominator_type": "bnf_items",
-  "denominator_bnf_codes_filter": [
-    "0407010F0%AA # Co-Codamol_Tab 8mg/500mg (brands and generic)",
-    "0407010F0%AB # Co-Codamol_Cap 8mg/500mg (brands and generic)",
-    "0407010F0%AC # Co-Codamol Eff_Tab 8mg/500mg (brands and generic)",
-    "0407010F0%AD # Co-Codamol_Cap 30mg/500mg (brands and generic)",
-    "0407010F0%AF # Co-Codamol Eff_Tab 30mg/500mg (brands and generic)",
-    "0407010F0%AH # Co-Codamol_Tab 30mg/500mg (brands and generic)",
-    "0407010H0%AA # Paracet_Cap 500mg (brands and generic)",
-    "0407010H0%AM # Paracet_Tab 500mg (brands and generic)",
-    "0407010H0%AQ # Paracet_Tab Solb 500mg (brands and generic)"
+  "denominator_bnf_codes_query": [
+    "SELECT DISTINCT bnf_code ",
+    "FROM {measures}.vw__dmd_amps_vmps_with_formulation ",
+    "WHERE vtm in (777067000, 44102411000001107) ",
+    "AND LOWER(formulation) in ('effervescent tablet', 'soluble tablet', 'oral tablet', 'oral capsule')"
   ],
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-12",
-  "next_review": "2026-02-12",
+  "date_reviewed": "2026-30-11",
+  "next_review": "2028-30-11",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+      {
+   "date": "2024-18-01",
+   "description": "Created measure.",
+   "action_by": "richard.croker@phc.ox.ac.uk",
+   "checked_by": "andrew.brown@phc.ox.ac.uk"
+   },
+   {
+     "date": "2026-11-30",
+     "description": "Measure reviewed. Link to SPS website updated. No other changes made.",
+     "action_by": "caroline.acuda@phc.ox.ac.uk",
+     "checked_by": "richard.croker@phc.ox.ac.uk"
+   }
+ ],
+ "design_notes": [
+ "This measure uses bnf codes. The vw__dmd_objs_with_form_route view, which collates BNF codes at VMP, VMPP, AMP and AMPP level into a single view, along with formulation and route information is not suitable for this measure because it groups soluble and effervescent tablets together with liquid formulations.') "
+ ]
 }
