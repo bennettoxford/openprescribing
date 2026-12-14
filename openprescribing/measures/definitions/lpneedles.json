@@ -4,6 +4,7 @@
   "description": "Cost of higher cost (≥£5 per 100 needles) insulin pen needles per 1000 patients",
   "numerator_short": "Higher cost pen needles cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Higher cost pen needles cost (£) per 1000 patients",
   "why_it_matters": [
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#needles-for-pre-filled-and-reusable-insulin-pens-2019' target='_blank'>",
     "NHS England guidance states</a>:</p>",
@@ -17,14 +18,8 @@
     "<p>For patients currently using longer pen needle lengths (8mm, 12mm), changing to a shorter length (6mm or less) is advised, but only after discussion with a healthcare professional to ",
     "ensure they receive advice on the correct injection technique.</p>",
     "<p>For patients who cannot self-administer, it may be appropriate for the healthcare professional to use a safety needle; however, this would not need to be supplied on prescription.</p></i>",
-    "<p>NHS England recommend that GPs:",
-    "<ul>",
-    "<li>Do not initiate.</li>",
-    "<li>Deprescribe in patients currently prescribed this medicine.</li>",
-    "<li>Prescribe only if no other item or intervention is clinically appropriate.</li>",
-    "<li>Prescribe only if no other item or intervention is available.</li>",
-    "<li>Prescribe only if for a named indication in this guidance.</li>",
-    "</ul>"
+    "<p><b>For guidance on when prescribing may be appropriate in some exceptional circumstances, please see the ",
+    "<a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#items-where-prescribing-may-be-appropriate-in-some-exceptional-circumstances' target='_blank'>full NHS England guidance document.</a></b>"
   ],
     "tags": [
     "cost",
@@ -60,9 +55,27 @@
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
   "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2023-09-18",
-  "next_review": "2025-09-18",
+  "date_reviewed": "2026-10-21",
+  "next_review": "2028-10-21",
   "measure_complexity": "medium",
   "measure_type": "custom",
-  "radar_exclude": false
-}
+  "radar_exclude": false,
+  "design_notes": [
+  	"median_price_per_unit calculates the median NIC (not actual cost) for each presentation on a monthly basis. This is highly likely to reflect the true list price at the time of dispensing, ",
+  	"which allows us to easily work out whether the price per unit is above or below threshold. dm+d data is not monthly, and doesn't show more than one historic change, which is why we don't use this."
+	],
+  "change_log": [
+	  {
+	"date": "2023-08-22",
+	"description": "Created measure.",
+	"action_by": "richard.croker@phc.ox.ac.uk",
+	"checked_by": "christopher.wood@phc.ox.ac.uk"
+  },
+	{
+	  "date": "2026-10-21",
+	  "description": "Checked measure, including URLs and guidance.",
+	  "action_by": "caroline.acuda@phc.ox.ac.uk",
+	  "checked_by": "richard.croker@phc.ox.ac.uk"
+	  }
+	]
+  }

@@ -26,7 +26,7 @@ def nhs_abbreviations(word, **kwargs):
         "st",
     ]:
         return word.upper()
-    elif word.lower() in ["dr", "st"]:
+    elif word.lower() in ["dr", "st", "ptnrs"]:
         return word.title()
     elif word.upper() in (
         "NHS",
@@ -42,7 +42,7 @@ def nhs_abbreviations(word, **kwargs):
         return word.upper()
     elif "&" in word:
         return word.upper()
-    elif (word.lower() not in ["ptnrs", "by", "ccgs"]) and (
+    elif (word.lower() not in ["by", "ccgs"]) and (
         not re.match(r".*[aeiou]{1}", word.lower())
     ):
         return word.upper()
@@ -147,8 +147,7 @@ def constraint_and_index_reconstructor(table_name):
                 # UNIQUE constraints actuall create indexes, so
                 # we mustn't attempt to handle them twice
                 indexes[name] = definition
-        cursor.execute(
-            """
+        cursor.execute("""
             SELECT
               i.relname AS index_for_cluster
             FROM
@@ -160,9 +159,7 @@ def constraint_and_index_reconstructor(table_name):
             WHERE
               idx.indisclustered
               AND idx.indrelid::regclass = '%s'::regclass;
-        """
-            % table_name
-        )
+        """ % table_name)
         row = cursor.fetchone()
         if row:
             cluster = row[0]

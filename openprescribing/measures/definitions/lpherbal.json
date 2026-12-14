@@ -4,6 +4,7 @@
   "description": "Cost of herbal medicines per 1000 patients",
   "numerator_short": "Herbal medicines cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Herbal medicines cost (£) per 1000 patients",
   "why_it_matters": [
 
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#herbal-treatments-and-other-natural-products-updated-2023' target='_blank'>",
@@ -56,9 +57,9 @@
   ],
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "",
-  "date_reviewed": "2023-11-20",
-  "next_review": "2024-11-20",
+  "checked_by": "andrew.brown@phc.ox.ac.uk",
+  "date_reviewed": "2024-08-06",
+  "next_review": "2025-08-06",
   "measure_complexity": "medium",
   "measure_type": "dmd",
   "radar_exclude": false

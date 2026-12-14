@@ -11,7 +11,8 @@ logger = logging.getLogger(__name__)
 
 
 def _load_json(name):
-    return open("%s/%s.json" % (FIXTURES_BASE, name), "r").read()
+    with open("%s/%s.json" % (FIXTURES_BASE, name), "r") as f:
+        return f.read()
 
 
 class MockApiRequestHandler(BaseHTTPRequestHandler):
@@ -30,13 +31,13 @@ class MockApiRequestHandler(BaseHTTPRequestHandler):
         o = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(o.query)
         data = {}
-        if "/spending_by_org" in o.path and "ccg" in q.get("org_type"):
+        if "/spending_by_org" in o.path and "ccg" in q.get("org_type", ""):
             code = q.get("code")[0]
             if code == "2.12":
                 data = _load_json("spending_by_ccg_denom")
             elif code == "0212000AA":
                 data = _load_json("spending_by_ccg_num")
-        if "/spending_by_org" in o.path and "practice" in q.get("org_type"):
+        if "/spending_by_org" in o.path and "practice" in q.get("org_type", ""):
             # for SmallListTest
             data = (
                 '[{"items":9000000.0,"actual_cost":1026.22,"setting":4,'
@@ -114,7 +115,7 @@ class MockApiServer(object):
     def start(self):
         mock_server = HTTPServer(("0.0.0.0", self.port), MockApiRequestHandler)
         self.mock_server_thread = Thread(target=mock_server.serve_forever)
-        self.mock_server_thread.setDaemon(True)
+        self.mock_server_thread.daemon = True
         self.mock_server_thread.start()
         logger.info("Started mock API server on port %s" % self.port)
 

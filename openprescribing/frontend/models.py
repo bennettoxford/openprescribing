@@ -4,6 +4,7 @@ import uuid
 
 from anymail.signals import EventType
 from common.utils import nhs_titlecase
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.contrib.gis.db import models
 from django.contrib.postgres.fields import ArrayField
@@ -67,6 +68,8 @@ class RegionalTeam(models.Model):
 
     objects = RegionalTeamManager()
 
+    HUMAN_NAME = "Regional Team"
+
     def __str__(self):
         return self.name
 
@@ -88,9 +91,11 @@ class RegionalTeam(models.Model):
 
 
 class STP(models.Model):
-    code = models.CharField(max_length=3, primary_key=True)
+    code = models.CharField(max_length=5, primary_key=True)
     name = models.CharField(max_length=200, null=True, blank=True)
     ons_code = models.CharField(max_length=9, null=True, blank=True)
+
+    HUMAN_NAME = "ICB"
 
     def __str__(self):
         return self.name
@@ -121,6 +126,11 @@ class PCN(models.Model):
     name = models.CharField(max_length=200, null=True, blank=True)
 
     objects = PCNManager()
+
+    HUMAN_NAME = "PCN"
+
+    class Meta:
+        ordering = ["name"]
 
     def __str__(self):
         return self.name
@@ -167,6 +177,8 @@ class PCT(models.Model):
     close_date = models.DateField(null=True, blank=True)
     address = models.CharField(max_length=400, null=True, blank=True)
     postcode = models.CharField(max_length=10, null=True, blank=True)
+
+    HUMAN_NAME = "SICBL"
 
     def __str__(self):
         return self.name or ""
@@ -223,17 +235,20 @@ class Practice(models.Model):
         (25, "Prison"),
     )
 
+    STATUS_UNKNOWN = "U"
+    STATUS_ACTIVE = "A"
     STATUS_RETIRED = "B"
     STATUS_CLOSED = "C"
     STATUS_DORMANT = "D"
+    STATUS_PROPOSED = "P"
 
     STATUS_SETTINGS = (
-        ("U", "Unknown"),
-        ("A", "Active"),
+        (STATUS_UNKNOWN, "Unknown"),
+        (STATUS_ACTIVE, "Active"),
         (STATUS_RETIRED, "Retired"),
         (STATUS_CLOSED, "Closed"),
         (STATUS_DORMANT, "Dormant"),
-        ("P", "Proposed"),
+        (STATUS_PROPOSED, "Proposed"),
     )
     ccg = models.ForeignKey(PCT, null=True, blank=True, on_delete=models.PROTECT)
     pcn = models.ForeignKey(PCN, null=True, blank=True, on_delete=models.PROTECT)
@@ -256,6 +271,8 @@ class Practice(models.Model):
         max_length=1, choices=STATUS_SETTINGS, null=True, blank=True
     )
     ccg_change_reason = models.TextField(null=True, blank=True)
+
+    HUMAN_NAME = "Practice"
 
     def __str__(self):
         return self.name
@@ -594,6 +611,15 @@ class Prescription(models.Model):
 
 
 class Measure(models.Model):
+    class Manager(models.Manager):
+        def preview(self):
+            return self.filter(id__startswith=settings.MEASURE_PREVIEW_PREFIX)
+
+        def non_preview(self):
+            return self.exclude(id__startswith=settings.MEASURE_PREVIEW_PREFIX)
+
+    objects = Manager()
+
     # Some of these fields are documented in
     # https://github.com/ebmdatalab/openprescribing/wiki/Measure-definitions
 
@@ -613,6 +639,7 @@ class Measure(models.Model):
         ),
     )
     include_in_alerts = models.BooleanField(default=True)
+    radar_exclude = models.BooleanField(default=True)
     url = models.URLField(null=True, blank=True)
     is_percentage = models.BooleanField(null=True)
     is_cost_based = models.BooleanField(null=True)
@@ -845,6 +872,18 @@ class OrgBookmark(models.Model):
         else:
             return "all_england"
 
+    def get_org(self):
+        if self.pct is not None and self.practice is None:
+            return self.pct
+        elif self.practice is not None:
+            return self.practice
+        elif self.pcn is not None:
+            return self.pcn
+        elif self.stp is not None:
+            return self.stp
+        else:
+            return None
+
     def topic(self):
         """Sentence snippet describing the bookmark"""
         return "prescribing in %s" % self.name
@@ -862,14 +901,28 @@ class NCSOConcessionBookmark(models.Model):
     practice = models.ForeignKey(
         Practice, null=True, blank=True, on_delete=models.PROTECT
     )
+    pcn = models.ForeignKey(PCN, null=True, blank=True, on_delete=models.PROTECT)
+    stp = models.ForeignKey(STP, null=True, blank=True, on_delete=models.PROTECT)
+    regional_team = models.ForeignKey(
+        RegionalTeam, null=True, blank=True, on_delete=models.PROTECT
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     @property
     def entity(self):
+        return self.get_org()
+
+    def get_org(self):
         if self.pct is not None:
             return self.pct
         elif self.practice is not None:
             return self.practice
+        elif self.pcn is not None:
+            return self.pcn
+        elif self.stp is not None:
+            return self.stp
+        elif self.regional_team is not None:
+            return self.regional_team
         else:
             # This is for all England
             return None
@@ -880,6 +933,12 @@ class NCSOConcessionBookmark(models.Model):
             return "CCG"
         elif self.practice is not None:
             return "practice"
+        elif self.pcn is not None:
+            return "pcn"
+        elif self.stp is not None:
+            return "stp"
+        elif self.regional_team is not None:
+            return "regional_team"
         else:
             return "all_england"
 
@@ -901,6 +960,15 @@ class NCSOConcessionBookmark(models.Model):
         elif self.entity_type == "practice":
             kwargs = {"entity_code": self.entity.code}
             return reverse("spending_for_one_practice", kwargs=kwargs)
+        elif self.entity_type == "pcn":
+            kwargs = {"entity_code": self.entity.code}
+            return reverse("spending_for_one_pcn", kwargs=kwargs)
+        elif self.entity_type == "stp":
+            kwargs = {"entity_code": self.entity.code}
+            return reverse("spending_for_one_stp", kwargs=kwargs)
+        elif self.entity_type == "regional_team":
+            kwargs = {"entity_code": self.entity.code}
+            return reverse("spending_for_one_regional_team", kwargs=kwargs)
         else:
             return reverse("spending_for_all_england")
 
@@ -1032,6 +1100,7 @@ class TariffPrice(models.Model):
     vmpp = models.ForeignKey("dmd.VMPP", on_delete=models.DO_NOTHING)
     # 1: Category A
     # 3: Category C
+    # 15: Category H
     # 11: Category M
     tariff_category = models.ForeignKey(
         "dmd.DtPaymentCategory", on_delete=models.DO_NOTHING

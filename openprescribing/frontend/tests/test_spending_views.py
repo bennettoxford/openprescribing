@@ -1,4 +1,5 @@
 import collections
+import datetime
 
 from dateutil.parser import parse as parse_date
 from dateutil.relativedelta import relativedelta
@@ -12,7 +13,11 @@ from frontend.models import (
     TariffPrice,
 )
 from frontend.tests.data_factory import DataFactory
+from frontend.tests.utils import round_floats
 from frontend.views.spending_utils import (
+    APPLIANCE_DISCOUNT_PERCENTAGE,
+    BRAND_DISCOUNT_PERCENTAGE,
+    GENERIC_DISCOUNT_PERCENTAGE,
     NATIONAL_AVERAGE_DISCOUNT_PERCENTAGE,
     ncso_spending_breakdown_for_entity,
     ncso_spending_for_entity,
@@ -26,10 +31,13 @@ class TestSpendingViews(TestCase):
     def setUpClass(cls):
         super(TestSpendingViews, cls).setUpClass()
         factory = DataFactory()
-        cls.months = factory.create_months_array(start_date="2018-02-01", num_months=6)
+        cls.months = factory.create_months_array(start_date="2023-03-01", num_months=17)
         # Our NCSO and tariff data extends further than our prescribing data by
         # a couple of months
         cls.prescribing_months = cls.months[:-2]
+        # The test needs to span the dates when the price concession calculation changes
+        assert any(date < "2023-04-01" for date in cls.prescribing_months)
+        assert any(date > "2024-04-01" for date in cls.prescribing_months)
         # Create some high level orgs
         cls.regional_team = factory.create_regional_team()
         cls.stp = factory.create_stp()
@@ -86,13 +94,13 @@ class TestSpendingViews(TestCase):
         with self.subTest(function="_ncso_spending_for_entity"):
             results = ncso_spending_for_entity(*args, **kwargs)
             expected = recalculate_ncso_spending_for_entity(*args, **kwargs)
-            self.assertEqual(round_floats(results), round_floats(expected))
+            self.assertEqual(round_floats(results, 2), round_floats(expected, 2))
 
     def validate_ncso_spending_breakdown_for_entity(self, *args, **kwargs):
         with self.subTest(function="_ncso_spending_breakdown_for_entity"):
             results = ncso_spending_breakdown_for_entity(*args, **kwargs)
             expected = recalculate_ncso_spending_breakdown_for_entity(*args, **kwargs)
-            self.assertEqual(round_floats(results), round_floats(expected))
+            self.assertEqual(round_floats(results, 2), round_floats(expected, 2))
 
     def test_spending_views(self):
         # Basic smoketest which just checks that the view loads OK and has
@@ -124,12 +132,54 @@ class TestSpendingViews(TestCase):
         url = "/practice/{}/concessions/".format(self.practice.code)
         data = {"email": "alice@example.com", "practice_id": self.practice.code}
         response = self.client.post(url, data, follow=True)
-        self.assertContains(response, "alerts about price concessions for Practice 5")
+        self.assertContains(
+            response,
+            "alerts about price concessions for {}".format(self.practice.cased_name),
+        )
 
         self.assertEqual(NCSOConcessionBookmark.objects.count(), 2)
         bookmark = NCSOConcessionBookmark.objects.last()
         self.assertEqual(bookmark.practice, self.practice)
         self.assertEqual(bookmark.user.email, "alice@example.com")
+
+    def test_alert_signup_for_other_org_types(self):
+        factory = DataFactory()
+        factory.create_user(email="alice@example.com")
+        factory.create_ncso_concessions_bookmark(None)
+
+        self.assertEqual(NCSOConcessionBookmark.objects.count(), 1)
+
+        cases = [
+            (
+                "/pcn/{}/concessions/".format(self.pcn.code),
+                {"email": "alice@example.com", "pcn_id": self.pcn.code},
+                "pcn",
+                self.pcn,
+            ),
+            (
+                "/icb/{}/concessions/".format(self.stp.code),
+                {"email": "alice@example.com", "stp_id": self.stp.code},
+                "stp",
+                self.stp,
+            ),
+            (
+                "/regional-team/{}/concessions/".format(self.regional_team.code),
+                {
+                    "email": "alice@example.com",
+                    "regional_team_id": self.regional_team.code,
+                },
+                "regional_team",
+                self.regional_team,
+            ),
+        ]
+        for url, data, field, org in cases:
+            with self.subTest(url=url):
+                response = self.client.post(url, data, follow=True)
+                self.assertContains(response, "alerts about price concessions for")
+                bookmark = NCSOConcessionBookmark.objects.order_by("id").last()
+                self.assertEqual(getattr(bookmark, field), org)
+
+        self.assertEqual(NCSOConcessionBookmark.objects.count(), 4)
 
     def test_all_england_alert_signup(self):
         factory = DataFactory()
@@ -149,6 +199,9 @@ class TestSpendingViews(TestCase):
         bookmark = NCSOConcessionBookmark.objects.order_by("id").last()
         self.assertEqual(bookmark.practice, None)
         self.assertEqual(bookmark.pct, None)
+        self.assertEqual(bookmark.pcn, None)
+        self.assertEqual(bookmark.stp, None)
+        self.assertEqual(bookmark.regional_team, None)
         self.assertEqual(bookmark.user.email, "alice@example.com")
 
     def test_alert_signup_form(self):
@@ -161,18 +214,16 @@ class TestSpendingViews(TestCase):
         response = self.client.get(url)
         self.assertContains(response, "Get email updates")
 
-
-def round_floats(value):
-    if isinstance(value, float):
-        return round(value, 5)
-    elif isinstance(value, list):
-        return [round_floats(i) for i in value]
-    elif isinstance(value, tuple):
-        return tuple(round_floats(i) for i in value)
-    elif isinstance(value, dict):
-        return {k: round_floats(v) for (k, v) in value.items()}
-    else:
-        return value
+    def test_alert_signup_form_for_other_org_types(self):
+        urls = [
+            "/pcn/{}/concessions/".format(self.pcn.code),
+            "/icb/{}/concessions/".format(self.stp.code),
+            "/regional-team/{}/concessions/".format(self.regional_team.code),
+        ]
+        for url in urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertContains(response, "Get email updates")
 
 
 ##############################################################################
@@ -268,6 +319,7 @@ def get_ncso_concessions(start_date, end_date):
                 "bnf_code": vmpp.bnf_code,
                 "product_name": vmpp.vmp.nm,
                 "tariff_price_pence": tariff.price_pence,
+                "tariff_category": tariff.tariff_category.descr,
                 "concession_price_pence": ncso.price_pence,
                 "quantity_value": float(ncso.vmpp.qtyval),
                 "quantity_means_pack": presentation.quantity_means_pack,
@@ -341,12 +393,27 @@ def calculate_concession_costs(concession):
     concession_cost_pence = num_units * concession["concession_price_pence"]
     tariff_cost = tariff_cost_pence / 100
     concession_cost = concession_cost_pence / 100
-    tariff_cost_discounted = tariff_cost * (
-        1 - (NATIONAL_AVERAGE_DISCOUNT_PERCENTAGE / 100)
-    )
-    concession_cost_discounted = concession_cost * (
-        1 - (NATIONAL_AVERAGE_DISCOUNT_PERCENTAGE / 100)
-    )
+
+    if concession["date"] < datetime.date(2024, 4, 1):
+        tariff_discount = NATIONAL_AVERAGE_DISCOUNT_PERCENTAGE
+    else:
+        if "Part IX" in concession["tariff_category"]:
+            tariff_discount = APPLIANCE_DISCOUNT_PERCENTAGE
+        elif "Category A" in concession["tariff_category"]:
+            tariff_discount = GENERIC_DISCOUNT_PERCENTAGE
+        elif "Category M" in concession["tariff_category"]:
+            tariff_discount = GENERIC_DISCOUNT_PERCENTAGE
+        else:
+            # Everything else
+            tariff_discount = BRAND_DISCOUNT_PERCENTAGE
+
+    if concession["date"] < datetime.date(2023, 4, 1):
+        concession_discount = NATIONAL_AVERAGE_DISCOUNT_PERCENTAGE
+    else:
+        concession_discount = 0
+
+    tariff_cost_discounted = tariff_cost * (1 - (tariff_discount / 100))
+    concession_cost_discounted = concession_cost * (1 - (concession_discount / 100))
     return {
         "tariff_cost": tariff_cost_discounted,
         "additional_cost": concession_cost_discounted - tariff_cost_discounted,

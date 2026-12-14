@@ -19,7 +19,9 @@
 <p><a href="#extractdownload">How do I download an extract of the data?</a></p>
 <p><a href="#cite">How do I cite OpenPrescribing?</a></p>
 <p><a href="#timeperiod">What time period does the dataset cover?</a></p>
+<p><a href="#olddata">How can I access data older than available on your website?</a></p>
 <p><a href="#compare">Why do OpenPrescribing figures not always match with other prescribing data analysis platforms?</a></p>
+<p><a href="#subscribe">How do I subscribe/unsubscribe from emails?</a></p>
 
 <h2>Prescribing data</h2>
 <p><a href="#datasource">Where do you get the data from?</a></p>
@@ -31,6 +33,7 @@
 <p><a href="#ccgchange">How do you determine ICB membership when GP practices have moved ICBs or ICBs have merged?</a></p>
 <p><a href="#fp34">Do items claimed on FP34 forms show on OpenPrescribing?</a></p>
 <p><a href="#ssps">How do items dispensed under a Serious Shortage Protocol (SSP) appear in OpenPrescribing?</a></p>
+<p><a href="#concessioncosts">How are price concession costs calculated?</a></p>
 
 <h2>Analyse</h2>
 <p><a href="#analysetutorial">How do I use the analyse page?</a></p>
@@ -44,11 +47,7 @@
 <p><a href="#gpclose">A GP Practice has closed or merged - why is it included on your dashboards?</a></p>
 
 <h2>Long term trends</h2>
-<p><a href="#howdifferent">How is this different to the data on the rest of the site?</a></p>
-<p><a href="#hownormalised">How was the data normalised?</a></p>
-<p><a href="#howshare">How can I share the view I created?</a></p>
-<p><a href="#trendsdownload">Can I download the data?</a></p>
-<p><a href="#trendsupdated">When will it be updated?</a></p>
+<p><a href="#wheretrends">What's happened to the Long Term Trends tool?</a></p>
 
 <h2>Disclaimer</h2>
 <p><a href="#Disclaimer">Disclaimer</a></p>
@@ -70,11 +69,24 @@
 <p>If you use data or images from this site online or in a report, please link back to us. Your readers will then be able to see live updates to the data you are interested in, and explore other queries for themselves.</p>
 
 <h3 id="timeperiod">What time period does the dataset cover?</h3>
-<p>We have data from the past 5 years on OpenPrescribing.net, and from 1998 in the <a href="https://openprescribing.net/long_term_trends/">Long Term Trends section</a>.</p>
+<p>We have data from the past 5 years on OpenPrescribing.net.</p>
+
+<h3 id="olddata">How can I access data older than available on your website?</h3>
+<p>Given our limited resources, we do not routinely provide data not accessible through the website. However, you may be able to access this data yourself. The NHS BSA openly publishes the <a href="https://opendata.nhsbsa.net/dataset/english-prescribing-data-epd">English prescribing dataset</a> dating back to January 2014. If data prior to 2014 is required, the <a href="https://www.nhsbsa.nhs.uk/statistical-collections/prescription-cost-analysis-england">Prescription Cost Analysis dataset</a> is accessible from 1998 onward although is not as detailed as the English Prescribing Dataset.</p>
 
 <h3 id="compare">Why do OpenPrescribing figures not always match with other prescribing data analysis platforms?</h3>
-<p>At OpenPrescribing we anticipate that our results will not always be exactly the same as those displayed on alternative data analysis platforms. There are two common reasons for this. Firstly, different platforms may use different underlying datasets. At OpenPrescribing we use two openly available datasets: the <a href="https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd">English Prescribing dataset (EPD)</a> and the <a href="https://www.nhsbsa.nhs.uk/prescription-data/dispensing-data/prescription-cost-analysis-pca-data"> Prescription Cost Analysis (PCA)</a>. Secondly, different platforms will make different choices in their analytic code for preparing the data and displaying it to users.</p>
+<p>At OpenPrescribing we anticipate that our results will not always be exactly the same as those displayed on alternative data analysis platforms. There are two common reasons for this. Firstly, different platforms may use different underlying datasets. At OpenPrescribing we use the openly available <a href="https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd">English Prescribing dataset</a> (EPD). Secondly, different platforms will make different choices in their analytic code for preparing the data and displaying it to users.</p>
 <p>All our code used in data preparation, analysis and visualisation is openly available on the Bennett Institute <a href="https://github.com/ebmdatalab/openprescribing"> Github</a> for inspection and re-use by anyone. You can also click on the "<i>view technical details for this measure</i>" link in each measure to show exactly what code we are using to create it.</p>
+
+<h3 id="subscribe">How do I subscribe/unsubscribe from emails?</h3>
+<p>You can subscribe to our monthly prescribing update emails by going to the dashboard for your chosen organisation (for example by using the "Area and Practice Dashboards" option from our navigation bar), then entering your email address under the "Sign up for alerts or updates" section:</p>
+<img src="{% static 'img/subscribe_example.png' %}" alt="Sign up for alerts or updates box example"/>
+<p>From the organisation dashboard you can also navigate to the price concessions dashboard and subscribe for regular price concession data email alerts:</p>
+<img src="{% static 'img/price_concessions_email_box.png' %}" alt="Sign up for price concession alerts box example"/>
+<p>You can also subscribe to our <a href="https://openprescribing.net/contact/">regular OpenPrescribing newsletter updates</a></p>
+<p>You can unsubscribe or manage your alerts by following the link included at the bottom of all our emails:</p>
+<img src="{% static 'img/unsubscribe_link.png' %}" alt="Managed alerts/unsubscribe link example"/>
+
 <h2>Prescribing Dataset</h2>
 
 <h3 id="datasource">Where do you get the data from?</h3>
@@ -93,7 +105,7 @@
 </p>
 <p>
   For more detail see the NHS Digital Practice level prescribing 
-  <a https://digital.nhs.uk/data-and-information/areas-of-interest/prescribing/practice-level-prescribing-in-england-a-summary/practice-level-prescribing-glossary-of-terms#items">glossary of terms</a>
+  <a href="https://digital.nhs.uk/data-and-information/areas-of-interest/prescribing/practice-level-prescribing-in-england-a-summary/practice-level-prescribing-glossary-of-terms#items">glossary of terms</a>
 </p>
 
 <h3 id="prescquantity">What does quantity mean?</h3>
@@ -166,7 +178,26 @@
 <p>Medicines administered to patients under both categories appear in OpenPrescribing data.  For example <a href="https://openprescribing.net/chemical/1404000H0/"> here is data on influenza vaccines</a>, which are usually claimed on FP34D/PD.</p>
 
 <h3 id="ssps">How do items dispensed under a Serious Shortage Protocol (SSP) appear in OpenPrescribing?</h3>
-<p>The BSA <a href="https://opendata.nhsbsa.net/dataset/65050ec0-5abd-48ce-989d-defc08ed837e/issues/2">have confirmed</a> that the prescribing dataset we use shows entries for items dispensed under an SSP, but does not include information on the item originally prescribed.</p>
+<p>The BSA <a href="https://opendata.nhsbsa.net/dataset/65050ec0-5abd-48ce-989d-defc08ed837e/discussions/2">have confirmed</a> that the prescribing dataset we use shows entries for items dispensed under an SSP, but does not include information on the item originally prescribed.</p>
+
+<h3 id="concessioncosts">How are price concession costs calculated?</h3>
+<p>
+  The extra costs for an organisation implied by a price concession are
+  calculated as the difference between the drug tariff price and the concession
+  price <em>after</em> applying the relevant discounts, multiplied by the
+  quantity prescribed by that organisation.
+</p>
+<p>
+  For concessions prior to April 2023 we appply the national average discount
+  of 7.2% to both the tariff price and the concession price. From April 2023
+  onwards we no longer apply any discount to the concession price, as <a
+    href="https://cpe.org.uk/our-news/changes-to-discount-deduction-arrangements-from-april-2023/">specified
+    by CPE</a>. From April 2024, we apply a different discount rate to tariff
+  prices depending on the <a
+    href="https://www.drugtariff.nhsbsa.nhs.uk/#/00857004-DC/DC00856269/Part%20V%20-%20Deduction%20Scale%20(Pharmacy%20Contractors)">category
+    of the product</a>: 20% for generics, 9.85% discount for appliances and 5%
+  discount for everything else.
+</p>
 
 <h2>Analyse</h2>
 <h3 id="analysetutorial">How do I use the analyse page?</h3>
@@ -177,18 +208,16 @@
 
 <p>You can use "list size" which tells you how many patients a practice covers, but this can be problematic, because different practices will have different kinds of patients, some with lots of older people, and so on.</p>
 
-<p>To account for this the NHS uses imperfect but useful "adjusted" denominators called STAR-PUs, which try to account for the age and sex structure of the practice's population. These STAR-PUs are specific to specific disease areas, because they try to account for different rates of usage -- in different age bands of the population - for specific treatment. So for the STAR-PU for cardiovascular disease prevention prescribing, for example, gives you extra points for every man aged 40-50, even more for men aged 50-60, and so on; but less for women in the same bands, and very little for younger people.</p>
-
-<p>Generating these STAR-PUs for each practice, each disease area, and each month, takes coder time, so we currently only have the STAR-PU for antibiotics.</p>
-
 <p>When using the data ourselves we tend to use more thoughtful approaches to try to "bake in" population prevalence or need for a particular condition, or to explore different prescribing patterns. For example, we often use whole classes of drug as the denominator in our analyses, as in the video walkthroughs; or we compare the use of one drug against the use of another. When looking at whether a practice is using a lot of Nexium (an expensive "proton pump inhibitor" pill for treating ulcers) we might look at "Nexium prescribing" versus "all proton pump inhibitor prescribing" (<a href="{% url 'analyse' %}#org=Sub-ICB Location&numIds=0103050E0BB&denomIds=1.3.5">example</a>).</p>
+
+<p>We have removed STAR-PUs as a denominator option on our analysis page and from several of our pre-built antibiotic measures. This decision was made following user consultation, due to concerns about the appropriateness of the STAR-PU weightings, which have not been reviewed since 2013. You can read more about this in our <a href="https://www.bennett.ox.ac.uk/blog/2024/02/star-pus-should-we-still-be-using-them/">blog</a>.</p>
 
 <p>Play around and <a href="mailto:{{ FEEDBACK_MAILTO }}">let us know</a> if you find anything interesting, or develop any interesting methods.</p>
 
 <h2>Dashboards</h2>
 
 <h3 id="measureinterpret">How should I interpret the measures?</h3>
-<p>We recommend reading NHS Digitals's <a href="https://digital.nhs.uk/practice-level-prescribing-summary">Practice Level Prescribing in England: a summary</a>, including the <a href="https://digital.nhs.uk/data-and-information/areas-of-interest/prescribing/practice-level-prescribing-in-england-a-summary/practice-level-prescribing-data-more-information">more information section</a> and <a href="https://digital.nhs.uk/data-and-information/areas-of-interest/prescribing/practice-level-prescribing-in-england-a-summary/practice-level-prescribing-glossary-of-terms">glossary of terms</a>.</p>
+<p>We recommend reading NHS Digitals's <a href="https://digital.nhs.uk/data-and-information/areas-of-interest/prescribing/practice-level-prescribing-in-england-a-summary">Practice Level Prescribing in England: a summary</a>, including the <a href="https://digital.nhs.uk/data-and-information/areas-of-interest/prescribing/practice-level-prescribing-in-england-a-summary/practice-level-prescribing-data-more-information">more information section</a> and <a href="https://digital.nhs.uk/data-and-information/areas-of-interest/prescribing/practice-level-prescribing-in-england-a-summary/practice-level-prescribing-glossary-of-terms">glossary of terms</a>.</p>
 
 <p>Just because a practice or NHS organisation is an outlier for high or low use of a particular treatment, that doesn't necessarily mean they are good or bad prescribers. These are <em>measures</em> rather than <em>indicators</em>, and they need to be interpreted judiciously.</p>
 
@@ -212,14 +241,14 @@
 
 <p>The prescribing data released by NHS BSA aggregates all generic and ghost-generic prescribing together, so it is not possible for us to break down the data precisely.</p>
 
-<p>In addition, the published Drug Tariff prices are not necessarily the ones used by BSA for reimbursement (see <a href="https://github.com/ebmdatalab/openprescribing/issues/1318">our technical notes here</a> for an explanation of this). Therefore, to estimate the size of the problem for individual practices or NHS organisations, we first have to estimate the Drug Tariff price for a generic, which we do by taking the median price paid for that generic item across the entire country. This gives us a price that <em>should</em> be paid for all prescriptions of that generic. We then compare this with the price that was used for reimbursement. This difference gives a reasonable estimate of the total possible savings if a generic were prescribed correctly. We only include savings of more than £5. Note that we use Net Ingredient Cost for our calculations; the true reimbursement cost will typically be 7% less due to bulk discounts.</p>
+<p>In addition, the published Drug Tariff prices are not necessarily the ones used by BSA for reimbursement (see <a href="https://github.com/bennettoxford/openprescribing/issues/1318">our technical notes here</a> for an explanation of this). Therefore, to estimate the size of the problem for individual practices or NHS organisations, we first have to estimate the Drug Tariff price for a generic, which we do by taking the median price paid for that generic item across the entire country. This gives us a price that <em>should</em> be paid for all prescriptions of that generic. We then compare this with the price that was used for reimbursement. This difference gives a reasonable estimate of the total possible savings if a generic were prescribed correctly. We only include savings of more than £5. Note that we use Net Ingredient Cost for our calculations; the true reimbursement cost will typically be 7% less due to bulk discounts.</p>
 
 <p>You can read more about the background of this issue <a href="https://www.bennett.ox.ac.uk/blog/2018/12/ghost-branded-generics-why-does-the-cost-of-generic-atorvastatin-vary/">on our blog</a>.</p>
 
 <h3 id="ghostgenericshow">How can I decrease our use of ghost-branded generics?</h3>
 <p>The spreadsheet download on ghost-branded generics page is sorted by total possible savings.  The practices and items appearing near the top of this list are likely to be prescribing the highest level of ghost-branded generics.  ePACT2 now carries data at an <em>AMPP</em> level for ghost-generics (termed "premium price generics"), meaning you can identify individual scripts which are at fault; PrescQIPP has also added ghost-generic reports and searches.</p>
 <p>In general, the fix will be dependent on your prescribing software. It should be possible to configure it so only true generics can be picked, at least for the most egregious items.</p>
-<p>We are currently gathering feedback from practices who have implemented such fixes, and will publish a summary on our blog in due course</p>.
+<p>We are currently gathering feedback from practices who have implemented such fixes, and will publish a summary on our blog in due course.</p>
 
 <h3 id="gpclose">A GP Practice has closed or merged - why is it included on your dashboards?</h3>
 <p>
@@ -228,46 +257,8 @@
 
 <h2 id="longtermtrends"><a name="longtermtrends"></a>Long term trends</h2>
 
-<h3 id="howdifferent">How is this different to the data on the rest of the site?</h3>
-
-<p>This tool uses Prescription Cost Analysis (PCA) data back to 1998, which shows all products dispensed in the community (or personally administered by doctors) in England, 
-  whereas the data used elsewhere on the site gives more detail about how items were prescribed (but still only includes those which were dispensed). This causes two main differences to arise:</p>
-
-<ul>
-  <li>generic drug names/codes do not appear in our long-term trends tool until the generic product is available to be dispensed, even if doctors are prescribing generically</li>
-  <li>cross-border issues: in our long-term trends tool, items are included which were prescribed by doctors in other parts of the UK, provided they were dispensed in England, 
-    but any items are excluded which were prescribed in England and dispensed in other parts of the UK</li>
-</ul>
-
-<p>
-  This data cannot be split down to individual months or practices.
-</p>
-
-<h3 id="hownormalised">How was the data normalised?</h3>
-
-<p>All figures are shown per 1000 population (adjusted for England's mid-year population size each year) and costs are corrected for inflation (using consumer price index), both obtained from the ONS.
-  We also normalised the data by drug name and classification, where possible, such that drugs moving around Chapters, or changing name, do not disrupt the trends. We did this by mapping all drug names to their current position in the BNF. Drug names not matched exactly to a currently available item were assigned appropriate classifications via approximate matching, ensuring that drugs were not inappropriately moved across categories, e.g. those with multiple uses. Some chemicals which are no longer available will not have been assigned an up-to-date chemical code, but will have a chemical name (as supplied in the original dataset) and a product name (derived from the drug name). Efforts were concentrated on Chapters 1-6 and 10 so other Chapters may have more inconsistencies, particularly Chapters 9 (Nutrition) and 13 (Skin). The details are explained further in our paper, currently under review with BMJ Open, and in the code can be found <a href="https://gist.github.com/HelenCEBM/192307b3c671a391f5ad6b44a3676880">here</a>.</p>
-
-<h3 id="howshare">How can I share the view I created?</h3>
-
-<p>Scroll to the bottom right, then:</p>
-
-<ul>
-  <li>To share the dashboard as a link for someone else to access, or to save for later, select <strong>Share</strong>. If you have made changes then "Current View" will be selected. Copy the link:<br>
-
-    <img src="{% static 'img/tableau_share.png' %}" alt="Tableau share menu"/>
-
-  </li>
-  <li>To share the view as an image or PDF, select <strong>Download</strong> and select your preferred option.</li>
-</ul>
-
-<h3 id="trendsdownload">Can I download the data?</h3>
-
-<p>You can download the entire dataset, either the compiled original data or our normalised data, from <a href="https://figshare.com/articles/NHS_prescription_cost_analysis_data_1998-2016/5447194">FigShare</a>.</p>
-
-<h3 id="trendsupdated">When will it be updated?</h3>
-
-<p>The annual data is released in March each year; however, ONS figures for population size are not available until June.</p>
+<h3 id="wheretrends">What's happened to the Long Term Trends tool?</h3>
+<p>We released the long term trends tool in 2017.  The data has not been updated in the tool since the 2018 data release, and unfortunately continued support for the tool is not a priority for us at this time.  The tool is still available <a href="https://openprescribing.net/long_term_trends/">here</a>, but please be aware we are no longer supporting or updating the data.</p>
 
 <h2 id="Disclaimer">Disclaimer</h2>
 <p>We accept no liability for any errors in the data or its publication here: use this data at your own risk. You should not use this data to make individual prescribing decisions.</p>

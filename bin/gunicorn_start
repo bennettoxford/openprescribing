@@ -62,12 +62,15 @@ if [[ -z "$PORT" && -z "$LISTEN_FDS" ]]; then
 fi
 
 cmd="gunicorn openprescribing.wsgi:application \
+  --config "$REPO_ROOT/openprescribing/openprescribing/settings/gunicorn.conf.py"
   --name $NAME \
   --workers $GUNICORN_NUM_WORKERS \
   --timeout $GUNICORN_TIMEOUT \
   --log-level=$GUNICORN_LOG_LEVEL \
   --log-file=$LOGFILE \
-  --access-logfile=$ACCESS_LOGFILE"
+  --access-logfile=$ACCESS_LOGFILE \
+  --limit-request-line=8190 \
+  --no-control-socket"
 
 if [[ ! -z $CHECK_CONFIG ]]; then
     cmd="$cmd --check-config"

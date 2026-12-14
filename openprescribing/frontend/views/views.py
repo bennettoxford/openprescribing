@@ -21,6 +21,7 @@ from django.http.response import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import get_resolver, reverse
+from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 from dmd.models import VMP
 from frontend.forms import (
@@ -54,7 +55,6 @@ from frontend.price_per_unit.substitution_sets import (
     get_substitution_sets_by_presentation,
 )
 from frontend.views.spending_utils import (
-    NATIONAL_AVERAGE_DISCOUNT_PERCENTAGE,
     ncso_spending_breakdown_for_entity,
     ncso_spending_for_entity,
 )
@@ -88,12 +88,24 @@ def first_or_none(lst):
         return None
 
 
+def home(request):
+    return render(
+        request,
+        "index.html",
+        {
+            "news_feed": cache.get("news_feed", [])[:3],
+        },
+    )
+
+
 ##################################################
 # BNF sections
 ##################################################
+
+
 def all_bnf(request):
     sections = Section.objects.filter(is_current=True)
-    context = {"sections": sections}
+    context = {"sections": sections, **get_org_context(request.GET)}
     return render(request, "all_bnf.html", context)
 
 
@@ -124,6 +136,7 @@ def bnf_section(request, section_id):
         "subsections": subsections,
         "chemicals": chemicals,
         "page_id": section_id,
+        **get_org_context(request.GET),
     }
     return render(request, "bnf_section.html", context)
 
@@ -135,7 +148,7 @@ def bnf_section(request, section_id):
 
 def all_chemicals(request):
     chemicals = Chemical.objects.filter(is_current=True).order_by("bnf_code")
-    context = {"chemicals": chemicals}
+    context = {"chemicals": chemicals, **get_org_context(request.GET)}
     return render(request, "all_chemicals.html", context)
 
 
@@ -156,8 +169,27 @@ def chemical(request, bnf_code):
         "bnf_chapter": bnf_chapter,
         "bnf_section": bnf_section,
         "bnf_para": bnf_para,
+        **get_org_context(request.GET),
     }
     return render(request, "chemical.html", context)
+
+
+def get_org_context(params):
+    org_type = params.get("org_type", "")
+    org_code = params.get("org", "")
+    if not org_type or not org_code:
+        return {
+            "org": None,
+            "extra_url_params": "",
+            "extra_api_params": "",
+        }
+
+    org = _get_entity(org_type, org_code)
+    return {
+        "org": org,
+        "extra_url_params": format_html("?org_type={}&org={}", org_type, org.code),
+        "extra_api_params": format_html("&org_type={}&org={}", org_type, org.code),
+    }
 
 
 ##################################################
@@ -271,7 +303,7 @@ def ccg_home_page(request, ccg_code):
 
 
 def all_stps(request):
-    stps = STP.objects.order_by("name")
+    stps = STP.objects.exclude(pct=None).order_by("name")
     context = {"stps": stps}
     return render(request, "all_stps.html", context)
 
@@ -438,11 +470,11 @@ def all_measures(request):
     query = {}
     if tag_filter["tags"]:
         query["tags__overlap"] = tag_filter["tags"]
-    measures = Measure.objects.filter(**query).order_by("name")
-    if not request.GET.get("show_previews"):
-        measures = measures.exclude(id__startswith=settings.MEASURE_PREVIEW_PREFIX)
+    if request.GET.get("show_previews"):
+        measures = Measure.objects.preview()
     else:
-        measures = measures.filter(id__startswith=settings.MEASURE_PREVIEW_PREFIX)
+        measures = Measure.objects.non_preview()
+    measures = measures.filter(**query).order_by("name")
     context = {"tag_filter": tag_filter, "measures": measures}
     return render(request, "all_measures.html", context)
 
@@ -496,11 +528,15 @@ def _get_measure_details(measure_id):
         return {}
     with open(file, "r") as f:
         details = json.load(f)
-    formatted_details = {
-        key: value if not isinstance(value, list) else "\n".join(value)
-        for key, value in details.items()
-    }
-    return formatted_details
+    for key, value in details.items():
+        if isinstance(value, list):
+            # We approximate support for multi-line strings by allowing strings
+            # to be split into a list of shorter strings.
+            if key == "change_log":
+                # change_log is a list of dicts not strings, so we ignore it here.
+                continue
+            details[key] = "\n".join(value)
+    return details
 
 
 def measure_for_one_entity(request, measure, entity_code, entity_type):
@@ -523,10 +559,15 @@ def measure_for_one_entity(request, measure, entity_code, entity_type):
         ),
         "rollUpBy": "measure_id",
         "tagsFocusUrlTemplate": _url_template("measures_for_one_" + entity_type),
+        "allMeasuresForOrgUrl": reverse(
+            "measures_for_one_" + entity_type,
+            kwargs={entity_type + "_code": entity_code},
+        ),
     }
 
     _add_measure_for_children_in_entity_url(measure_options, entity_type)
     _add_measure_for_siblings_url(measure_options, entity_type)
+    _add_improvement_radar_url(measure_options, entity_type)
     _add_measure_url(measure_options, entity_type)
 
     if entity_type == "practice":
@@ -567,6 +608,7 @@ def measure_for_all_england(request, measure):
         ),
         "rollUpBy": "measure_id",
         "tagsFocusUrlTemplate": reverse("all_england"),
+        "allMeasuresForOrgUrl": reverse("all_england"),
     }
 
     _add_measure_details(measure_options, measure)
@@ -641,6 +683,7 @@ def _measures_for_one_entity(request, entity_code, entity_type):
 
     _add_measure_for_children_in_entity_url(measure_options, entity_type)
     _add_measure_for_siblings_url(measure_options, entity_type)
+    _add_improvement_radar_url(measure_options, entity_type)
     _add_measure_url(measure_options, entity_type)
 
     if entity_type == "practice":
@@ -722,6 +765,7 @@ def _measure_for_children_in_entity(
     }
 
     _add_measure_details(measure_options, measure)
+    _add_improvement_radar_url(measure_options, child_entity_type)
     _add_measure_for_children_in_entity_url(measure_options, child_entity_type)
 
     context = {
@@ -770,6 +814,7 @@ def measure_for_all_entities(request, measure, entity_type):
     }
 
     _add_measure_for_children_in_entity_url(measure_options, entity_type)
+    _add_improvement_radar_url(measure_options, entity_type)
     _add_measure_details(measure_options, measure)
 
     entity_type_human = _entity_type_human(entity_type)
@@ -847,8 +892,7 @@ def all_england_price_per_unit(request):
 @handle_bad_request
 def price_per_unit_by_presentation(request, entity_code, bnf_code):
     date = _specified_or_last_date(request, "prescribing")
-    presentation = get_object_or_404(Presentation, pk=bnf_code)
-    primary_code = _get_primary_substitutable_bnf_code(bnf_code)
+    primary_code, product_name, dmd_info = _get_substitution_details(bnf_code)
     if bnf_code != primary_code:
         url = request.get_full_path().replace(bnf_code, primary_code)
         return HttpResponseRedirect(url)
@@ -859,7 +903,7 @@ def price_per_unit_by_presentation(request, entity_code, bnf_code):
 
     params = {
         "format": "json",
-        "bnf_code": presentation.bnf_code,
+        "bnf_code": bnf_code,
         "highlight": entity.code,
         "date": date.strftime("%Y-%m-%d"),
     }
@@ -872,10 +916,9 @@ def price_per_unit_by_presentation(request, entity_code, bnf_code):
         "entity_name_and_status": entity.name_and_status,
         "highlight": entity.code,
         "highlight_name": entity.cased_name,
-        "name": presentation.product_name,
-        "bnf_code": presentation.bnf_code,
-        "presentation": presentation,
-        "dmd_info": presentation.dmd_info(),
+        "name": product_name,
+        "bnf_code": bnf_code,
+        "dmd_info": dmd_info,
         "date": date,
         "by_presentation": True,
         "bubble_data_url": bubble_data_url,
@@ -886,25 +929,23 @@ def price_per_unit_by_presentation(request, entity_code, bnf_code):
 @handle_bad_request
 def all_england_price_per_unit_by_presentation(request, bnf_code):
     date = _specified_or_last_date(request, "prescribing")
-    presentation = get_object_or_404(Presentation, pk=bnf_code)
-    primary_code = _get_primary_substitutable_bnf_code(bnf_code)
+    primary_code, product_name, dmd_info = _get_substitution_details(bnf_code)
     if bnf_code != primary_code:
         url = request.get_full_path().replace(bnf_code, primary_code)
         return HttpResponseRedirect(url)
 
     params = {
         "format": "json",
-        "bnf_code": presentation.bnf_code,
+        "bnf_code": bnf_code,
         "date": date.strftime("%Y-%m-%d"),
     }
 
     bubble_data_url = _build_api_url("bubble", params)
 
     context = {
-        "name": presentation.product_name,
-        "bnf_code": presentation.bnf_code,
-        "presentation": presentation,
-        "dmd_info": presentation.dmd_info(),
+        "name": product_name,
+        "bnf_code": bnf_code,
+        "dmd_info": dmd_info,
         "date": date,
         "by_presentation": True,
         "bubble_data_url": bubble_data_url,
@@ -915,7 +956,7 @@ def all_england_price_per_unit_by_presentation(request, bnf_code):
     return render(request, "price_per_unit.html", context)
 
 
-def _get_primary_substitutable_bnf_code(bnf_code):
+def _get_substitution_details(bnf_code):
     """
     If this BNF code belongs to a "substitution set" (e.g. it's a branded
     version of a generic presentation) then return the primary code of that
@@ -923,9 +964,24 @@ def _get_primary_substitutable_bnf_code(bnf_code):
     """
     substitution_sets = get_substitution_sets_by_presentation()
     try:
-        return substitution_sets[bnf_code].id
+        substitution = substitution_sets[bnf_code]
     except KeyError:
-        return bnf_code
+        substitution = None
+
+    presentation = Presentation.objects.filter(pk=bnf_code).first()
+
+    if substitution is not None:
+        new_bnf_code = substitution.id
+        name = substitution.name
+        dmd_info = presentation.dmd_info() if presentation else None
+    elif presentation is not None:
+        new_bnf_code = bnf_code
+        name = presentation.product_name
+        dmd_info = presentation.dmd_info()
+    else:
+        raise Http404()
+
+    return new_bnf_code, name, dmd_info
 
 
 ##################################################
@@ -1013,6 +1069,14 @@ def spending_for_one_entity(request, entity_code, entity_type):
         form = _build_bookmark_form(NCSOConcessionBookmark, {"practice_id": entity.pk})
     elif entity_type.lower() == "ccg":
         form = _build_bookmark_form(NCSOConcessionBookmark, {"pct_id": entity.pk})
+    elif entity_type == "pcn":
+        form = _build_bookmark_form(NCSOConcessionBookmark, {"pcn_id": entity.pk})
+    elif entity_type == "stp":
+        form = _build_bookmark_form(NCSOConcessionBookmark, {"stp_id": entity.pk})
+    elif entity_type == "regional_team":
+        form = _build_bookmark_form(
+            NCSOConcessionBookmark, {"regional_team_id": entity.pk}
+        )
     elif entity_type == "all_england":
         form = _build_bookmark_form(NCSOConcessionBookmark, {})
     else:
@@ -1064,14 +1128,13 @@ def spending_for_one_entity(request, entity_code, entity_type):
         "breakdown_is_estimate": breakdown_metadata["is_estimate"],
         "breakdown_is_incomplete_month": breakdown_metadata["is_incomplete_month"],
         "last_prescribing_date": last_prescribing_date,
-        "national_average_discount_percentage": NATIONAL_AVERAGE_DISCOUNT_PERCENTAGE,
         "form": form,
     }
     return render(request, "spending_for_one_entity.html", context)
 
 
 def _user_is_bot(request):
-    user_agent = request.META.get("HTTP_USER_AGENT", "")
+    user_agent = request.headers.get("user-agent", "")
     # Despite appearances this is actually a fairly robust way of detecting bots
     # See: https://webmasters.stackexchange.com/a/64805
     match = re.search("(bot|crawl|spider)", user_agent.lower())
@@ -1196,8 +1259,8 @@ def _get_or_create_bookmark(request, bookmark_cls):
 
     Note that this will raise a ValidationError if the email address is invalid
     (which shouldn't happen because it should be validated by the browser) or
-    or an IntegrityError if the submitted pct_id/practice_id/pcn_id doesn't
-    correspond to an existing PCT/Practice/PCN (which shouldn't happen because
+    or an IntegrityError if the submitted org id doesn't correspond to an
+    existing organisation (which shouldn't happen because
     the entity id should be set in the initial form by _build_bookmark_form().)
     """
 
@@ -1293,8 +1356,8 @@ def custom_500(request):
             "The database took too long to respond.  If you were running an"
             "analysis with multiple codes, try again with fewer."
         )
-    if (request.META.get("HTTP_X_REQUESTED_WITH") == "XMLHttpRequest") or (
-        "application/json" in request.META.get("HTTP_ACCEPT", "")
+    if (request.headers.get("x-requested-with") == "XMLHttpRequest") or (
+        "application/json" in request.headers.get("accept", "")
     ):
         return HttpResponse(reason, status=500)
     else:
@@ -1388,6 +1451,9 @@ def _home_page_context_for_entity(request, entity):
         "entity": entity,
         "entity_type": entity_type,
         "entity_type_human": _entity_type_human(entity_type),
+        "public_entity_type": {"ccg": "sicbl", "stp": "icb"}.get(
+            entity_type, entity_type
+        ),
         "has_prescribing": org_has_prescribing(entity_type, entity.code),
     }
     if not context["has_prescribing"]:
@@ -1426,7 +1492,7 @@ def _home_page_context_for_entity(request, entity):
         extreme_measure = Measure.objects.get(pk=extreme_measurevalue["measure_id"])
     else:
         extreme_measure = None
-    measures_count = Measure.objects.count()
+    measures_count = Measure.objects.non_preview().count()
 
     specific_measures = [
         {"measure": "lpzomnibus", "chartContainerId": "#lpzomnibus-container"}
@@ -1465,6 +1531,7 @@ def _home_page_context_for_entity(request, entity):
 
     _add_measure_for_children_in_entity_url(measure_options, entity_type)
     _add_measure_for_siblings_url(measure_options, entity_type)
+    _add_improvement_radar_url(measure_options, entity_type)
     _add_measure_url(measure_options, entity_type)
 
     if entity_type == "practice":
@@ -1571,6 +1638,16 @@ def _add_measure_for_siblings_url(options, entity_type):
         options["measureForSiblingsUrlTemplate"] = _url_template(
             "measure_for_practices_in_ccg"
         )
+
+
+def _add_improvement_radar_url(options, entity_type):
+    if entity_type in ["practice", "pcn"]:
+        return
+    # This is correct, and shouldn't be `+ f"{measure}"`, because we're going to do the
+    # interpolation in JS.
+    options["improvementRadarUrlTemplate"] = (
+        _url_template("sicbl_improvement_radar") + "#{measure}"
+    )
 
 
 def _add_measure_url(options, entity_type):
@@ -1682,9 +1759,9 @@ def _get_entity(entity_type, entity_code):
         return get_object_or_404(Practice, code=entity_code)
     elif entity_type == "pcn":
         return get_object_or_404(PCN, code=entity_code)
-    elif entity_type == "ccg":
+    elif entity_type == "ccg" or entity_type == "sicbl":
         return get_object_or_404(PCT, code=entity_code)
-    elif entity_type == "stp":
+    elif entity_type == "stp" or entity_type == "icb":
         return get_object_or_404(STP, code=entity_code)
     elif entity_type == "regional_team":
         return get_object_or_404(RegionalTeam, code=entity_code)

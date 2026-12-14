@@ -314,6 +314,7 @@ def create_or_update_measure(measure_def, end_date):
     m.is_percentage = v["is_percentage"]
     m.low_is_good = v["low_is_good"]
     m.include_in_alerts = v.get("include_in_alerts", True)
+    m.radar_exclude = v.get("radar_exclude", True)
 
     m.numerator_type = v["numerator_type"]
 
@@ -457,9 +458,7 @@ def build_bnf_codes_query(base_query, filter_):
         SELECT bnf_code
         FROM subquery
         WHERE {}
-        """.format(
-            base_query, where_clause
-        )
+        """.format(base_query, where_clause)
 
     return query
 
@@ -470,7 +469,10 @@ def build_bnf_codes_query_where(filter_):
 
     for element in filter_:
         element = element.split("#")[0].strip()
-        if element[0] == "~":
+        if not element:
+            # Ignore codes which are completely commented out
+            pass
+        elif element[0] == "~":
             excludes.append(build_bnf_codes_query_fragment(element[1:]))
         else:
             includes.append(build_bnf_codes_query_fragment(element))

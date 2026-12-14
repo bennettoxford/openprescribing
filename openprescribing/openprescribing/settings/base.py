@@ -13,8 +13,8 @@ from django.core.exceptions import ImproperlyConfigured
 # this is an experiment for now this is a quick and non-invasive way of trying
 # it out. Longer term we can change our own code to import pysqlite3 directly
 # and do some more targetted monkey patching for DiskCache.
-__import__("pysqlite3")
-sys.modules["sqlite3"] = sys.modules.pop("pysqlite3")
+__import__("sqlean")
+sys.modules["sqlite3"] = sys.modules.pop("sqlean")
 
 # PATH CONFIGURATION
 # Absolute filesystem path to the Django project directory:
@@ -68,11 +68,6 @@ SITE_ID = 1
 # See: https://docs.djangoproject.com/en/dev/ref/settings/#use-i18n
 USE_I18N = False
 
-# See: https://docs.djangoproject.com/en/dev/ref/settings/#use-l10n
-USE_L10N = True
-
-# See: https://docs.djangoproject.com/en/dev/ref/settings/#use-tz
-USE_TZ = True
 # END GENERAL CONFIGURATION
 
 # https://docs.djangoproject.com/en/3.2/releases/3.2/#customizing-type-of-auto-created-primary-keys
@@ -115,7 +110,14 @@ STATICFILES_FINDERS = (
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
 )
 
-STATICFILES_STORAGE = "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage",
+    },
+}
 # END STATIC FILE CONFIGURATION
 
 
@@ -155,7 +157,6 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.request",
                 "frontend.context_processors.support_email",
-                "frontend.context_processors.google_tracking_id",
                 "frontend.context_processors.source_commit_id",
                 "frontend.context_processors.api_host",
                 "frontend.context_processors.debug",
@@ -273,7 +274,6 @@ CONN_MAX_AGE = 1200
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": (
         "rest_framework.renderers.JSONRenderer",
-        "rest_framework.renderers.BrowsableAPIRenderer",
         "rest_framework_csv.renderers.CSVRenderer",
     ),
     "DEFAULT_CONTENT_NEGOTIATION_CLASS": "frontend.negotiation.IgnoreAcceptsContentNegotiation",
@@ -317,7 +317,8 @@ BQ_SCMD_DATASET = "scmd"
 
 # Other BQ settings
 BQ_DEFAULT_TABLE_EXPIRATION_MS = None
-BQ_LOCATION = "EU"
+# This must match the location of the ebmdatalab bucket in the ebmdatalab project (see #5472)
+BQ_LOCATION = "europe-west2"
 
 # Use django-anymail through mailgun for sending emails
 EMAIL_BACKEND = "anymail.backends.mailgun.EmailBackend"
@@ -340,11 +341,17 @@ CRISPY_TEMPLATE_PACK = "bootstrap3"
 # For grabbing images that we insert into alert emails
 GRAB_HOST = "https://openprescribing.net"
 
+# PhantomJS fetches pages for screenshots from SCREENSHOT_HOST (the local nginx, to
+# avoid Cloudflare bot protection), sending SCREENSHOT_HOST_HEADER as the Host
+# header with requests to that host.
+SCREENSHOT_HOST = "https://127.0.0.1"
+SCREENSHOT_HOST_HEADER = "openprescribing.net"
+
 # For sending messages to Slack
 # Webhook URLs for posting to different channels can be configured at
-# https://api.slack.com/apps/A6B85C8KC/incoming-webhooks
+# https://api.slack.com/apps/A03UM1N45JN/incoming-webhooks
 SLACK_TECHNOISE_POST_KEY = utils.get_env_setting("SLACK_TECHNOISE_POST_KEY", default="")
-SLACK_TEAM_POST_KEY = utils.get_env_setting("SLACK_TEAM_POST_KEY", default="")
+SLACK_OP_POST_KEY = utils.get_env_setting("SLACK_OP_POST_KEY", default="")
 SLACK_SENDING_ACTIVE = True
 
 
@@ -433,8 +440,7 @@ if sentry_raven_dsn and not SHELL:
 
 
 # For downloading data from TRUD
-TRUD_USERNAME = utils.get_env_setting("TRUD_USERNAME", default="")
-TRUD_PASSWORD = utils.get_env_setting("TRUD_PASSWORD", default="")
+TRUD_API_KEY = utils.get_env_setting("TRUD_API_KEY", default="")
 
 # check_numbers.py will write copies of scraped pages here.  By writing to a
 # location in /tmp/, we benefit from tmpreaper, which is run by cron to delete

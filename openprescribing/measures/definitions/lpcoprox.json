@@ -4,6 +4,7 @@
   "description": "Cost of co-proxamol per 1000 patients",
   "numerator_short": "Co-proxamol cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Co-proxamol cost (£) per 1000 patients",
   "why_it_matters": [
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#co-proxamol-updated-2023' target='_blank'>",
     "NHS England guidance states</a>:</p>",
@@ -18,11 +19,12 @@
     "being withdrawn in other countries.</p>",
     "<p>Due to the significant safety concerns, the joint clinical working group considered co-proxamol suitable for inclusion in this guidance. ",
     "Co-proxamol is no longer manufactured or supplied in the UK and any use on an unlicensed basis requires it to be imported for individual use, ",
-    "at an increasing cost to the NHS and the environment. The average cost per item is £265 (January 2022), which is an increase of £44 since 2021.</p></i>",
+    "at an increasing cost to the NHS and the environment.</p></i>",
     "<p>NHS England recommend that GPs:",
     "<ul>",
     "<li>Do not initiate.</li>",
-    "<li>Deprescribe in patients currently prescribed this medicine.</li></ul>"
+    "<li>Deprescribe in patients currently prescribed this medicine.</li></ul></p>",
+    "<p>The average cost per item is now <b>£660</b> (November 2025), which is an increase of <b>£395</b> since 2022."
   ],
   "tags": [
     "cost",
@@ -41,8 +43,8 @@
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
   "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2023-09-12",
-  "next_review": "2025-09-12",
+  "date_reviewed": "2026-02-10",
+  "next_review": "2028-02-10",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
   "radar_exclude": false

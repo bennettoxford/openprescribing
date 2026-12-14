@@ -28,89 +28,6 @@ from matrixstore.tests.decorators import copy_fixtures_to_matrixstore
 from mock import MagicMock, patch
 
 
-class IntroTextTest(unittest.TestCase):
-    def test_nothing(self):
-        stats = _makeContext(possible_top_savings_total=9000.1)
-        msg = bookmark_utils.getIntroText(stats, "Sub-ICB Location")
-        self.assertIn("We've no new information about this Sub-ICB Location", msg)
-
-    def test_worst(self):
-        stats = _makeContext(worst=[None])
-        msg = bookmark_utils.getIntroText(stats, "Sub-ICB Location")
-        self.assertNotIn("We've no new information about this Sub-ICB Location", msg)
-        self.assertIn(
-            "We've found one prescribing measure where this "
-            "Sub-ICB Location could be <span class='worse'>doing better",
-            msg,
-        )
-
-    def test_worst_plural(self):
-        stats = _makeContext(worst=[None, None])
-        msg = bookmark_utils.getIntroText(stats, "Sub-ICB Location")
-        self.assertIn(
-            "We've found two prescribing measures where this "
-            "Sub-ICB Location could be <span class='worse'>doing better",
-            msg,
-        )
-
-    def test_decline_plural(self):
-        stats = _makeContext(declines=[None, None])
-        msg = bookmark_utils.getIntroText(stats, "Sub-ICB Location")
-        self.assertIn(
-            "We've found two prescribing measures where this "
-            "Sub-ICB Location is <span class='worse'>getting worse",
-            msg,
-        )
-
-    def test_decline_and_worse(self):
-        stats = _makeContext(declines=[None], worst=[None])
-        msg = bookmark_utils.getIntroText(stats, "thing")
-        self.assertIn(
-            "We've found two prescribing measures where this "
-            "thing is <span class='worse'>getting worse, "
-            "or could be doing better",
-            msg,
-        )
-
-    def test_improvement(self):
-        stats = _makeContext(improvements=[None])
-        msg = bookmark_utils.getIntroText(stats, "thing")
-        self.assertIn(
-            "We've found one prescribing measure where this "
-            "thing is <span class='better'>improving",
-            msg,
-        )
-
-    def test_improvement_and_best(self):
-        stats = _makeContext(improvements=[None], best=[None])
-        msg = bookmark_utils.getIntroText(stats, "thing")
-        self.assertIn(
-            "We've found two prescribing measures where this "
-            "thing is <span class='better'>doing well",
-            msg,
-        )
-
-    def test_decline_and_improvement(self):
-        stats = _makeContext(declines=[None], improvements=[None])
-        msg = bookmark_utils.getIntroText(stats, "thing")
-        self.assertIn(
-            "We've found one prescribing measure where this "
-            "thing is <span class='worse'>getting worse</span>, "
-            "and one measure where it is <span class='better'>"
-            "improving",
-            msg,
-        )
-
-    def test_possible_savings(self):
-        stats = _makeContext(possible_savings=[None])
-        msg = bookmark_utils.getIntroText(stats, "thing")
-        self.assertIn(
-            "We've also found one prescribing measure where there "
-            "are some potential cost savings",
-            msg,
-        )
-
-
 def each_cusum_test(test_cases):
     """Iterate over tests defined in the input file, validating as we go.
 
@@ -489,7 +406,7 @@ def get_free_port():
 def start_mock_server(port):
     mock_server = HTTPServer(("localhost", port), MockServerRequestHandler)
     mock_server_thread = Thread(target=mock_server.serve_forever)
-    mock_server_thread.setDaemon(True)
+    mock_server_thread.daemon = True
     mock_server_thread.start()
 
 
@@ -765,14 +682,22 @@ class TestNCSOConcessions(TestCase):
         # Our NCSO and tariff data extends further than our prescribing data by
         # a couple of months
         cls.prescribing_months = cls.months[:-2]
+        # Create some high level orgs
+        cls.regional_team = factory.create_regional_team()
+        cls.stp = factory.create_stp()
+        # Create a PCN (one will do)
+        cls.pcn = factory.create_pcn()
         # Create some CCGs (we need more than one so we can test aggregation
         # across CCGs at the All England level)
-        cls.ccgs = [factory.create_ccg() for _ in range(2)]
+        cls.ccgs = [
+            factory.create_ccg(stp=cls.stp, regional_team=cls.regional_team)
+            for _ in range(2)
+        ]
         # Populate those CCGs with practices
         cls.practices = []
         for ccg in cls.ccgs:
             for _ in range(2):
-                cls.practices.append(factory.create_practice(ccg=ccg))
+                cls.practices.append(factory.create_practice(ccg=ccg, pcn=cls.pcn))
         # Create some presentations
         cls.presentations = factory.create_presentations(6)
         # Create drug tariff and price concessions costs for these presentations
@@ -798,10 +723,13 @@ class TestNCSOConcessions(TestCase):
         msg = bookmark_utils.make_ncso_concession_email(bookmark)
 
         self.assertEqual(
-            msg.subject, "Your update about Price Concessions for Practice 2"
+            msg.subject,
+            "Your update about Price Concessions for {}".format(
+                self.practice.cased_name
+            ),
         )
         self.assertIn("published for **July 2018**", msg.body)
-        self.assertIn("at Practice 2", msg.body)
+        self.assertIn("at {}".format(self.practice.cased_name), msg.body)
         additional_cost = round(
             ncso_spending_for_entity(self.practice, "practice", 1)[0]["additional_cost"]
         )
@@ -815,7 +743,10 @@ class TestNCSOConcessions(TestCase):
 
         msg = bookmark_utils.make_ncso_concession_email(bookmark)
 
-        self.assertEqual(msg.subject, "Your update about Price Concessions for CCG 0")
+        self.assertEqual(
+            msg.subject,
+            "Your update about Price Concessions for {}".format(self.ccg.cased_name),
+        )
         self.assertIn("published for **July 2018**", msg.body)
         additional_cost = round(
             ncso_spending_for_entity(self.ccg, "ccg", 1)[0]["additional_cost"]
@@ -836,6 +767,66 @@ class TestNCSOConcessions(TestCase):
         self.assertIn("published for **July 2018**", msg.body)
         additional_cost = round(
             ncso_spending_for_entity(None, "all_england", 1)[0]["additional_cost"]
+        )
+        self.assertIn("**\xa3{:,}**".format(additional_cost), msg.body)
+
+        html = msg.alternatives[0][0]
+        self.assertInHTML("<b>July 2018</b>", html)
+
+    def test_make_ncso_concessions_email_for_pcn(self, attach_image):
+        bookmark = NCSOConcessionBookmark.objects.create(user=self.user, pcn=self.pcn)
+
+        msg = bookmark_utils.make_ncso_concession_email(bookmark)
+
+        self.assertEqual(
+            msg.subject,
+            "Your update about Price Concessions for {}".format(self.pcn.cased_name),
+        )
+        self.assertIn("published for **July 2018**", msg.body)
+        additional_cost = round(
+            ncso_spending_for_entity(self.pcn, "pcn", 1)[0]["additional_cost"]
+        )
+        self.assertIn("**\xa3{:,}**".format(additional_cost), msg.body)
+
+        html = msg.alternatives[0][0]
+        self.assertInHTML("<b>July 2018</b>", html)
+
+    def test_make_ncso_concessions_email_for_stp(self, attach_image):
+        bookmark = NCSOConcessionBookmark.objects.create(user=self.user, stp=self.stp)
+
+        msg = bookmark_utils.make_ncso_concession_email(bookmark)
+
+        self.assertEqual(
+            msg.subject,
+            "Your update about Price Concessions for {}".format(self.stp.cased_name),
+        )
+        self.assertIn("published for **July 2018**", msg.body)
+        additional_cost = round(
+            ncso_spending_for_entity(self.stp, "stp", 1)[0]["additional_cost"]
+        )
+        self.assertIn("**\xa3{:,}**".format(additional_cost), msg.body)
+
+        html = msg.alternatives[0][0]
+        self.assertInHTML("<b>July 2018</b>", html)
+
+    def test_make_ncso_concessions_email_for_regional_team(self, attach_image):
+        bookmark = NCSOConcessionBookmark.objects.create(
+            user=self.user, regional_team=self.regional_team
+        )
+
+        msg = bookmark_utils.make_ncso_concession_email(bookmark)
+
+        self.assertEqual(
+            msg.subject,
+            "Your update about Price Concessions for {}".format(
+                self.regional_team.cased_name
+            ),
+        )
+        self.assertIn("published for **July 2018**", msg.body)
+        additional_cost = round(
+            ncso_spending_for_entity(self.regional_team, "regional_team", 1)[0][
+                "additional_cost"
+            ]
         )
         self.assertIn("**\xa3{:,}**".format(additional_cost), msg.body)
 

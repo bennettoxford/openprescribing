@@ -3,6 +3,7 @@
   "title": "Liothyronine cost per 1000 patients",
   "description": "Cost of liothyronine per 1000 patients",
   "numerator_short": "Liothyronine cost (£)",
+  "y_label": "Liothyronine cost (£) per 1000 patients",
   "denominator_short": "1000 patients",
   "why_it_matters": [
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#liothyronine-including-armour-thyroid-and-liothyronine-combination-products-updated-2023' target='_blank'>",
@@ -25,14 +26,8 @@
     "Prescriptions for individuals already receiving liothyronine should continue until that review has taken place.</p>",
     "<p>Liothyronine is used for patients with thyroid cancer, in preparation for radioiodine ablation, iodine scanning or stimulated thyroglobulin test. ",
     "In these situations, it is appropriate for patients to obtain their prescriptions from the centre undertaking the treatment and not routinely obtained from primary care prescribers.</p></i>",
-    "<p>NHS England recommend that GPs:",
-    "<ul>",
-    "<li>Do not initiate.</li>",
-    "<li>Deprescribe in patients currently prescribed this medicine.</li>",
-    "<li>Prescribe only if no other item or intervention is clinically appropriate.</li>",
-    "<li>Prescribe only if no other item or intervention is available.</li>",
-    "<li>Prescribe only if for a named indication in this guidance.</li>",
-    "</ul>"
+    "<p><b>For guidance on when prescribing may be appropriate in some exceptional circumstances, please see the ",
+    "<a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#items-where-prescribing-may-be-appropriate-in-some-exceptional-circumstances' target='_blank'>full NHS England guidance document.</a></b>"
   ],
   "tags": [
     "cost",
@@ -50,8 +45,8 @@
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
   "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2023-08-22",
-  "next_review": "2025-08-22",
+  "date_reviewed": "2024-03-05",
+  "next_review": "2026-03-05",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
   "radar_exclude": false

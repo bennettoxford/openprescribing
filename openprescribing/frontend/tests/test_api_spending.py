@@ -8,6 +8,7 @@ from dmd.models import VMPP
 from frontend.ghost_branded_generics import MIN_GHOST_GENERIC_DELTA
 from frontend.models import Prescription, TariffPrice
 from frontend.tests.data_factory import DataFactory
+from frontend.tests.utils import round_floats
 from matrixstore.tests.decorators import copy_fixtures_to_matrixstore
 
 from .api_test_base import ApiTestBase
@@ -112,59 +113,55 @@ class TestSpending(ApiTestBase):
     def test_total_spending(self):
         rows = self._get_rows({})
 
-        self.assertEqual(len(rows), 60)
-        self.assertEqual(rows[25]["date"], "2013-04-01")
-        self.assertEqual(rows[25]["actual_cost"], "3.12")
-        self.assertEqual(rows[25]["items"], "2")
-        self.assertEqual(rows[25]["quantity"], "52.0")
-        self.assertEqual(rows[26]["date"], "2013-05-01")
-        self.assertEqual(rows[26]["actual_cost"], "0.0")
-        self.assertEqual(rows[26]["items"], "0")
-        self.assertEqual(rows[26]["quantity"], "0.0")
-        self.assertEqual(rows[44]["date"], "2014-11-01")
-        self.assertEqual(rows[44]["actual_cost"], "230.54")
-        self.assertEqual(rows[44]["items"], "96")
-        self.assertEqual(rows[44]["quantity"], "5143.0")
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(rows[0]["date"], "2013-04-01")
+        self.assertEqual(rows[0]["actual_cost"], "3.12")
+        self.assertEqual(rows[0]["items"], "2")
+        self.assertEqual(rows[0]["quantity"], "52.0")
+        self.assertEqual(rows[5]["date"], "2014-11-01")
+        self.assertEqual(rows[5]["actual_cost"], "230.54")
+        self.assertEqual(rows[5]["items"], "96")
+        self.assertEqual(rows[5]["quantity"], "5143.0")
 
     def test_total_spending_by_bnf_section(self):
         rows = self._get_rows({"code": "2"})
 
-        self.assertEqual(rows[25]["date"], "2013-04-01")
-        self.assertEqual(rows[25]["actual_cost"], "3.12")
-        self.assertEqual(rows[25]["items"], "2")
-        self.assertEqual(rows[25]["quantity"], "52.0")
-        self.assertEqual(rows[44]["date"], "2014-11-01")
-        self.assertEqual(rows[44]["actual_cost"], "230.54")
-        self.assertEqual(rows[44]["items"], "96")
-        self.assertEqual(rows[44]["quantity"], "5143.0")
+        self.assertEqual(rows[0]["date"], "2013-04-01")
+        self.assertEqual(rows[0]["actual_cost"], "3.12")
+        self.assertEqual(rows[0]["items"], "2")
+        self.assertEqual(rows[0]["quantity"], "52.0")
+        self.assertEqual(rows[5]["date"], "2014-11-01")
+        self.assertEqual(rows[5]["actual_cost"], "230.54")
+        self.assertEqual(rows[5]["items"], "96")
+        self.assertEqual(rows[5]["quantity"], "5143.0")
 
     def test_total_spending_by_bnf_section_full_code(self):
         rows = self._get_rows({"code": "02"})
 
-        self.assertEqual(rows[25]["date"], "2013-04-01")
-        self.assertEqual(rows[25]["actual_cost"], "3.12")
-        self.assertEqual(rows[25]["items"], "2")
-        self.assertEqual(rows[25]["quantity"], "52.0")
-        self.assertEqual(rows[44]["date"], "2014-11-01")
-        self.assertEqual(rows[44]["actual_cost"], "230.54")
-        self.assertEqual(rows[44]["items"], "96")
-        self.assertEqual(rows[44]["quantity"], "5143.0")
+        self.assertEqual(rows[0]["date"], "2013-04-01")
+        self.assertEqual(rows[0]["actual_cost"], "3.12")
+        self.assertEqual(rows[0]["items"], "2")
+        self.assertEqual(rows[0]["quantity"], "52.0")
+        self.assertEqual(rows[5]["date"], "2014-11-01")
+        self.assertEqual(rows[5]["actual_cost"], "230.54")
+        self.assertEqual(rows[5]["items"], "96")
+        self.assertEqual(rows[5]["quantity"], "5143.0")
 
     def test_total_spending_by_code(self):
         rows = self._get_rows({"code": "0204000I0"})
 
-        self.assertEqual(rows[44]["date"], "2014-11-01")
-        self.assertEqual(rows[44]["actual_cost"], "176.28")
-        self.assertEqual(rows[44]["items"], "34")
-        self.assertEqual(rows[44]["quantity"], "2355.0")
+        self.assertEqual(rows[0]["date"], "2014-11-01")
+        self.assertEqual(rows[0]["actual_cost"], "176.28")
+        self.assertEqual(rows[0]["items"], "34")
+        self.assertEqual(rows[0]["quantity"], "2355.0")
 
     def test_total_spending_by_codes(self):
         rows = self._get_rows({"code": "0204000I0,0202010B0"})
 
-        self.assertEqual(rows[42]["date"], "2014-09-01")
-        self.assertEqual(rows[42]["actual_cost"], "36.29")
-        self.assertEqual(rows[42]["items"], "40")
-        self.assertEqual(rows[42]["quantity"], "1209.0")
+        self.assertEqual(rows[3]["date"], "2014-09-01")
+        self.assertEqual(rows[3]["actual_cost"], "36.29")
+        self.assertEqual(rows[3]["items"], "40")
+        self.assertEqual(rows[3]["quantity"], "1209.0")
 
 
 class TestSpendingByCCG(ApiTestBase):
@@ -753,7 +750,7 @@ class TestAPISpendingViewsGhostGenerics(TestCase):
             ):
                 net_costs.append(rx.net_cost / rx.quantity)
             presentation_medians[presentation.bnf_code] = np.percentile(
-                net_costs, 50, interpolation="lower"
+                net_costs, 50, method="lower"
             )
         practice_savings = autovivify(levels=2, final=int)
         ccg_savings = autovivify(levels=2, final=int)
@@ -817,7 +814,7 @@ class TestAPISpendingViewsPPUBubble(ApiTestBase):
         # N.B. This is the mean of a *single* value; although there are two
         # values in the raw data one is ignored as it belongs to a
         # non-setting-4 practice
-        self.assertEqual(data["plotline"], 0.0325)
+        self.assertEqual(data["plotline"], 0.030875)
 
     def test_code_without_matches(self):
         url = "/bubble?format=json"
@@ -839,17 +836,17 @@ class TestAPISpendingViewsPPUBubble(ApiTestBase):
             {
                 "series": [
                     {
-                        "y": 0.09,
+                        "y": 0.08,
                         "x": 1,
                         "z": 32,
                         "name": "Chlortalidone 50mg tablets",
-                        "mean_ppu": 0.08875,
+                        "mean_ppu": 0.0843125,
                     }
                 ],
                 "categories": [
                     {"is_generic": True, "name": "Chlortalidone 50mg tablets"}
                 ],
-                "plotline": 0.08875,
+                "plotline": 0.0843125,
             },
         )
 
@@ -860,28 +857,29 @@ class TestAPISpendingViewsPPUBubble(ApiTestBase):
         url = self.api_prefix + url
         response = self.client.get(url, follow=True)
         data = _parse_json_response(response)
+        data = round_floats(data)
         self.assertEqual(
             data,
             {
                 "series": [
                     {
-                        "y": 0.09,
                         "x": 1,
-                        "z": 32,
+                        "y": 0.08,
+                        "z": 32.0,
                         "name": "Chlortalidone 50mg tablets",
-                        "mean_ppu": 0.098,
+                        "mean_ppu": 0.0931,
                     },
                     {
-                        "y": 0.1,
                         "x": 1,
-                        "z": 128,
+                        "y": 0.1,
+                        "z": 128.0,
                         "name": "Chlortalidone 50mg tablets",
-                        "mean_ppu": 0.098,
+                        "mean_ppu": 0.0931,
                     },
                 ],
                 "categories": [
                     {"is_generic": True, "name": "Chlortalidone 50mg tablets"}
                 ],
-                "plotline": 0.08875,
+                "plotline": 0.0843125,
             },
         )

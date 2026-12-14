@@ -4,6 +4,7 @@
   "description": "Bath and Shower emollients per 1000 patients",
   "numerator_short": "Bath and Shower emollients cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Bath and shower emollients cost (£) per 1000 patients",
   "why_it_matters": [
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#bath-and-shower-preparations-for-dry-and-pruritic-skin-conditions-updated-2023' target='_blank'>",
     "NHS England guidance states</a>:</p>",
@@ -11,13 +12,8 @@
     "because they are not clinically- or cost-effective.</p>",
     "<p>'Leave-on' emollient moisturisers can still be used for treating eczema. These emollients can also be used as a soap substitute.</p>",
     "<p>It is recognised that this recommendation applies only to children; however, it was agreed that it is acceptable to extrapolate this recommendation to apply to adults until other good quality evidence emerges.</p></i>",
-    "NHS England recommend that GPs</a>:",
-      "<ul>",
-      "<li>Do not initiate.</li>",
-      "<li>Deprescribe in patients currently prescribed this medicine.</li>",
-      "<li>Prescribe only if no other item or intervention is clinically appropriate.</li>",
-      "<li>Prescribe only if no other item or intervention is available.</li>",
-      "</ul>"
+    "<p><b>For guidance on when prescribing may be appropriate in some exceptional circumstances, please see the ",
+    "<a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#items-where-prescribing-may-be-appropriate-in-some-exceptional-circumstances' target='_blank'>full NHS England guidance document.</a></b>"
   ],
   "tags": [
     "cost",
@@ -33,7 +29,7 @@
     "SELECT",
     "presentation_code FROM {hscic}.bnf",
     "WHERE",
-      "LOWER(presentation) NOT LIKE '% shampoo%' #exclude all shampoos \n",
+      "LOWER(presentation) NOT LIKE '%shampoo%' #exclude all shampoos \n",
       "AND",
       "(",
        "presentation_code LIKE '1302011%' AND # include all Emollient Bath & Shower Preparation \n",
@@ -55,6 +51,7 @@
        "AND",
          "(",
            "LOWER(presentation) NOT LIKE '%wash cap%' AND # exclude wash caps \n",
+           "LOWER(presentation) NOT LIKE '%washcloth%' AND # exclude washcloth \n",    
            "LOWER(presentation) NOT LIKE '%wash mitts%' AND # exclude wash mitts \n",
            "LOWER(presentation) NOT LIKE '%antimicrobial%'AND  # exclude formulations with antimicrobial in name \n",
            "LOWER(presentation) NOT LIKE '%feminine%' # exclude formulations with feminine in name \n",
@@ -65,10 +62,24 @@
   ],
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "",
-  "date_reviewed": "2023-11-20",
-  "next_review": "2025-11-20",
+  "checked_by": "christopher.wood@phc.ox.ac.uk",
+  "date_reviewed": "2026-08-04",
+  "next_review": "2028-08-04",
   "measure_complexity": "medium",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+   {
+     "date": "2016-11-28",
+     "description": "Created measure.",
+     "action_by": "richard.croker@phc.ox.ac.uk",
+     "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+   },
+   {
+     "date": "2026-08-04",
+     "description": "Checked measure, including URLs and guidance.  Decided not to update to dm+d due to form_route complications.  Single typo fixed.",
+     "action_by": "richard.croker@phc.ox.ac.uk",
+     "checked_by": "christopher.wood@phc.ox.ac.uk"
+   }
+  ]
 }

@@ -9,14 +9,13 @@
 backports.csv
 beautifulsoup4
 crispy-bootstrap3
+cssutils==2.11.1
 diskcache
 django-anymail[mailgun]
 django-cors-headers
 django-crispy-forms
 django-dotenv
-# Django 4.2 is the current LTS release. If you update this remember to update
-# the constraints in .github/dependabot.yml
-django>=4.2,<4.3
+django<6.0
 djangorestframework
 djangorestframework-csv
 google-api-python-client
@@ -24,7 +23,8 @@ google-cloud-bigquery
 google-cloud-storage
 google-cloud-bigquery-storage  # this speeds up access to BQ
 gunicorn
-html2text
+# Newer versions break on our email contents (see #5017)
+html2text==2020.1.16
 html5lib
 lxml
 lz4
@@ -32,18 +32,16 @@ networkx
 numpy
 openpyxl
 pandas-gbq
-pandas
+pandas<3
 premailer
 psycopg2-binary
-pysqlite3-binary
 python-dateutil
-pytz
 raven
 requests-futures
 requests[security]
 scipy
-# Changes to the capitalisation rules in later versions break our tests
-titlecase==0.12.0
+sqlean.py
+titlecase
 xlrd
 
 # test requirements
@@ -60,7 +58,6 @@ django-extensions
 fab-classic
 flake8
 graphviz
-pip-tools
 when-changed
 
 
@@ -70,3 +67,10 @@ seaborn
 lxml
 numpy
 jinja2
+
+# OpenTelemetry
+opentelemetry-sdk
+opentelemetry-instrumentation-django
+opentelemetry-instrumentation-psycopg2
+opentelemetry-instrumentation-sqlite3
+opentelemetry-exporter-otlp-proto-http

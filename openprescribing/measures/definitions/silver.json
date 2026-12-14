@@ -1,19 +1,16 @@
 {
   "name": "Silver dressings",
-  "title": [
-    "silver dressings",
-    "compared with prescribing of all dressings"
-  ],
-  "description": [
-    "Prescribing of silver dressings",
-    "compared with prescribing of all dressings"
-  ],
+  "title": "silver dressings compared with prescribing of all dressings",
+  "description": "Prescribing of silver dressings compared with prescribing of all dressings",
   "numerator_short": "Silver dressing items",
   "denominator_short": "All dressing items",
+  "y_label": "Percentage of dressing items issued as silver dressings",
   "why_it_matters": [
-    "<a href:'https://www.nice.org.uk/advice/ktt14/chapter/evidence-context'>NICE states </a>: There is at present no robust clinical- or cost-effectiveness evidence to support the use of antimicrobial dressings ",
-    "(for example, silver, iodine or honey) over non-medicated dressings for preventing or treating chronic wounds. ",
-    "Indiscriminate use should be discouraged because of concerns over bacterial resistance and toxicity."
+    "<a href:'https://www.nice.org.uk/advice/esmpb2/chapter/key-points-from-the-evidence'>NICE states </a>:",
+    "<i>Systematic reviews and meta‑analyses have identified little good quality evidence from randomised controlled trials (RCTs) to support the ",
+    "use of advanced or antimicrobial dressings (such as iodine, honey or silver dressings) for chronic wounds. As well as being few in number, ",
+    "many of the RCTs have significant limitations and the evidence is generally of low quality There is at present no robust clinical- or ",
+    "cost-effectiveness evidence to support the use of antimicrobial dressings</i>."
   ],
   "tags": [
     "core",
@@ -38,6 +35,13 @@
   ],
   "denominator_type": "bnf_items",
   "denominator_bnf_codes_filter": [
-    "20 # Dressings"
-  ]
+  "20 # Dressings"
+  ],
+  "authored_by": "richard.croker@phc.ox.ac.uk",
+  "checked_by": "andrew.brown@phc.ox.ac.uk",
+  "date_reviewed": "2024-02-12",
+  "next_review": "2026-02-12",
+  "measure_complexity": "low",
+  "measure_type": "bnf_code",
+  "radar_exclude": false
 }

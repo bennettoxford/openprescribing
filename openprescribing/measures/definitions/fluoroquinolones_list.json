@@ -1,0 +1,62 @@
+{
+  "name": "Antibiotic stewardship: fluoroquinolone items per 1000 patients",
+  "title": "Antibiotic stewardship: fluoroquinolone items per 1000 patients",
+  "description": "Number of prescription items for systemic fluoroquinolones per 1000 patients",
+  "numerator_short": "Fluoroquinolone items",
+  "denominator_short": "1000 patients",
+  "y_label": "Prescriptions for fluoroquinolones per 1000 patients",
+  "why_it_matters": [
+    "The <a href='https://www.gov.uk/drug-safety-update/fluoroquinolone-antibiotics-must-now-only-be-prescribed-when-other-commonly-recommended-antibiotics-are-inappropriate'>MHRA advise</a> ",
+    "that due to the risk of disabling and potentially long-lasting or irreversible side effects, systemic fluoroquinolones ",
+    "must only be used in situations when other antibiotics, that are commonly recommended for the infection, are inappropriate."
+  ],
+  "tags": [
+    "antimicrobial",
+    "core",
+    "infections",
+    "safety"
+  ],
+  "url": null,
+  "is_percentage": false,
+  "is_cost_based": false,
+  "low_is_good": true,
+
+  "numerator_type": "bnf_items",
+  "numerator_bnf_codes_query": [
+    "SELECT DISTINCT(bnf_code)",
+    "FROM {measures}.vw__dmd_objs_with_form_route",
+    "WHERE form_route LIKE '%.oral'",
+    "OR form_route LIKE '%.intravenous'",
+    "OR form_route LIKE '%.inhalation'"
+  ],
+  "numerator_bnf_codes_filter": [
+    "050112 # Quinolones"
+  ],
+  "denominator_type": "list_size",
+  "measure_complexity": "low",
+  "measure_type": "custom", 
+  "date_reviewed": "2026-11-16",
+  "next_review": "2028-11-16",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2019-03-25",
+    "description": "Created measure",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "brian.mackenna@phc.ox.ac.uk"
+    },
+    {
+    "date": "2024-02-12",
+    "description": "Measure review, update measure to list size",
+    "action_by": "christopher.wood@phc.ox.ac.uk",
+    "checked_by": "victoria.speed@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-10-26",
+      "description": "Review measure and add change log",
+      "action_by": "victoria.speed@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+    }
+  ]
+}
+  

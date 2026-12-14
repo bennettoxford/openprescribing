@@ -4,6 +4,7 @@
   "description": "Cost of trimipramine per 1000 patients",
   "numerator_short": "Trimipramine cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Trimipramine cost (£) per 1000 patients",
   "why_it_matters": [
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#trimipramine-2017' target='_Blank'>",
     "NHS England guidance states</a>:</p>",
@@ -11,13 +12,8 @@
     "<p>NICE guidance on depression in adults recommends selective serotonin reuptake inhibitor (SSRI) antidepressants first line if indicated as they have a more favourable risk-to-benefit ratio ",
     "compared to TCAs. However, if a TCA is required, more cost-effective TCAs than trimipramine are available.</p>",
     "<p>Due to the significant cost associated with trimipramine and the availability of alternative treatments, the joint clinical working group considered trimipramine suitable for inclusion in this guidance.</p></i>",
-    "<p>NHS England recommend that GPs:",
-    "<ul>",
-    "<li>Do not initiate.</li>",
-    "<li>Deprescribe in patients currently prescribed this medicine.</li>",
-    "<li>Prescribe only if no other item or intervention is clinically appropriate.</li>",
-    "<li>Prescribe only if no other item or intervention is available.</li>",
-    "</ul>"
+    "<p><b>For guidance on when prescribing may be appropriate in some exceptional circumstances, please see the ",
+    "<a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#items-where-prescribing-may-be-appropriate-in-some-exceptional-circumstances' target='_blank'>full NHS England guidance document.</a></b>"
   ],
   "tags": [
     "cost",
@@ -35,11 +31,25 @@
   ],
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2023-08-15",
-  "next_review": "2025-08-15",
+  "checked_by": "caroline.acuda@phc.ox.ac.uk",
+  "date_reviewed": "2026-08-04",
+  "next_review": "2028-08-04",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+  {
+    "date": "2016-11-28",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+  },
+  {
+    "date": "2026-08-04",
+    "description": "Checked measure, including URLs and guidance.  No changes.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "caroline.acuda@phc.ox.ac.uk"
+  }
+  ]
 
 }

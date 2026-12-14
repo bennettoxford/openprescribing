@@ -1,15 +1,12 @@
 {
   "name": "Prescribing of nimodipine",
-  "title": [
-    "Nimodipine: Quantity per 1000 patients"
-  ],
-  "description": [
-    "Quantity (number of tablets) of nimodipine per 1000 patients"
-  ],
+  "title": "Nimodipine: Quantity per 1000 patients",
+  "description": "Quantity of nimodipine tablets per 1000 patients",
   "numerator_short": "Nimodipine quantity",
-  "denominator_short": "1000 Patients",
+  "denominator_short": "1000 patients",
   "why_it_matters": [
-    "The only indication in the BNF for the prescription of nimodipine is in the prevention of ischaemic neurological defects following aneurysmal subarachnoid haemorrhage. The course length is 21 days but most patients will complete the course while admitted or be discharged with the remainder. Extension of this course in primary care may be due to error or miscommunication."
+    "The only indication in the BNF for the prescription of nimodipine is <a href='https://bnf.nice.org.uk/drugs/nimodipine/' target='_Blank'>prevention of ischaemic neurological defects following aneurysmal subarachnoid haemorrhage</a>. ",
+    "The course length is 21 days but most patients will complete the course while admitted or be discharged with the remainder. Extension of this course in primary care may be due to error or miscommunication."
   ],
   "tags": [
     "centralnervous",
@@ -25,19 +22,9 @@
     "0206020M0 # Nimodipine"
   ],
   "denominator_type": "list_size",
-  "authored_by": [
-    "sebastian.bacon@phc.ox.ac.uk"
-  ],
-  "checked_by": [
-    "richard.croker@phc.ox.ac.uk"
-  ],
-  "date_reviewed": [
-    "2019-06-27"
-  ],
-  "next_review": [
-    "2020-06-01"
-  ],
-  "measure_complexity": [
-    "low"
-  ]
+  "date_reviewed": "2024-08-05",
+  "next_review": "2026-08-05",
+  "measure_complexity": "low",
+  "measure_type": "bnf_code",
+  "radar_exclude": true
 }

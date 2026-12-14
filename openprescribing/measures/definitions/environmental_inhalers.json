@@ -1,55 +1,113 @@
 {
-  "name": "Environmental impact of inhalers - prescribing of non-salbutamol Metered Dose Inhalers (MDIs)",
+  "name": "Prescribing of inhalers (excluding salbutamol) with higher Global Warming Potential (GWP) propellant",
   "title": "",
-  "description": "MDIs prescribed as a proportion of all inhalers in BNF Chapter 3, excluding salbutamol",
-  "numerator_short": "MDI inhalers (items)",
+  "description": "Inhalers with higher Global Warming Potential (GWP) propellant prescribed as a proportion of all inhalers in BNF Chapter 3, excluding salbutamol",
+  "numerator_short": "Higher GWP inhalers (items)",
   "denominator_short": "All inhalers (items)",
+  "y_label": "Percentage of non-salbutamol inhalers with higher Global Warming Potential (GWP) propellant prescribed",
   "why_it_matters": [
-    "The NHS has <a href='https://www.england.nhs.uk/greenernhs/a-net-zero-nhs/' target='_Blank'> committed to reducing its carbon footprint by 80% by 2028 to 2032</a>, ",
+    "<p>The updated <a href='https://www.nice.org.uk/guidance/ng245/chapter/Recommendations#principles-of-pharmacological-treatment' target='_Blank'>BTS/NICE/SIGN guidance on asthma management</a> recommends basing inhaler choice on:",
+    "<i>",
+    "<ul>",
+    "<li>an assessment of correct technique</li>",
+    "<li>the preference of the person receiving the treatment</li>",
+    "<li>the lowest environmental impact among suitable devices</li>",
+    "<li>the presence of an integral dose counter.</li>",
+    "</ul></i></p>",
+    "<p>The NHS has <a href='https://www.england.nhs.uk/greenernhs/a-net-zero-nhs/' target='_Blank'> committed to reducing its carbon footprint by 80% by 2028 to 2032</a>, ",
     "including a shift to lower carbon inhalers. Dry powder inhalers (DPIs) and other newer types of inhalers like soft ",
     "mist inhalers are less harmful to the environment than traditional metered dose inhalers (MDIs). </p>",
-    "<p>The <a href='https://www.england.nhs.uk/long-read/national-medicines-optimisation-opportunities-2023-24/#11-improving-respiratory-outcomes-while-reducing-the-carbon-emissions-from-inhalers' target='_Blank'>",
-    "NHS England National Medicines Optimisation Opportunities for 2023/24</a> identify reducing carbon emissions from inhalers as an area for improvement.</p>",
-    "<p><a href='https://www.nice.org.uk/guidance/ng80/resources/inhalers-for-asthma-patient-decision-aid-pdf-6727144573' target='_Blank'>NICE has ",
+    "<p>Newer propellants, such as HFO-1234ze and HFA-152a, are considered to have lower Global Warming Potential (GWP) than the more traditional propellents, such as HFA-134a and HFA-227ea.  HFO-1234ze containing devices are considered to be ",
+    "<a href='https://doi.org/10.1136/thorax-2022-BTSabstracts.66' target='_Blank'>similar to a DPI on a per-dose basis</a>, and HFA-152a has shown to have",
+    "a <a href='https://doi.org/10.1136/bmjresp-2025-004036' target='_Blank'>90% reduction in GWP compared with HFA-134a containing devices</a>.  We will add further devices when their Summary of Product Characteristics ",
+    "list one of these propellants as an excipient.</p>",
+    "<p><a href='https://www.nice.org.uk/guidance/ng245/resources/patient-decision-aid-on-asthma-inhalers-and-climate-change-bts-nice-sign-pdf-13558151917' target='_Blank'>NICE has ",
     "produced a inhaler decision aid</a> to facilitiate discussion about inhaler options.</p>"
   ],
   "tags": [
     "core",
     "greenernhs",
     "nice",
-    "opportunities",
     "respiratory"
   ],  
   "url": null,
   "is_percentage": true,
   "is_cost_based": false,
   "low_is_good": true,
-  "numerator_type": "bnf_items",
+  "numerator_type": "custom",
+  "numerator_columns": [
+    "SUM(p.items) AS numerator"
+  ],
+  "numerator_from": [
+  "{hscic}.normalised_prescribing p ",
+  "INNER JOIN (SELECT DISTINCT bnf_code, form_route FROM {measures}.vw__dmd_objs_with_form_route) AS route ON CONCAT(SUBSTR(p.bnf_code,0,9),'AA', SUBSTR(p.bnf_code,-2), SUBSTR(p.bnf_code,-2)) = route.bnf_code -- joins prescribing data to route table using generic BNF code \n"
+  ],
+  "numerator_where": [
+  "form_route = 'pressurizedinhalation.inhalation' \n",
+  " AND (",
+  "p.bnf_code LIKE '03%' AND  #Respiratory \n",
+  "(p.bnf_code NOT LIKE '0301011R0%' --Salbutamol \n",
+  "AND ",
+  "p.bnf_code NOT IN (\n",
+  "--'0302000C0BPABBF', --Clenil Modulite 100micrograms/dose inhaler WAITING ON PROPELLANT CHANGE LIKELY 2026-11 \n",
+  "--'0302000C0BPACBV',  --Clenil Modulite 200micrograms/dose inhaler  WAITING ON PROPELLANT CHANGE LIKELY 2026-11 \n",
+  "'0302000Y0BBAAAA', --Trixeo Aerosphere 5micrograms/dose / 7.2micrograms/dose / 160micrograms/dose pressurised inhaler (AMP level) \n",
+  "'0302000Y0AAAAAA' --Generic Trixeo (VMP level) \n",
+  ")",
+  ")",
+  ")"
+  ],
   "numerator_bnf_codes_query": [
-    "SELECT DISTINCT(bnf_code)",
-    "FROM {measures}.vw__dmd_objs_with_form_route",
-    "WHERE form_route = 'pressurizedinhalation.inhalation'"
+  "SELECT DISTINCT bnf_code FROM measures.vw__dmd_objs_with_form_route WHERE form_route = 'pressurizedinhalation.inhalation' AND (bnf_code LIKE '03%' AND (bnf_code NOT LIKE '0301011R0%' AND ",
+  "bnf_code NOT IN (\n",
+  "--'0302000C0BPABBF', --Clenil Modulite 100micrograms/dose inhaler WAITING ON PROPELLANT CHANGE LIKELY 2026-11 \n",
+  "--'0302000C0BPACBV',  --Clenil Modulite 200micrograms/dose inhaler  WAITING ON PROPELLANT CHANGE LIKELY 2026-11 \n",
+  "'0302000Y0BBAAAA', --Trixeo Aerosphere 5micrograms/dose / 7.2micrograms/dose / 160micrograms/dose pressurised inhaler (AMP level) \n",
+  "'0302000Y0AAAAAA' --Generic Trixeo (VMP level) \n",
+  ")",
+  ")",
+  ")"
   ],
-  "numerator_bnf_codes_filter": [
-    "03 #Respiratory",
-    "~0301011R0 #Salbutamol"
+  "numerator_is_list_of_bnf_codes": true,
+  "denominator_type": "custom",
+  "denominator_columns": [
+  "SUM(p.items) AS denominator"
   ],
-  "denominator_type": "bnf_items",
-  "denominator_bnf_codes_query": [
-    "SELECT DISTINCT(bnf_code)",
-    "FROM {measures}.vw__dmd_objs_with_form_route",
-    "WHERE form_route IN ('pressurizedinhalation.inhalation', 'powderinhalation.inhalation', 'inhalationsolution.inhalation')"
+  "denominator_from": [
+  "{hscic}.normalised_prescribing p ",
+  "INNER JOIN (SELECT DISTINCT bnf_code, form_route FROM {measures}.vw__dmd_objs_with_form_route) AS route ON CONCAT(SUBSTR(p.bnf_code,0,9),'AA', SUBSTR(p.bnf_code,-2), SUBSTR(p.bnf_code,-2)) = route.bnf_code -- joins prescribing data to route table using generic BNF code \n"
   ],
-  "denominator_bnf_codes_filter": [
-    "03 #Respiratory",
-    "~0301011R0 #Salbutamol"
+  "denominator_where": [
+  "form_route IN ('pressurizedinhalation.inhalation', 'powderinhalation.inhalation', 'inhalationsolution.inhalation') \n",
+  " AND (",
+  "p.bnf_code LIKE '03%' AND  #Respiratory \n",
+  "p.bnf_code NOT LIKE '0301011R0%' --Salbutamol \n",
+  ")"
   ],
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2023-09-12",
-  "next_review": "2024-09-12",
-  "measure_notebook_url":"https://github.com/ebmdatalab/jupyter-notebooks/blob/master/new_measures/Drafts/Enviromental%20Inhalers/Environmental%20Inhalers.ipynb",
+  "date_reviewed": "2026-10-26",
+  "next_review": "2027-10-26",
   "measure_complexity": "medium",
   "measure_type": "dmd",
-  "radar_exclude": "false"
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2019-10-08",
+    "description": "Created measure.",
+    "action_by": "brian.mackenna@phc.ox.ac.uk",
+    "checked_by": "richard.croker@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-10-26",
+      "description": "Updated to exclude inhalers with newer lower GWP propellants from the numerator.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "christopher.wood@phc.ox.ac.uk"
+    }
+  ],
+  "design_notes": [
+  "This measure uses vw__dmd_objs_with_form_route, which collates BNF codes at VMP, VMPP, AMP and AMPP level into a single view, along with a formulation route (e.g. oral.tablet).  This allows us to easily filter for numerator ('pressurizedinhalation.inhalation') ",
+  "and denominator ('pressurizedinhalation.inhalation', 'powderinhalation.inhalation', 'inhalationsolution.inhalation'). ",
+  "Note: We have to manually curate MDIs with the newer propellants, as the dm+d currently doesn't not contain excipients, and we haven't yet found a workable alternative solution.  This may be a suitable consideration during a review.",
+  "Also note: there may be multiple form_route for each presentation, hence the use of DISTINCT bnf_code, to ensure we don't get multiple counts, leading to incorrect values."
+  ]
 }
+

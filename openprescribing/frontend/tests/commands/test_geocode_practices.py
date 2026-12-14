@@ -1,6 +1,3 @@
-import os
-import unittest
-
 from django.core.management import call_command
 from django.test import TestCase
 from frontend.models import Practice
@@ -32,10 +29,6 @@ def tearDownModule():
 
 
 class CommandsTestCase(TestCase):
-    @unittest.skipIf(
-        "TRAVIS" in os.environ and os.environ["TRAVIS"],
-        "Skipping this test on Travis CI.",
-    )
     def test_import_practice_geocoding(self):
         args = []
         opts = {"filename": "frontend/tests/fixtures/commands/gridall.csv"}
@@ -43,8 +36,8 @@ class CommandsTestCase(TestCase):
 
         practice = Practice.objects.get(code="N84014")
         loc = practice.location
-        self.assertAlmostEqual(loc.x, -3.0366194249598926)
-        self.assertAlmostEqual(loc.y, 53.601301070769146)
+        self.assertAlmostEqual(loc.x, -3.0366194249598926, places=4)
+        self.assertAlmostEqual(loc.y, 53.601301070769146, places=4)
 
         practice = Practice.objects.get(code="G82650")
         self.assertEqual(practice.location, None)

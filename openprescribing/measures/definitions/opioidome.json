@@ -4,13 +4,14 @@
   "description": "Total opioid prescribing (as oral morphine equivalence) per 1000 patients",
   "numerator_short": "Total opioids prescribed (in OME mg)",
   "denominator_short": "1000 patients",
+  "y_label": "Oral morphine equivalent (mg) per 1000 patients",
   "why_it_matters": [
     "The <a href='https://www.rcoa.ac.uk/faculty-of-pain-medicine/opioids-aware' target='_Blank'> Opioids Aware</a> project seeks to ",
     "improve prescribing of opioid analgesia.  There is little evidence that opioids are helpful in long term pain, ",
-    "and the risk of <a href='https://fpm.ac.uk/opioids-aware-clinical-use-opioids/opioids-long-term-pain' target='_Blank'> harm increases significantly above 120mg morphine</a> ",
+    "and the risk of <a href='https://fpm.ac.uk/opioids-aware-clinical-use-opioids/opioids-long-term-pain' target='_Blank'> harm increases significantly above 90mg morphine</a> ",
     "(or equivalent) per day, without much increase in benefit. ",
     "<p>The <a href='https://www.england.nhs.uk/long-read/national-medicines-optimisation-opportunities-2023-24/#15-reducing-opioid-use-in-chronic-non-cancer-pain' target='_Blank'>",
-    "NHS England National Medicines Optimisation Opportunities for 2023/24</a> identify reducing opioid use in chronic non-cancer pain as an area for improvement.</p>",
+    "NHS England National Medicines Optimisation Opportunities for 2024/25</a> identify reducing opioid use in chronic non-cancer pain as an area for improvement.</p>",
     "<p>This measure describes the total Oral Morphine Equivalence (OME) in ALL opioid prescribing (excluding prescribing for addiction) ",
     "including low-dose opioids in drugs such as co-codamol and co-dydramol.  This measure is experimental and should be used ",
     "with caution, as OME conversions vary in different reference sources. We have amended the measure to take into account changes in equivalency ",
@@ -44,9 +45,9 @@
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
   "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2023-09-12",
-  "next_review": "2024-09-12",
+  "date_reviewed": "2024-08-05",
+  "next_review": "2025-08-05",
   "measure_complexity": "medium",
   "measure_type": "dmd",
-  "radar_exclude": "false"
+  "radar_exclude": false
 }

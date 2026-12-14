@@ -57,6 +57,11 @@ class Command(BaseCommand):
                 # reported to us via Slack, so if we pull out some nonsense here we
                 # *should* notice.
                 year = re.match(r"\d+", year).group()
+
+                # Fix typo
+                if year == "20251":
+                    year = "2025"
+
                 if len(year) == 2:
                     year = "20" + year
 
@@ -69,6 +74,13 @@ class Command(BaseCommand):
                 continue
 
             csv_url = urljoin(url, a.attrs["href"])
+
+            # Fix broken link
+            csv_url = csv_url.replace(
+                "Part%20VIIIA%20December%2020251.xls_0.csv",
+                "Part%20VIIIA%20December%2020251.xls.csv",
+            )
+
             csv_data = requests.get(csv_url).text
             rows = csv.reader(StringIO(csv_data))
 
@@ -94,23 +106,27 @@ def import_month(rows, date):
 
     # The third row is column headings
     header_row = next(rows)
-    headers = ["".join((c or "?").lower().split()) for c in header_row]
-    assert headers == [
+    headers = {"".join((c or "?").lower().split()): n for n, c in enumerate(header_row)}
+    required_headers = {
         "medicine",
         "packsize",
-        "?",
-        "vmpsnomedcode",
         "vmppsnomedcode",
         "drugtariffcategory",
         "basicprice",
-    ]
+    }
+    missing_headers = required_headers - headers.keys()
+    assert not missing_headers, (
+        f"Missing required headers: {missing_headers}\n"
+        f"Headers: {headers}\n"
+        f"Original headers: {header_row}"
+    )
 
     with transaction.atomic():
         for row in rows:
-            if all(v is None for v in row):
+            if all(v == "" for v in row):
                 continue
 
-            d = dict(zip(headers, row))
+            d = {k: row[n] for k, n in headers.items()}
 
             if d["basicprice"] is None:
                 msg = "Missing price for {} Drug Tariff for {}".format(
@@ -130,10 +146,13 @@ def import_month(rows, date):
 
 
 def get_tariff_cat_id(cat):
+    # These IDs come from the dmd.DtPaymentCategory model.
     if "Category A" in cat:
         return 1
     elif "Category C" in cat:
         return 3
+    elif "Category H" in cat:
+        return 15
     elif "Category M" in cat:
         return 11
     else:

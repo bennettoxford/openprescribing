@@ -9,7 +9,7 @@
 <link href="{% static 'css/select2.min.css' %}" rel="stylesheet">
 <link href="{% static 'css/jquery.nouislider.css' %}" rel="stylesheet">
 <link href="{% static 'css/jquery.nouislider.pips.css' %}" rel="stylesheet">
-<link href='https://api.tiles.mapbox.com/mapbox.js/v2.2.1/mapbox.css' rel='stylesheet' />
+{% include '_map_assets.html' %}
 {% endblock %}
 
 {% block content %}
@@ -54,6 +54,7 @@
             <div id="numIds-wrapper">
                 <select id="numIds" multiple="multiple" style="width: 100%"></select>
             </div>
+            <p class="help-block"><small>Hint: hold Ctrl to select multiple options</small></p>
         </div>
     </div>
     <div class="form-row">
@@ -67,7 +68,6 @@
                 <option value="nothing" selected>nothing</option>
                 <option value="chemical">drugs or BNF sections</option>
                 <option value="total_list_size" selected>total list size</option>
-                <option value="star_pu.oral_antibacterials_item">STAR-PUs for antibiotics</option>
             </select>
         </div>
         <div class="col right">
@@ -81,10 +81,10 @@
         <div class="col middle">
             <select style="width: 100%" id="org" class="form-select not-searchable">
                 <!-- <option value="all" selected>everyone</option> -->
-                <option value="practice">a practice or practices</option>
-                <option value="CCG">a Sub-ICB Location or Locations</option>
-                <option value="pcn">a PCN or PCNs</option>
-                <option value="stp">an ICB or ICBs</option>
+                <option value="practice">Practices</option>
+                <option value="CCG">Sub-ICB Locations</option>
+                <option value="pcn">PCNs</option>
+                <option value="stp">ICBs</option>
                 <option value="regional_team">an NHS England Region</option>
             </select>
         </div>

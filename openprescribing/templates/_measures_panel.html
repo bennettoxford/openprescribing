@@ -93,6 +93,9 @@
                 {{#if measureForSiblingsUrl }}
                   <li><a href="{{ measureForSiblingsUrl }}">Compare all practices in this Sub-ICB Location on this measure</a></li>
                 {{/if}}
+                {{#if improvementRadarUrl }}
+                  <li><a href="{{ improvementRadarUrl }}">See which Sub-ICB locations have most improved on this measure</a></li>
+                {{/if}}
                 {{#if measureUrl }}
                   <li><a href="{{ measureUrl }}">Compare all {{ comparisonOrgTypeHuman }}s in England on this measure</a></li>
                 {{/if}}
@@ -107,7 +110,7 @@
             <div class="descriptive">
               <strong>Tagged as:</strong>
               {{# each tagsForDisplay as |tag index|}}
-                <a href="?tags={{ tag.id }}">{{ tag.name }}</a>{{#unless @last }}, {{/unless}}
+                <a href="{{ ../allMeasuresForOrgUrl }}?tags={{ tag.id }}">{{ tag.name }}</a>{{#unless @last }}, {{/unless}}
               {{/each}}
               {{# unless tagsForDisplay }}<em>No tags yet</em>{{/unless}}
             </div>

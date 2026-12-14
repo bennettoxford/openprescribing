@@ -4,6 +4,7 @@
   "description": "Cost of fentanyl immediate release per 1000 patients",
   "numerator_short": "Fentanyl immediate release cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Fentanyl immediate release cost (£) per 1000 patients",
   "why_it_matters": [
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#immediate-release-fentanyl-updated-2023' target='_blank'>",
     "NHS England guidance states</a>:</p>",
@@ -18,14 +19,8 @@
     "<p>The recommendations also reflect findings from the <a href='https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/940255/PHE_PMR_report_Dec2020.pdf' target='_blank'>",
     "PHE Prescribed Review (September 2019)</a>, which outlined the risks of prescribing that can cause dependence ",
     "or withdrawal and could cause problems for people taking them or coming off them, especially those who have been taking them for a long time.</p></i>",
-    "NHS England recommend that GPs:",
-    "<ul>",
-    "<li>Do not initiate.</li>",
-    "<li>Deprescribe in patients currently prescribed this medicine.</li>",
-    "<li>Prescribe only if no other item or intervention is clinically appropriate.</li>",
-    "<li>Prescribe only if no other item or intervention is available.</li>",
-    "<li>Prescribe only if for a named indication in this guidance.</li>",
-    "</ul>"
+    "<p><b>For guidance on when prescribing may be appropriate in some exceptional circumstances, please see the ",
+    "<a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#items-where-prescribing-may-be-appropriate-in-some-exceptional-circumstances' target='_blank'>full NHS England guidance document.</a></b>"
   ],
   "tags": [
     "cost",
@@ -53,10 +48,24 @@
   ],
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2023-09-12",
-  "next_review": "2025-09-12",
+  "checked_by": "caroline.acuda@phc.ox.ac.uk",
+  "date_reviewed": "2026-08-04",
+  "next_review": "2028-08-04",
   "measure_complexity": "low",
   "measure_type": "dmd",
-  "radar_exclude": false  
+  "radar_exclude": false,
+  "change_log": [
+  {
+    "date": "2016-11-28",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+  },
+  {
+    "date": "2026-08-04",
+    "description": "Checked measure, including URLs and guidance.  No changes.  SQL still gives correct products",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "caroline.acuda@phc.ox.ac.uk"
+  }
+  ]
 }

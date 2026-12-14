@@ -2,8 +2,9 @@
   "name": "Items which should not routinely be prescribed in primary care - silk garments",
   "title":"Silk garments cost per 1000 patients",
   "description":"Silk garments per 1000 patients",
-  "numerator_short": "Silk garments (£)",
+  "numerator_short": "Silk garments cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Silk garments cost (£) per 1000 patients",
   "why_it_matters": [
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#silk-garments-2019' target='_blank'>",
     "NHS England guidance states</a>:</p>",
@@ -39,10 +40,24 @@
   ],
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2023-08-29",
-  "next_review": "2025-08-29",
+  "checked_by": "caroline.acuda@phc.ox.ac.uk",
+  "date_reviewed": "2026-08-04",
+  "next_review": "2028-08-04",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+  {
+    "date": "2016-11-28",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+  },
+  {
+    "date": "2026-08-04",
+    "description": "Checked measure, including URLs and guidance.  No changes.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "caroline.acuda@phc.ox.ac.uk"
+  }
+  ]
 }

@@ -5,7 +5,7 @@ from frontend.models import Measure, MeasureGlobal, MeasureValue, Presentation
 from matrixstore.db import get_db, get_row_grouper
 from rest_framework.decorators import api_view, renderer_classes
 from rest_framework.exceptions import APIException
-from rest_framework.renderers import BrowsableAPIRenderer, JSONRenderer
+from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 from rest_framework_csv.renderers import CSVRenderer
 
@@ -66,6 +66,7 @@ def measure_global(request, format=None):
                 "is_cost_based": measure.is_cost_based,
                 "is_percentage": measure.is_percentage,
                 "low_is_good": measure.low_is_good,
+                "radar_include": not measure.radar_exclude,
                 "tags_focus": tags_focus,
                 "numerator_is_list_of_bnf_codes": measure.numerator_is_list_of_bnf_codes,
                 "analyse_url": measure.analyse_url,
@@ -137,10 +138,8 @@ def measure_numerators_by_org(request, format=None):
                 "cost": actual_cost / 100.0,
             }
         )
-    # Equivalent to ORDER BY and LIMIT
+    # Sort by whatever is the appropriate field for this measure
     results.sort(key=lambda i: i[sort_field], reverse=True)
-    results = results[:50]
-    # Fetch names after truncating results so we have fewer to look up
     names = Presentation.names_for_bnf_codes([i["bnf_code"] for i in results])
     for item in results:
         # Occasional issues with BNF code updates mean we temporarily can't
@@ -201,9 +200,7 @@ def _get_prescribing_for_bnf_codes(bnf_codes):
           presentation
         WHERE
           bnf_code IN ({})
-        """.format(
-            ",".join(["?"] * len(bnf_codes))
-        ),
+        """.format(",".join(["?"] * len(bnf_codes))),
         bnf_codes,
     )
 
@@ -223,31 +220,31 @@ class MeasureValueCSVRenderer(CSVRenderer):
 
 
 @api_view(["GET"])
-@renderer_classes([JSONRenderer, BrowsableAPIRenderer, MeasureValueCSVRenderer])
+@renderer_classes([JSONRenderer, MeasureValueCSVRenderer])
 def measure_by_regional_team(request, format=None):
     return _measure_by_org(request, "regional_team")
 
 
 @api_view(["GET"])
-@renderer_classes([JSONRenderer, BrowsableAPIRenderer, MeasureValueCSVRenderer])
+@renderer_classes([JSONRenderer, MeasureValueCSVRenderer])
 def measure_by_stp(request, format=None):
     return _measure_by_org(request, "stp")
 
 
 @api_view(["GET"])
-@renderer_classes([JSONRenderer, BrowsableAPIRenderer, MeasureValueCSVRenderer])
+@renderer_classes([JSONRenderer, MeasureValueCSVRenderer])
 def measure_by_ccg(request, format=None):
     return _measure_by_org(request, "ccg")
 
 
 @api_view(["GET"])
-@renderer_classes([JSONRenderer, BrowsableAPIRenderer, MeasureValueCSVRenderer])
+@renderer_classes([JSONRenderer, MeasureValueCSVRenderer])
 def measure_by_pcn(request, format=None):
     return _measure_by_org(request, "pcn")
 
 
 @api_view(["GET"])
-@renderer_classes([JSONRenderer, BrowsableAPIRenderer, MeasureValueCSVRenderer])
+@renderer_classes([JSONRenderer, MeasureValueCSVRenderer])
 def measure_by_practice(request, format=None):
     return _measure_by_org(request, "practice")
 
@@ -324,6 +321,7 @@ def _roll_up_measure_values(measure_values, org_type):
                 "is_cost_based": measure.is_cost_based,
                 "is_percentage": measure.is_percentage,
                 "low_is_good": measure.low_is_good,
+                "radar_include": not measure.radar_exclude,
                 "tags": _hydrate_tags(measure.tags),
                 "data": [measure_value_data],
             }

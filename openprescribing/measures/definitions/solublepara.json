@@ -1,17 +1,12 @@
 {
   "name": "Soluble/effervescent forms of paracetamol and co-codamol",
-  "title": [
-    "soluble/effervescent forms of paracetamol and co-codamol ",
-    "as a percentage of prescribing of all paracetamol and co-codamol tablets and capsules"
-  ],
-  "description": [
-    "Prescribing of soluble/effervescent forms of paracetamol and co-codamol ",
-    "as a percentage of prescribing of all paracetamol and co-codamol tablets and capsules"
-  ],
+  "title": "Soluble/effervescent forms of paracetamol and co-codamol as a percentage of prescribing of all paracetamol and co-codamol tablets and capsules",
+  "description": "Prescribing of soluble/effervescent forms of paracetamol and co-codamol as a percentage of prescribing of all paracetamol and co-codamol tablets and capsules",
   "numerator_short": "Soluble paracetamol and co-codamol",
   "denominator_short": "All paracetamol and co-codamol tabs and caps",
+  "y_label": "Percentage of paracetamol and co-codamol tablets/capsules prescribed as soluble form",
   "why_it_matters": [
-    "Soluble and effervescent preparations of analgesics contain <a href='https://www.sps.nhs.uk/wp-content/uploads/2014/09/NW-QA145.6-What-is-the-sodium-content-of-medicines-1.doc'>",
+    "Soluble and effervescent preparations of analgesics contain <a href='https://www.sps.nhs.uk/articles/sodium-content-of-cold-and-flu-preparations-and-painkillers/'>",
     "high sodium content.</a> 8 soluble paracetamol per day will exceed the recommended sodium intake for an adult of 2.4g (6g salt). ",
     "In addition, these products are considerably more expensive than standard tablets or capsules. ",
     "Therefore, ideally they should only be recommended in patients with genuine swallowing difficulties."
@@ -42,5 +37,12 @@
     "0407010H0%AA # Paracet_Cap 500mg (brands and generic)",
     "0407010H0%AM # Paracet_Tab 500mg (brands and generic)",
     "0407010H0%AQ # Paracet_Tab Solb 500mg (brands and generic)"
-  ]
+  ],
+  "authored_by": "richard.croker@phc.ox.ac.uk",
+  "checked_by": "andrew.brown@phc.ox.ac.uk",
+  "date_reviewed": "2024-02-12",
+  "next_review": "2026-02-12",
+  "measure_complexity": "low",
+  "measure_type": "bnf_code",
+  "radar_exclude": false
 }

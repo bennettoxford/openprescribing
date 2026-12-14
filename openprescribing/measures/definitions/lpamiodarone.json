@@ -4,6 +4,7 @@
   "description": "Cost of amiodarone per 1000 patients",
   "numerator_short": "Amiodarone cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Amiodarone cost (£) per 1000 patients",
   "why_it_matters": [
   "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#amiodarone-updated-2023' target='_blank'>",
   "NHS England guidance states</a>:</p>",
@@ -12,14 +13,8 @@
   "have failed or is in line with NICE Guidance CG180.</p>",
   "<p>Where there is an existing cohort of patients taking amiodarone who are not currently under shared care, it is recommended that these patients ",
   "are reviewed to ensure that prescribing remains safe and appropriate and a shared care arrangement is introduced.</p></i>",
-  "NHS England recommend that GPs</a>:",
-    "<ul>",
-    "<li>Do not initiate.</li>",
-    "<li>Deprescribe in patients currently prescribed this medicine.</li>",
-    "<li>Prescribe only if no other item or intervention is clinically appropriate.</li>",
-    "<li>Prescribe only if no other item or intervention is available.</li>",
-    "<li>Prescribe only if for a named indication in this guidance.</li>",
-    "</ul>"
+  "<p><b>For guidance on when prescribing may be appropriate in some exceptional circumstances, please see the ",
+  "<a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#items-where-prescribing-may-be-appropriate-in-some-exceptional-circumstances' target='_blank'>full NHS England guidance document.</a></b>"
   ],
   "tags": [
     "cost",
@@ -39,9 +34,23 @@
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
   "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2023-09-12",
-  "next_review": "2025-09-12",
+  "date_reviewed": "2026-08-04",
+  "next_review": "2028-08-04",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+  {
+    "date": "2016-11-28",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+  },
+  {
+    "date": "2026-08-04",
+    "description": "Checked measure, including URLs and guidance.  No changes.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "christopher.wood@phc.ox.ac.uk"
+  }
+  ]
 }

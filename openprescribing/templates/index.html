@@ -1,20 +1,22 @@
 {% extends "base.html" %}
 {% load template_extras %}
+{% load static %}
 
 {% block title %}Home{% endblock %}
 {% block active_class %}home{% endblock %}
 
 {% block content %}
 
-<h1>Explore England's prescribing data</h1>
 
 <div class="row">
 
   <div class="col-md-9">
 
-    <p>Every month, the NHS in England publishes <a href="https://digital.nhs.uk/practice-level-prescribing-summary">anonymised data</a> about the drugs prescribed by GPs. But the raw data files are large and unwieldy, with more than 700 million rows. We're making it easier for GPs, managers and everyone to explore - supporting safer, more efficient prescribing.</p>
+    <h1>Explore England's prescribing data</h1>
 
-    <p>How to cite: If you use our data or graphs, please cite as <em>OpenPrescribing.net, Bennett Institute for Applied Data Science, University of Oxford, {% current_time "%Y" %}</em> so that others can find us and use our tools.</p>
+    <p>Every month, the NHS in England publishes <a href="https://opendata.nhsbsa.net/dataset/english-prescribing-data-epd">anonymised data</a> about prescriptions issued by GPs. But the raw files are large and unwieldy, with around 17 million rows of data per month. We've made it easier for everyone to explore - supporting safer, more efficient prescribing.</p>
+
+    <p><strong>How to cite:</strong> If you use our primary care data or graphs, please cite <em>OpenPrescribing.net, Bennett Institute for Applied Data Science, University of Oxford, {% current_time "%Y" %}</em>. If you use <strong>OpenPrescribing Hospitals</strong>, please cite our <a href="https://doi.org/10.2196/92041">hospital paper</a>. This helps others find our work and use our tools.</p>
 
 
     <h2>Explore the data</h2>
@@ -42,11 +44,24 @@
 
       <div class="col-lg-6 col-md-6 col-sm-6">
         <h3>Spot national trends</h3>
-        <p>See how national prescribing trends have changed since 2010, for any drug or <a href="https://en.wikipedia.org/wiki/British_National_Formulary">BNF section</a> that interests you.</p>
+        <p>See how national prescribing trends have changed in the last 5 years for any drug or <a href="https://en.wikipedia.org/wiki/British_National_Formulary">BNF section</a> that interests you.</p>
         <a href="{% url 'all_chemicals' %}" class="btn btn-lg btn-info">Find a drug &raquo;</a>
       </div>
     </div>
 
+    <div class="row">
+      <div class="col-lg-6 col-md-6 col-sm-6">
+        <h3><b>NEW</b> Look at your hospital</b></h3>
+        <p>We now include hospital drug data. Look at dashboards, a hospital's data submission history, or make a custom query.</p>
+        <a href="https://hospitals.openprescribing.net/" class="btn btn-lg btn-info">Find a hospital &raquo;</a>
+      </div>
+
+      <div class="col-lg-6 col-md-6 col-sm-6">
+        <h3>Drug Tariff</h3>
+        <p>We've got Drug Tariff data for England from 2010.  Find prices, look at price concessions, and chart how they've changed over time.</p>
+        <a href="{% url 'tariff_index' %}" class="btn btn-lg btn-info">Look at prices &raquo;</a>
+      </div>
+    </div>
     <hr/>
 
     <p>Read more <a href="{% url 'about' %}">about the site</a> and see our <a href="{% url 'faq' %}">FAQs</a>. In particular, note our <a href="{% url 'faq' %}#cite">guidelines for using this data</a>.</p>
@@ -54,7 +69,35 @@
   </div>
 
   <div class="col-md-3">
-    {% include '_mailchimp_signup.html' %}
+    <h3>Latest News</h3>
+
+    {% if news_feed %}
+
+      {% for item in news_feed %}
+
+        <div class="latest-news-item">
+          <a href="{{ item.link }}"><img src="{{ item.image }}"></a>
+          <small class="text-muted">{{ item.date | date:"j M Y" }}</small>
+          <p><a href="{{ item.link }}">{{ item.title }}</a></p>
+        </div>
+
+      {% endfor %}
+
+    {% else %}
+
+        <div class="latest-news-item">
+          <a href="https://www.bennett.ox.ac.uk/openprescribing/blog/">
+            <img src="{% static 'img/footer-bennett.svg' %}">
+          </a>
+          <p style="margin-top: 5px">
+            <a href="https://www.bennett.ox.ac.uk/openprescribing/blog/">
+              Read the latest news from OpenPrescribing on the Bennett Institute blog
+            </a>
+          </p>
+        </div>
+
+    {% endif %}
+
   </div>
 
 </div>

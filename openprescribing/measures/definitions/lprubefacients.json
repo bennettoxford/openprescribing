@@ -4,6 +4,7 @@
   "description":"Cost of rubefacients per 1000 patients",
   "numerator_short": "Rubefacients cost (£)",
   "denominator_short": "1000 patients",
+  "y_label": "Rubefacients cost (£) per 1000 patients",
   "why_it_matters": [
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/",
     "#rubefacients-benzydamine-mucopolysaccharide-and-cooling-products-excluding-topical-nsaids-and-capsaicin-updated-2023' target='_blank'>",
@@ -20,13 +21,8 @@
     "<p>The Clinical Knowledge Summary on sprains and strains (NICE, 2020) does not specifically discuss cooling sprays and gels, but does suggest ice is used for self-management strategies",
     "in the first 48-72 hours after injury.</p>",
     "<p>Due to limited evidence and the NICE recommendations, the joint clinical working group considered these additional products suitable for inclusion in this category.</p></i>",
-    "<p>NHS England recommend that GPs:",
-    "<ul>",
-    "<li>Do not initiate.</li>",
-    "<li>Deprescribe in patients currently prescribed this medicine.</li>",
-    "<li>Prescribe only if no other item or intervention is clinically appropriate.</li>",
-    "<li>Prescribe only if no other item or intervention is available.</li>",
-    "</ul>"
+    "<p><b>For guidance on when prescribing may be appropriate in some exceptional circumstances, please see the ",
+    "<a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#items-where-prescribing-may-be-appropriate-in-some-exceptional-circumstances' target='_blank'>full NHS England guidance document.</a></b>"
   ],
   "tags": [
     "cost",
@@ -41,19 +37,22 @@
   "numerator_type": "bnf_cost",
   "numerator_bnf_codes_filter": [
     "1003020 # Rubefacients, topical NSAIDS, capsaicin and poultice",
-    "~100302010 # Ketoprofen",
+    "~1003020AD # Arnica montana",
     "~1003020AA # Capsaicin",
     "~1003020AF # Diclofenac diethyl",
+    "~1003020U0 # Diclofenac sodium",
     "~1003020M0 # Felbinac",
+    "~1003020W0 # Heparinoid",
     "~1003020P0 # Ibuprofen",
-    "~1003020R0 # Piroxicam",
-    "~1003020U0 # Diclofenac sodium"
+    "~1003020L0 # Kaolin Heavy",
+    "~100302010 # Ketoprofen",
+    "~1003020R0 # Piroxicam"
   ],
   "denominator_type": "list_size",
   "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2023-09-05",
-  "next_review": "2025-09-05",
+  "checked_by": "christopher.wood@phc.ox.ac.uk",
+  "date_reviewed": "2024-09-17",
+  "next_review": "2026-09-17",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
   "radar_exclude": false

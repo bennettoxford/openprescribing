@@ -324,6 +324,7 @@ var utils = {
     var measureForAllPracticesUrl;
     var measureForAllCCGsUrl;
     var measureForSiblingsUrl;
+    var improvementRadarUrl;
     var context = {};
     var _this = this;
 
@@ -366,6 +367,12 @@ var utils = {
       options.measureForSiblingsUrlTemplate,
       context
     );
+    if (d.radar_include) {
+        improvementRadarUrl = _this._buildUrl(
+          options.improvementRadarUrlTemplate,
+          context
+        );
+    }
     tagsFocusUrl = _this._buildUrl(
       options.tagsFocusUrlTemplate,
       context
@@ -439,6 +446,8 @@ var utils = {
       measureForAllPracticesUrl: measureForAllPracticesUrl,
       measureForAllCCGsUrl: measureForAllCCGsUrl,
       measureForSiblingsUrl: measureForSiblingsUrl,
+      allMeasuresForOrgUrl: options.allMeasuresForOrgUrl || "",
+      improvementRadarUrl: improvementRadarUrl,
       chartExplanation: chartExplanation,
       tags: d.tags,
       tagsForDisplay: (d.tags || []).filter(function(t) { return t.id !== 'core'; })
