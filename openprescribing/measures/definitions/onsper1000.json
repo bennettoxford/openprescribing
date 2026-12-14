@@ -28,7 +28,7 @@
   "low_is_good": true,
   "numerator_type": "bnf_cost",
   "numerator_bnf_codes_filter": [
-    "091301 # ONSStandard"
+    "091301 # ONS - Standard"
   ],
   "denominator_type": "list_size",
   "measure_complexity": "low",
