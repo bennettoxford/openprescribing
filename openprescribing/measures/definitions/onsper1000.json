@@ -30,5 +30,19 @@
   "numerator_bnf_codes_filter": [
     "091301 # ONSStandard"
   ],
-  "denominator_type": "list_size"
- }
+  "denominator_type": "list_size",
+  "measure_complexity": "low",
+  "measure_type": "bnf_code", 
+  "date_reviewed": "2026-12-14",
+  "next_review": "2028-12-14",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2026-12-14",
+    "description": "Created measure",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": ""
+    }
+  ]
+}
+  
