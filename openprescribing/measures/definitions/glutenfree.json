@@ -28,10 +28,8 @@
     "091346 # Non-ACBS gluten free food"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-08-06",
-  "next_review": "2026-08-06",
+  "date_reviewed": "2026-12-14",
+  "next_review": "2028-12-14",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
   "radar_exclude": false,
