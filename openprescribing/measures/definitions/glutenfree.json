@@ -6,11 +6,11 @@
   "denominator_short": "1000 patients",
   "y_label": "Cost (£) per 1000 patients",
   "why_it_matters": [
-    "Gluten-free products are available on prescription for patients who have a biopsy-confirmed diagnosis of coeliac disease. ",
-    "These products are also now available to purchase, e.g. from supermarkets.",
+    "Gluten-free products are available on prescription for patients who have an established diagnosis of coeliac disease. ",
+    "These products are also widely available to purchase, e.g. from supermarkets.",
     "Following a <a href='https://www.gov.uk/government/consultations/availability-of-gluten-free-foods-on-nhs-prescription' target='_Blank'>",
-    "consultation</a> in 2017, the Drug Tariff was amended to only allow gluten-free breads or gluten-free food mixes on prescription.",
-    "Please note this list now excludes low-protein products which are also categorised by dm+d and NHSBSA as being gluten-free, as",
+    "consultation</a> in 2017, the Drug Tariff was amended to only allow gluten-free breads or gluten-free food mixes on prescription in England.",
+    "This measure excludes low-protein products which are also categorised by dm+d and NHSBSA as being gluten-free, as",
     "these products have different indications for ACBS use."
   ],
   "tags": [
@@ -34,5 +34,34 @@
   "next_review": "2026-08-06",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+	  {
+      "date": "2017-09-27",
+      "description": "Created measure.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+	  {
+      "date": "2019-06-25",
+      "description": "Removed low-protein products from the measure.",
+      "action_by": "richard.croker@phc.ox.ac.uk"
+    },
+    {
+      "date": "2023-03-27",
+      "description": "Updated to to reflect new BNF code structure for nutrition.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "andrew.brown@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-14",
+      "description": "Measure reviewed. Minor wording changes.",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": ""
+    }
+  ],
+"design_notes": [
+    "This measure uses BNF codes based on the newer BNF structure (091327 and 091346).",
+    "A very small number of gluten-free products are still prescribed using older BNF codes within 090401. These are not included as the impact on recent measure results is minimal - https://openprescribing.net/bnf/090401/."
+  ]
 }
