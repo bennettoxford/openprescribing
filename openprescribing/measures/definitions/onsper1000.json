@@ -1,0 +1,54 @@
+{
+  "name": "Cost of Oral Nutritional Supplements (ONS) per 1000 patients",
+  "title": "Cost of Oral Nutritional Supplements (ONS) per 1000 patients",
+  "description": "Cost of Oral Nutritional Supplements (ONS) per 1000 patients",
+  "numerator_short": "Cost of ONS (£)",
+  "denominator_short": "1000 patients",
+  "why_it_matters":
+  [
+    "Oral Nutritional Supplements (ONS) are a range of nutritional products designed to support nutritional needs for patients with malnutrition. ",
+	"They are most commonly prescribed as ready-made drinks, but are also available in other types such as powders and desserts. The use of ONS continues to increase ",
+    "and as of late 2026 costs around <a href= 'https://openprescribing.net/bnf/091301/' target='_Blank'>£20m per month in the NHS in England</a>.</p>",
+    "<p>The British Dietetic Association advice on ",
+    "<i><a href= 'https://www.bda.uk.com/food-health/your-health/nutrition-and-covid-19-recovery-hub/professionals/advice/supporting-patients-at-risk-of-malnutrition.html' target='_Blank'> supporting patients at risk of malnutrition</a></i> includes:",
+    "<ul>",
+    "<li><i>Aim for the 'Food first' principle, which means addressing all nutritional needs through the use of food rather than supplements...</li>",
+    "<li>Only consider ONS if the patient is at risk of malnutrition and is unable to meet their nutritional requirements through food and nutritious fluids alone...</li>",
+    "<li>ONS should generally be used on a short term basis, ONS are rarely required for more than three months...</li>",
+    "<li>Once therapy with ONS has been started, it is crucial to review progress to avoid unintended complications such as excess weight gain. Nutritional status and nutritional goals should be monitored at regular intervals.</i></li>",
+    "</ul></p>",
+	"<a href= 'https://www.nice.org.uk/guidance/cg32' target='_Blank'>NICE guidance on nutrition support for adults (CG32)</a> recommends that nutrition support, including ONS, should only be considered for patients who are malnourished or at risk of malnutrition, ",
+	"with specific criteria relating to BMI, unintentional weight loss, nutritional intake and nutritional needs.</p>",
+    "<p>Despite its widespread use, various studies and audits have shown that ONS is often used outside best practice guidance.</p>",
+	"<p><b>Please note: This measure looks specifically at 'standard' adult ONS. Other ONS products such as paediatric ONS products and ONS for specific clinical conditions are outside the scope of this measure.</b></p>"
+  ],
+  "tags": [
+    "core",
+	"nice",
+    "nutrition"
+  ],
+  "url": null,
+  "is_percentage": false,
+  "is_cost_based": true,
+  "low_is_good": true,
+  "numerator_type": "bnf_cost",
+  "numerator_bnf_codes_filter": [
+    "091301 # ONS - Standard",
+	"091331 # Non-ACBS ONS"  
+  ],
+  "denominator_type": "list_size",
+  "measure_complexity": "low",
+  "measure_type": "bnf_code", 
+  "date_reviewed": "2026-12-14",
+  "next_review": "2028-12-14",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2026-12-14",
+    "description": "Created measure",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "christopher.wood@phc.ox.ac.uk"
+    }
+  ]
+}
+  
