@@ -57,7 +57,7 @@
     ")",
     "AND ",
     "-- Clenil 100 and 200 low carbon from November 2026\n",
-    "(DATE(month) < '2026-08-01' --TEMP PLACEHOLDER DATE FOR TESTING\n",
+    "(DATE(month) < '2026-11-01' ",
     "OR p.bnf_code NOT IN (",
     "'0302000C0BPABBF', --Clenil Modulite 100micrograms/dose inhaler \n",
     "'0302000C0BPACBV'  --Clenil Modulite 200micrograms/dose inhaler \n",
