@@ -55,6 +55,6 @@
  ],
  "design_notes": [
    "The view `vw__dmd_amps_vmps_with_formulation` was created to allow us to identify VTMs (paracetamol and co-codamol) products with formulations of soluble and effervescent tablets.  This change allows automatic identification of any product, e.g. of different strength, ",
-   "whereas the old version required identification at presentation level"."
+   "whereas the old version required identification at presentation level."
  ]
 }
