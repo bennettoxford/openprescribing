@@ -6,27 +6,24 @@
   "denominator_short": "1000 patients",
   "y_label": "Herbal medicines cost (£) per 1000 patients",
   "why_it_matters": [
-
     "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#herbal-treatments-and-other-natural-products-updated-2023' target='_blank'>",
     "NHS England guidance states</a>:</p>",
     "<p><i>Under a traditional herbal registration (THR) there is no requirement to prove scientifically that a product works; the registration is based on longstanding use of the product as a traditional medicine.</p>",
     "<p>Due to the lack of scientific evidence required to register these products with the MHRA, the joint clinical working group felt that they were suitable for inclusion in this guidance.</p>",
     "<p>In addition to herbal treatments with a THR, other natural products without robust evidence of clinical effectiveness should not be prescribed at NHS expense and fall within these recommendations. ",
     "These products do not have a THR, are not recognised as supplements in the NHS Drug Tariff and do not appear as medicines in the BNF. ",
-    "These include:",
+    "These include:</p>",
     "<ul>",
     "<li>natural oils, eg eucalyptus and almond</li>",
     "<li>coenzyme Q10 (ubiquinone and ubidecarenone)</li>",
     "<li>evening primrose (gamolenic acid).</li>",
     "</ul>",
-    "</p>",
     "<p>MHRA withdrew the licence for 2-gamolenic acid preparations in 2002 due to a lack of evidence of efficacy.</i></p>",
-    "NHS England recommend that GPs</a>:",
+    "NHS England recommend that GPs:</p>",
     "<ul>",
     "<li>Do not initiate.</li>",
     "<li>Deprescribe in patients currently prescribed this medicine.</li>",
-    "</ul></p>",
-    "<p><b>Please note: this measure does not currently include natural oil preparations.</b>"
+    "</ul>"
   ],
   "tags": [
     "cost",
@@ -39,29 +36,74 @@
   "low_is_good": true,
   "numerator_type": "bnf_cost",
   "numerator_bnf_codes_query": [ 
-    "SELECT DISTINCT v.bnf_code FROM {dmd}.vmp v", 
+    "SELECT DISTINCT v.bnf_code FROM {dmd}.vmp v -- Selects VMP level products containing gamolenic acid or ubidecarenone\n", 
     "INNER JOIN {dmd}.vtm t", 
     "ON t.id = v.vtm",
     "WHERE (LOWER(t.nm) LIKE '%gamolenic%' OR LOWER(t.nm) LIKE '%ubidecarenone%') ",
     "AND v.bnf_code IS NOT NULL",
-    "UNION ALL",
-    "SELECT DISTINCT a.bnf_code FROM {dmd}.amp a",  
+    "UNION DISTINCT",
+    "SELECT DISTINCT a.bnf_code FROM {dmd}.amp a -- Selects AMP level products containing gamolenic acid or ubidecarenone\n",  
     "INNER JOIN {dmd}.vmp v ON a.vmp = v.id",
     "INNER JOIN {dmd}.vtm t ON t.id = v.vtm",
     "WHERE (LOWER(t.nm) LIKE '%gamolenic%' OR LOWER(t.nm) LIKE '%ubidecarenone%') ",
     "AND a.bnf_code IS NOT NULL",
-    "UNION ALL",
-    "SELECT DISTINCT bnf_code FROM {dmd}.amp",
-    "WHERE lic_auth = 4",
-    "AND bnf_code NOT LIKE '190203%'"
+    "UNION DISTINCT",
+    "SELECT DISTINCT a.bnf_code FROM {dmd}.amp a",
+    "INNER JOIN {dmd}.vmp v ON a.vmp = v.id",
+    "WHERE",
+    "( -- Selects AMP level products with a traditional herbal registration excluding homeopathy products\n",
+    "lic_auth = 4 -- include amp products with a traditional herbal registration\n",
+    "AND a.bnf_code NOT LIKE '190203%' -- exclude anything in homeopathy section of BNF\n",
+    ") OR ( -- Selects relevant natural oils\n",
+    "a.bnf_code LIKE '190605%'",
+    "AND LOWER(v.nm) NOT LIKE '%cade oil%' AND LOWER(a.nm) NOT LIKE '%cade oil%' -- Excluded due to recognised use in specialist dermatology\n",
+    "AND LOWER(v.nm) NOT LIKE '%olive oil%' AND LOWER(a.nm) NOT LIKE '%olive oil%' -- Excluded due to recognised use in the management of earwax\n",
+    "AND LOWER(v.nm) NOT LIKE '%coconut oil%' AND LOWER(a.nm) NOT LIKE '%coconut oil%' -- Excluded due to recognised use in the management of scalp psoriasis\n", 
+    ")",
+    "UNION DISTINCT",
+    "SELECT DISTINCT v.bnf_code FROM {dmd}.vmp v-- Selects VMP level products with a traditional herbal registration excluding homeopathy products\n",
+    "LEFT JOIN {dmd}.amp a ON a.vmp = v.id",
+    "WHERE",
+    "( -- Selects VMP level products with an AMP with traditional herbal registration excluding homeopathy products\n",
+    "lic_auth = 4 -- include amp products with a traditional herbal registration\n",
+    "AND v.bnf_code NOT LIKE '190203%' -- exclude anything in homeopathy section of BNF\n",
+    ") OR ( -- Selects relevant natural oils\n",
+    "v.bnf_code LIKE '190605%'",
+    "AND LOWER(v.nm) NOT LIKE '%cade oil%' -- Excluded due to recognised use in specialist dermatology\n",
+    "AND LOWER(v.nm) NOT LIKE '%olive oil%' -- Excluded due to recognised use in the management of earwax\n",
+    "AND LOWER(v.nm) NOT LIKE '%coconut oil%' -- Excluded due to recognised use in the management of scalp psoriasis\n", 
+    ")"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-08-06",
-  "next_review": "2025-08-06",
+  "date_reviewed": "2026-12-15",
+  "next_review": "2028-12-15",
   "measure_complexity": "medium",
   "measure_type": "dmd",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+	  {
+      "date": "2019-02-12",
+      "description": "Created measure.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2023-08-21",
+      "description": "Updated measure definition logic to identify products using dm+d fields.",
+      "action_by": "richard.croker@phc.ox.ac.uk"
+    },	  {
+      "date": "2026-12-15",
+      "description": "Reviewed and updated measure definition to include relevant natural oils and VMPs with an associated AMP with a traditional herbal registration.",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": ""
+    }
+  ],
+  "design_notes": [
+      "This measure uses dm+d VTM names to identify products containing gamolenic acid or ubidecarenone at VMP and AMP level.",
+      "Traditional herbal medicines are identified using the AMP licensing authority (lic_auth = 4), excluding products in the homeopathy section of the BNF (190203%).",
+      "VMPs are included where at least one associated AMP has lic_auth = 4. Based on a review of the products currently captured, this appears appropriate but should be reconsidered during future measure reviews.",
+      "Natural oils are identified using BNF paragraph 190605, excluding cade oil, olive oil and coconut oil due to their recognised clinical uses in specialist dermatology, earwax management and scalp psoriasis respectively.",
+      "UNION DISTINCT is used to ensure that BNF codes captured by multiple inclusion criteria are not duplicated."
+  ]
 }
  
