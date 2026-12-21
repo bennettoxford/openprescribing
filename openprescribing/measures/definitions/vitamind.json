@@ -47,7 +47,7 @@
       "AND count.ing_count = 1"
   ],
   "numerator_where": "1 = 1",
-
+  "denominator_type": "list_size",
   "date_reviewed": "2026-12-21",
   "next_review": "2029-01-21",
   "measure_complexity": "medium",
