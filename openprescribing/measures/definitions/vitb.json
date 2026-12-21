@@ -25,18 +25,29 @@
   "is_cost_based": false,
   "low_is_good": true,
   "numerator_type": "bnf_items",
+  "numerator_bnf_codes_query": [
+    "SELECT bnf_code FROM {dmd}.vmp WHERE UPPER(nm) LIKE '%VITAMIN B COM%'",
+    "UNION DISTINCT",
+    "SELECT bnf_code FROM {dmd}.vmp WHERE UPPER(nm) LIKE '%VITAMIN B COM%'",
+    "UNION DISTINCT",
+    "SELECT amp.bnf_code FROM {dmd}.vmp INNER JOIN {dmd}.amp ON vmp.id = amp.vmp WHERE UPPER(vmp.nm) LIKE '%VITAMIN B COM%'"
+  ],
   "numerator_bnf_codes_filter": [
-    "0906027G0%AA # Vit B Co_Tab",
-    "0906027G0%AB # Vit B Co Strong_Tab)"
+    "09 # Nutrition and Blood"
   ],
   "denominator_type": "bnf_items",
-  "denominator_bnf_codes_filter": [
-    "0906027G0%AA # Vit B Co_Tab",
-    "0906027G0%AB # Vit B Co Strong_Tab)",
-    "0906026M0%AF # Thiamine HCl_Tab 50mg",
-    "0906026M0%AG # Thiamine HCl_tab 100mg"
+  "denominator_bnf_codes_query": [
+    "SELECT bnf_code FROM {dmd}.vmp WHERE UPPER(nm) LIKE '%VITAMIN B COM%'",
+    "UNION DISTINCT",
+    "SELECT bnf_code FROM {dmd}.vmp WHERE UPPER(nm) LIKE '%VITAMIN B COM%'",
+    "UNION DISTINCT",
+    "SELECT amp.bnf_code FROM {dmd}.vmp INNER JOIN {dmd}.amp ON vmp.id = amp.vmp WHERE UPPER(vmp.nm) LIKE '%VITAMIN B COM%'",
+    "OR amp.bnf_code LIKE '0906026M0%AF' OR amp.bnf_code LIKE '0906026M0%AG'"
   ],
-    "date_reviewed": "2026-12-08",
+  "denominator_bnf_codes_filter": [
+    "09 # Nutrition and Blood"
+  ],
+  "date_reviewed": "2026-12-08",
   "next_review": "2028-12-08",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
