@@ -6,7 +6,7 @@
   "denominator_short": "Dilitazem items",
   "y_label": "Percentage of MR diltiazem items (>60mg) prescribed generically",
   "why_it_matters": [
-    "https://bnf.nice.org.uk/drugs/diltiazem-hydrochloride/#prescribing-and-dispensing-information'>The BNF states</a>: ",
+    "<a href='https://bnf.nice.org.uk/drugs/diltiazem-hydrochloride/#prescribing-and-dispensing-information'>The BNF states</a>: ",
     "Different versions of modified-release preparations containing more than 60 mg diltiazem hydrochloride may not have the same clinical effect. ",
     "To avoid confusion between these different formulations of diltiazem, prescribers should specify the brand to be dispensed.",
     "You can read more in our detailed paper on <a href='https://doi.org/10.2196/17003'> unsafe prescribing of diltiazem</a>."
