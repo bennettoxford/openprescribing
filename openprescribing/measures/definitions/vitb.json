@@ -28,9 +28,7 @@
   "numerator_bnf_codes_query": [
     "SELECT bnf_code FROM {dmd}.vmp WHERE UPPER(nm) LIKE '%VITAMIN B COM%'",
     "UNION DISTINCT",
-    "SELECT bnf_code FROM {dmd}.vmp WHERE UPPER(nm) LIKE '%VITAMIN B COM%'",
-    "UNION DISTINCT",
-    "SELECT amp.bnf_code FROM {dmd}.vmp INNER JOIN {dmd}.amp ON vmp.id = amp.vmp WHERE UPPER(vmp.nm) LIKE '%VITAMIN B COM%'"
+    "SELECT amp.bnf_code FROM dmd.amp WHERE UPPER(amp.descr) LIKE '%VITAMIN B COM%'"
   ],
   "numerator_bnf_codes_filter": [
     "09 # Nutrition and Blood"
@@ -39,10 +37,9 @@
   "denominator_bnf_codes_query": [
     "SELECT bnf_code FROM {dmd}.vmp WHERE UPPER(nm) LIKE '%VITAMIN B COM%'",
     "UNION DISTINCT",
-    "SELECT bnf_code FROM {dmd}.vmp WHERE UPPER(nm) LIKE '%VITAMIN B COM%'",
+    "SELECT amp.bnf_code FROM dmd.amp WHERE UPPER(amp.descr) LIKE '%VITAMIN B COM%'",
     "UNION DISTINCT",
-    "SELECT amp.bnf_code FROM {dmd}.vmp INNER JOIN {dmd}.amp ON vmp.id = amp.vmp WHERE UPPER(vmp.nm) LIKE '%VITAMIN B COM%'",
-    "OR amp.bnf_code LIKE '0906026M0%AF' OR amp.bnf_code LIKE '0906026M0%AG'"
+    "SELECT DISTINCT bnf_code FROM measures.vw__dmd_amps_vmps_with_formulation WHERE bnf_code LIKE '0906026M0%AF' OR bnf_code LIKE '0906026M0%AG'"
   ],
   "denominator_bnf_codes_filter": [
     "09 # Nutrition and Blood"
