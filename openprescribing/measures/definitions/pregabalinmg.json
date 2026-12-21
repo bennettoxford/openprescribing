@@ -5,9 +5,9 @@
   "why_it_matters": [
     "Pregabalin is increasingly used in neuropathic and other types of pain. ",
     "There are <a href='https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/385791/PHE-NHS_England_pregabalin_and_gabapentin_advice_Dec_2014.pdf' target='_Blank'>concerns about the potential for abuse</a>. ",
-    "The Medicines and Healthcare products Regulatory agency published information stating that prior to starting treatment ",
-    "<a href=https://www.gov.uk/drug-safety-update/improving-information-supplied-with-gabapentinoids-pregabalin-slash-gabapentin-benzodiazepines-and-z-drugs target='_Blank'>",
-    "<i>a discussion should be held with patients to put in place a strategy for reducing or ending treatment. By doing this the risk of addiction, dependence, and drug withdrawal syndrome is reduced.</a></i></p>",
+    "The Medicines and Healthcare products Regulatory Agency <a href=https://www.gov.uk/drug-safety-update/improving-information-supplied-with-gabapentinoids-pregabalin-slash-gabapentin-benzodiazepines-and-z-drugs target='_Blank'>",
+    "published information</a> stating that prior to starting treatment ",
+    "<i>'a discussion should be held with patients to put in place a strategy for reducing or ending treatment. By doing this the risk of addiction, dependence, and drug withdrawal syndrome is reduced.'</i></p>",
     "<p>This measure shows the total amount in milligrams of pregabalin prescribed."
   ],
   "numerator_short": "Total pregabalin prescribed (in milligrams)",
