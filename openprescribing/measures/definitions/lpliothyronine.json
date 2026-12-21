@@ -39,8 +39,8 @@
   "low_is_good": true,
   "numerator_type": "bnf_cost",
   "numerator_bnf_codes_query": [
-    "SELECT DISTINCT bnf_code FROM dmd.vpi AS vpi",
-    "INNER JOIN measures.vw__dmd_amps_vmps_with_formulation AS form ON vpi.vmp = form.vpid",
+    "SELECT DISTINCT bnf_code FROM {dmd}.vpi AS vpi",
+    "INNER JOIN {measures}.vw__dmd_amps_vmps_with_formulation AS form ON vpi.vmp = form.vpid",
     "WHERE vpi.ing IN (61275002, 126204001) -- liothyronine, liothyronine sodium"
   ],
   "denominator_type": "list_size",
