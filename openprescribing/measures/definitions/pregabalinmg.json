@@ -3,8 +3,12 @@
   "title": "pregabalin mg per 1000 patients",
   "description": "Prescribing of pregabalin (total mg) per 1000 patients",
   "why_it_matters": [
-    "Pregabalin is increasingly used in neuropathic and other types of pain. There are <a href='https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/385791/PHE-NHS_England_pregabalin_and_gabapentin_advice_Dec_2014.pdf' target='_Blank'>concerns about the potential for abuse</a>. ",
-    "This measure shows the total amount in milligrams of pregabalin prescribed."
+    "Pregabalin is increasingly used in neuropathic and other types of pain. ",
+    "There are <a href='https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/385791/PHE-NHS_England_pregabalin_and_gabapentin_advice_Dec_2014.pdf' target='_Blank'>concerns about the potential for abuse</a>. ",
+    "The Medicines and Healthcare products Regulatory agency published information stating that prior to starting treatment ",
+    "<a href=https://www.gov.uk/drug-safety-update/improving-information-supplied-with-gabapentinoids-pregabalin-slash-gabapentin-benzodiazepines-and-z-drugs target='_Blank'>",
+    "<i>a discussion should be held with patients to put in place a strategy for reducing or ending treatment. By doing this the risk of addiction, dependence, and drug withdrawal syndrome is reduced.</a></i></p>",
+    "<p>This measure shows the total amount in milligrams of pregabalin prescribed."
   ],
   "numerator_short": "Total pregabalin prescribed (in milligrams)",
   "denominator_short": "1000 patients",
@@ -39,11 +43,26 @@
   "AND i.ing = 415160008 --Pregabalin"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by":"andrew.brown@phc.ox.ac.uk",
-  "date_reviewed":"2024-08-05",
-  "next_review": "2025-08-05",
-  "measure_complexity":"medium",
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-01-21",
+  "measure_complexity": "medium",
   "measure_type": "dmd",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2017-11-07",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Reviewed measure, added MHRA safety guidance",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": ""
+    }
+  ],
+  "design_notes": [
+  "This measure uses dm+d to calculate the total number of milligrams prescribed across different presentations."
+  ]
 }
