@@ -6,7 +6,7 @@
   "y_label": "Liothyronine cost (£) per 1000 patients",
   "denominator_short": "1000 patients",
   "why_it_matters": [
-    "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#liothyronine-including-armour-thyroid-and-liothyronine-combination-products-updated-2023' target='_blank'>",
+    "<p><a href='https://www.england.nhs.uk/long-read/items-which-should-not-routinely-be-prescribed-in-primary-care-policy-guidance/#liothyronine-including-armour-thyroid-and-liothyronine-combination-products-updated-2025' target='_blank'>",
     "NHS England guidance states</a>:</p>",
     "<p><i>Liothyronine (sometimes known as T3) is used to treat hypothyroidism. It has a similar action to levothyroxine but is metabolised faster and has a quicker effect. It is sometimes used in combination with ",
     "levothyroxine in products.</p>",
@@ -38,16 +38,29 @@
   "is_cost_based": true,
   "low_is_good": true,
   "numerator_type": "bnf_cost",
-  "numerator_bnf_codes_filter": [
-    "0602010M0 # Liothyronine Sodium",
-    "0602010Z0 # Levothyroxine Sodium & Liothyronine"
+  "numerator_bnf_codes_query": [
+    "SELECT DISTINCT bnf_code FROM {dmd}.vpi AS vpi",
+    "INNER JOIN {measures}.vw__dmd_amps_vmps_with_formulation AS form ON vpi.vmp = form.vpid",
+    "WHERE vpi.ing IN (61275002, 126204001) -- liothyronine, liothyronine sodium"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-03-05",
-  "next_review": "2026-03-05",
-  "measure_complexity": "low",
-  "measure_type": "bnf_code",
-  "radar_exclude": false
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-01-21",
+  "measure_complexity": "simple",
+  "measure_type": "dmd",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2017-09-27",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Reviewed measure.  Updated links.  Changed to dm+d version",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": ""
+    }
+  ]
 }
