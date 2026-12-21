@@ -29,12 +29,23 @@
     "040201010 # acetate",
     "0402020Z0 # decanoate"
   ],
-  "authored_by": "brian.mackenna@phc.ox.ac.uk",
-  "checked_by":  "richard.croker@phc.ox.ac.uk",
-  "date_reviewed":"2024-08-06",
-  "next_review": "2026-08-06",
-  "measure_notebook_url": "https://github.com/ebmdatalab/jupyter-notebooks/tree/master/new_measures/Zuclopenthixol",
-  "measure_type": "bnf_code",
-  "measure_complexity": "low",
-  "radar_exclude": true
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-12-21",
+  "measure_complexity": "simple",
+  "measure_type": "bnf",
+  "radar_exclude": true,
+  "change_log": [
+	  {
+    "date": "2019-10-09",
+    "description": "Created measure.",
+    "action_by": "brian.mackenna@phc.ox.ac.uk",
+    "checked_by": "richard.croker@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Reviewed measure, including URLs.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": ""
+    }
+  ]
 }
