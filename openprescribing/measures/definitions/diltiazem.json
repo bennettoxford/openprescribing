@@ -7,9 +7,9 @@
   "y_label": "Percentage of MR diltiazem items (>60mg) prescribed generically",
   "why_it_matters": [
     "<a href='https://bnf.nice.org.uk/drugs/diltiazem-hydrochloride/#prescribing-and-dispensing-information'>The BNF states</a>: ",
-    "Different versions of modified-release preparations containing more than 60 mg diltiazem hydrochloride may not have the same clinical effect. ",
-    "To avoid confusion between these different formulations of diltiazem, prescribers should specify the brand to be dispensed.",
-    "You can read more in our detailed paper on <a href='https://doi.org/10.2196/17003'> unsafe prescribing of diltiazem</a>."
+    "<i>Different versions of modified-release preparations containing more than 60 mg diltiazem hydrochloride may not have the same clinical effect. ",
+    "To avoid confusion between these different formulations of diltiazem, prescribers should specify the brand to be dispensed.</i></p>",
+    "<p>You can read more in our paper on <a href='https://doi.org/10.2196/17003'> prescribing of diltiazem</a>.</p>"
   ],
   "tags": [
     "cardiovascular",
@@ -44,11 +44,26 @@
     "~0206020C0%AA # Diltiazem 60mg modified-release tablets (brand and generic)",
     "~0206020C0%AJ # Diltiazem 60mg modified-release capsules (brand and generic)"
   ],
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-12",
-  "next_review": "2026-02-12",
+  "date_reviewed": "2026-12-22",
+  "next_review": "2029-01-15",
   "measure_complexity": "low",
-  "measure_type": "bnf_code",
-  "radar_exclude": false
+  "measure_type": "mixed",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2016-12-05",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Reviewed measure, including URLs. Slight text and formatting changes.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "caroline.acuda@phc.ox.ac.uk"
+    }
+  ],
+  "design_notes": [
+  "This measure uses both dmd (to get formulation), and BNF codes (to identify drugs).  Although a move to dm+d is possible, this still seems like the cleanest way to exclude only 60mg MR preps."
+  ]
 }
