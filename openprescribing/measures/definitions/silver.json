@@ -6,7 +6,7 @@
   "denominator_short": "All dressing items",
   "y_label": "Percentage of dressing items issued as silver dressings",
   "why_it_matters": [
-    "<a href:'https://www.nice.org.uk/advice/esmpb2/chapter/key-points-from-the-evidence'>NICE states </a>:",
+    "<a href='https://www.nice.org.uk/advice/esmpb2/chapter/key-points-from-the-evidence' target='_Blank'>NICE states </a>:",
     "<i>Systematic reviews and meta‑analyses have identified little good quality evidence from randomised controlled trials (RCTs) to support the ",
     "use of advanced or antimicrobial dressings (such as iodine, honey or silver dressings) for chronic wounds. As well as being few in number, ",
     "many of the RCTs have significant limitations and the evidence is generally of low quality There is at present no robust clinical- or ",
@@ -35,13 +35,29 @@
   ],
   "denominator_type": "bnf_items",
   "denominator_bnf_codes_filter": [
-  "20 # Dressings"
+    "20 # Dressings"
   ],
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-12",
-  "next_review": "2026-02-12",
-  "measure_complexity": "low",
-  "measure_type": "bnf_code",
-  "radar_exclude": false
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-01-21",
+  "measure_complexity": "simple",
+  "measure_type": "dmd",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2016-12-12",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Reviewed measure, including URLs.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": ""
+    }
+  ],
+  "design_notes": [
+  "This measure is slightly tricky, as there's no code for silver dressings, either in legacy BNF or dm+d hierarchies.  Instead we have assumed that any dressings have either 'silver' or ' ag ' in their name"
+  ]
 }
+
