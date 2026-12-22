@@ -20,6 +20,8 @@
     "nice",
     "cost"
   ],
+  "date_reviewed": "2026-12-22",
+  "next_review": "2028-02-22",
   "url": null,
   "is_percentage": true,
   "is_cost_based": false,
