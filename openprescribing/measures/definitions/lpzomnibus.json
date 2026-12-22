@@ -34,11 +34,33 @@
   ],
   "denominator_from": "{measures}.vw__practice_data_all_low_priority ",
   "denominator_where": "1 = 1",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2026-02-01",
-  "next_review": "2026-07-01",
+  "date_reviewed": "2026-12-23",
+  "next_review": "2027-06-23",
   "measure_complexity": "low",
   "measure_type": "view",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2017-09-27",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-02-01",
+      "description": "Removed doxazosin from the list of calculations (dropped denominator to 23 from 24)",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "christopher.wood@phc.ox.ac.uk"
+    },
+      {
+      "date": "2026-12-22",
+      "description": "Review - no changes needed.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "caroline.acuda@phc.ox.ac.uk"
+    }
+  ],
+  "design_notes": [
+  "This measure uses the view `vw__practice_data_all_low_priority` to calculate the total cost across all of the different low priority measures.  ",
+  "We then need to divide by the number of measures, in order to get the correct list size (which is why it's currently 23, down from 25 originally)."
+  ]
 }
