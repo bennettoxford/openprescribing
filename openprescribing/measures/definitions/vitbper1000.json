@@ -39,10 +39,10 @@
   "radar_exclude": false,
    "change_log": [
     {
-      "date": "2016-12-5",
+      "date": "2020-01-14",
       "description": "Created measure.",
       "action_by": "richard.croker@phc.ox.ac.uk",
-      "checked_by": "richard.croker@phc.ox.ac.uk"
+      "checked_by": "brian.mackenna@phc.ox.ac.uk"
     },
     	  {
     "date": "2024-02-12",
