@@ -29,6 +29,7 @@
     "0205040D0%AQ # Doxazosin Mesil_Tab 4mg M/R (brands and generic)",
     "0205040D0%AR # Doxazosin Mesil_Tab 8mg M/R (brands and generic)"
   ],
+  "denominator_type": "list_size",
   "date_reviewed": "2026-12-22",
   "next_review": "2027-06-22",
   "measure_complexity": "low",
