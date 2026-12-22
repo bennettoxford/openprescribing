@@ -358,16 +358,6 @@ $ sudo cp /webapps/openprescribing/contrib/nginx/openprescribing.conf /etc/nginx
 $ sudo nginx -t && sudo systemctl reload nginx
 ```
 
-# Development
-
-Various hooks can be run before committing.  Pre-commit hooks are managed by https://github.com/pre-commit/pre-commit-hooks.
-
-To install the hooks, run once:
-
-    pre-commit install
-
-Details of the hooks are in .pre-commit-config.yaml
-
 # Maintenance
 
 ## Dependency updates
