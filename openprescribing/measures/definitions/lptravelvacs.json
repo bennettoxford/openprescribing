@@ -44,6 +44,8 @@
     "1404000C0 # Bacillus Calmette-Guerin (B.C.G.)"
   ],
   "denominator_type": "list_size",
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-01-21",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
   "radar_exclude": false,
@@ -58,7 +60,7 @@
       "date": "2026-12-21",
       "description": "Measure reviewed. Corrected BCG vaccine code.",
       "action_by": "christopher.wood@phc.ox.ac.uk",
-      "checked_by": ""
+      "checked_by": "richard.croker@phc.ox.ac.uk"
     }
   ]
 }
