@@ -42,7 +42,7 @@ devenv: && install-pre-commit
 
 # Install the pre-commit Git hook for the pre-commit Python package
 install-pre-commit:
-    test -f {{ base_dir }}/.git/hooks/pre-commit || uv run pre-commit install
+    uv run pre-commit install
 
 _compile-requirements extension package:
     #!/usr/bin/env bash
