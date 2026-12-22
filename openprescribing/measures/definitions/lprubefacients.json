@@ -11,8 +11,8 @@
     "NHS England guidance states</a>:</p>",
     "<p><i>Rubefacients are topical preparations that cause irritation and reddening of the skin due to increased blood flow. They are believed to relieve pain in various musculoskeletal conditions",
     " and are available on prescription and in OTC remedies. They may contain nicotinate compounds, salicylate compounds, essential oils and camphor.</p>",
-    "<p>The BNF states: &ldquo;The evidence available does not support the use of topical rubefacients in acute or chronic musculoskeletal pain&rdquo;.</p>",
-    "<p>NICE has issued the following &lsquo;do not do&rsquo; recommendation: Do not offer rubefacients for treating osteoarthritis.</p>",
+    "<p>The BNF states: 'The evidence available does not support the use of topical rubefacients in acute or chronic musculoskeletal pain'.</p>",
+    "<p>NICE has issued the following 'do not do' recommendation: Do not offer rubefacients for treating osteoarthritis.</p>",
     "<p>Due to limited evidence and NICE recommendations, the joint clinical working group considered rubefacients (excluding topical NSAIDs) suitable for inclusion in this guidance.</p>",
     "<p>Other miscellaneous topical analgesics containing benzydamine, mucopolysaccharide polysulphate or cooling ingredients fall under this category. Benzydamine and mucopolysaccharide ",
     "are weak prostaglandin inhibitors and are therefore pharmacologically different from those routinely referred to as NSAIDs in current practice (such as ibuprofen and diclofenac), ",
@@ -42,18 +42,35 @@
     "~1003020AF # Diclofenac diethyl",
     "~1003020U0 # Diclofenac sodium",
     "~1003020M0 # Felbinac",
-    "~1003020W0 # Heparinoid",
     "~1003020P0 # Ibuprofen",
     "~1003020L0 # Kaolin Heavy",
     "~100302010 # Ketoprofen",
     "~1003020R0 # Piroxicam"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2024-09-17",
-  "next_review": "2026-09-17",
-  "measure_complexity": "low",
-  "measure_type": "bnf_code",
-  "radar_exclude": false
+  "date_reviewed": "2026-12-22",
+  "next_review": "2029-01-22",
+  "measure_complexity": "simple",
+  "measure_type": "bnf",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2017-09-27",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.ui"
+    },
+    {
+      "date": "2024-09-10",
+      "description": "reviewed measure, and extended exclusion list",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-12",
+      "description": "reviewed measure, and removed heparinoids from exclusion, as salicylate and mucopolysaccarides are only products in chem sub",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": ""
+    }
+  ]
 }
