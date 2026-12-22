@@ -27,7 +27,7 @@
   "measure_complexity": "low",
   "measure_type": "dmd",
   "radar_exclude": false,
-  "measure_notebook_url": "https://github.com/ebmdatalab/jupyter-notebooks/blob/master/new_measures/Drafts/Toothpaste/Toothpaste.ipynb"
+  "measure_notebook_url": "https://github.com/ebmdatalab/jupyter-notebooks/blob/master/new_measures/Drafts/Toothpaste/Toothpaste.ipynb",
   "change_log": [
     {
       "date": "2019-09-30",
