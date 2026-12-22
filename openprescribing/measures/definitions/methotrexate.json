@@ -6,17 +6,16 @@
   "denominator_short": "Items for 2.5mg and 10mg methotrexate tablets",
   "y_label": "Items for 10mg methotrexate tablets per Items for 2.5mg and 10mg methotrexate tablets",
   "why_it_matters": [
-    "<a href='https://bnf.nice.org.uk/drugs/methotrexate/#important-safety-information'>The BNF states: </a>",
+    "<a href='https://bnf.nice.org.uk/drugs/methotrexate/#important-safety-information' target='_blank'>The BNF states: </a>",
     "<i>Note that the dose is a <b>weekly dose</b>.To avoid error with low-dose methotrexate, it is recommended that: ",
     "<ul>",
-    "<li>the patient is carefully advised of the <b>dose</b> and <b>frequency</b> and the reason for taking methotrexate and any other prescribed medicine (e.g.folic acid);</li>",
-    "<li>Prescribe only if no other item or intervention is clinically appropriate.</li>",
-    "<li>Prescribe only if no other item or intervention is available.</li>",
+    "<li>the patient or their carer is carefully advised of the <b>dose</b> and <b>frequency</b> and the reason for taking methotrexate and any other prescribed medicine (e.g.folic acid);</li>",
+    "<li>only one strength of methotrexate tablet (usually 2.5 mg) is prescribed and dispensed;",
     "<li>the prescription and the dispensing label clearly show the dose and frequency of methotrexate administration;</li>",
     "<li>the patient or their carer is warned to report immediately the onset of any feature of blood disorders (e.g. sore throat, bruising, and mouth ulcers), ",
     "liver toxicity (e.g. nausea, vomiting, abdominal discomfort, and dark urine), and respiratory effects (e.g. shortness of breath)</li>.",
     "</ul></i></p>",
-   "<p>You can read more in our paper on <a href='https://doi.org/10.3399/bjgp20X710993'> trends and variation in unsafe prescribing of methotrexate</a>."
+   "<p>You can read more in our paper on <a href='https://doi.org/10.3399/bjgp20X710993' target='_blank'> trends and variation in unsafe prescribing of methotrexate</a>."
   ],
   "tags": [
     "core",
@@ -35,11 +34,23 @@
     "1001030U0%AB # Methotrexate_Tab 10mg",
     "1001030U0%AC # Methotrexate_Tab 2.5mg"
   ],
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-12",
-  "next_review": "2026-02-12",
-  "measure_complexity": "low",
-  "measure_type": "bnf_code",
-  "radar_exclude": false
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-01-01",
+  "measure_complexity": "simple",
+  "measure_type": "bnf",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2016-12-02",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Reviewed measure - updated BNF advice",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "caroline.acuda@phc.ox.ac.uk"
+    }
+  ]
 }

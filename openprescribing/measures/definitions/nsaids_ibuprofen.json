@@ -8,7 +8,7 @@
   "why_it_matters": [
     "There have been a number of concerns about the safety of a number of anti-inflammatory drugs, including COX-2 inhibitors and some ",
     "'traditional' NSAIDS, for their effects on the stomach, kidneys and the risk of blood clots.  ",
-    "<a href='https://cks.nice.org.uk/topics/nsaids-prescribing-issues/'>NICE CKD recommends that</a>",
+    "<a href='https://cks.nice.org.uk/topics/nsaids-prescribing-issues/'>NICE CKS recommends that</a>",
     " in patients with ischaemic heart disease, cerebrovascular disease, or peripheral arterial disease ibuprofen (up to 1200mg per day) and naproxen (up to 1000mg) should be prescribed first-line",
     "and COX-2 inhibitors, diclofenac, and high-dose ibuprofen are contraindicated"
   ],
@@ -33,11 +33,20 @@
   "denominator_bnf_codes_filter": [
     "100101 # Non-Steroidal Anti-Inflammatory Drugs"
     ],
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-   "checked_by": "andrew.brown@phc.ox.ac.uk",
-   "date_reviewed": "2024-02-12",
-   "next_review": "2026-02-12",
-   "measure_complexity": "low",
-   "measure_type": "bnf_code",
-   "radar_exclude": false
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-01-21",
+  "measure_complexity": "low",
+  "measure_type": "bnf_code",
+  "radar_exclude": false,
+  "change_log": [
+	  {
+      "date": "2016-03-21",
+      "description": "Created measure."
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Measure reviewed. Renamed measure filename to remove reference to old ktt guidance.",
+      "action_by": "christopher.wood@phc.ox.ac.uk"
+    }
+  ]
 }
