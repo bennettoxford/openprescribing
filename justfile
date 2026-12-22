@@ -37,11 +37,11 @@ _check-docker-compose:
     docker compose config --quiet
 
 # Install development requirements into the virtual environment
-devenv: && install-pre-commit
+devenv: && install-pre-commit-git-hooks
     uv pip sync requirements.txt requirements.dev.txt
 
-# Install the pre-commit Git hook for the pre-commit Python package
-install-pre-commit:
+# Install the Git hooks for the pre-commit Python package
+install-pre-commit-git-hooks:
     uv run pre-commit install
 
 _compile-requirements extension package:
