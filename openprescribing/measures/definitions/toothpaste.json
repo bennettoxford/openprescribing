@@ -30,14 +30,14 @@
   "measure_notebook_url": "https://github.com/ebmdatalab/jupyter-notebooks/blob/master/new_measures/Drafts/Toothpaste/Toothpaste.ipynb"
   "change_log": [
     {
-      "date": "2019-09-26",
+      "date": "2019-09-30",
       "description": "Created measure.",
       "action_by": "brian.mackenna@phc.ox.ac.uk",
-      "checked_by": ""
+      "checked_by": "richard.croker@phc.ox.ac.uk"
     },
     {
-      "date": "2026-12-21",
-      "description": "Measure reviewed - update to WIM",
+      "date": "2026-09-22",
+      "description": "Measure reviewed, updates to reviewed by section",
       "action_by": "victoria.speed@phc.ox.ac.uk",
       "checked_by": "XXX@phc.ox.ac.uk"
     }
