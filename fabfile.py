@@ -7,7 +7,7 @@ from fabric.api import abort, env, prefix, run, settings, shell_env, sudo, task,
 from fabric.context_managers import cd
 from fabric.contrib.files import exists
 
-env.hosts = ["web2.openprescribing.net"]
+env.hosts = ["deploy.openprescribing.net"]
 env.forward_agent = True
 env.colorize_errors = True
 env.user = "bennettbot"
@@ -83,7 +83,7 @@ def npm_install():
     installed = run("if [[ -n $(which npm) ]]; then echo 1; fi")
     if not installed:
         sudo(
-            "curl -sL https://deb.nodesource.com/setup_20.x |"
+            "curl -sL https://deb.nodesource.com/setup_24.x |"
             "bash - && apt-get install -y  "
             "nodejs binutils libproj-dev gdal-bin libgeoip1 libgeos-c1;",
             user=env.local_user,

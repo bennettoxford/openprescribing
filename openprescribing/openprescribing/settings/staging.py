@@ -90,9 +90,8 @@ BQ_MEASURES_DATASET = "staging_{}".format(BQ_MEASURES_DATASET)
 
 # For grabbing images that we insert into alert emails
 GRAB_HOST = "http://staging.openprescribing.net"
-
-GOOGLE_TRACKING_ID = "UA-62480003-3"
-GOOGLE_OPTIMIZE_CONTAINER_ID = "GTM-KRQSJM9"
+SCREENSHOT_HOST = "https://127.0.0.1"
+SCREENSHOT_HOST_HEADER = "staging.openprescribing.net"
 
 sentry_raven_dsn = utils.get_env_setting("STAGING_SENTRY_RAVEN_DSN", default="")
 if sentry_raven_dsn:

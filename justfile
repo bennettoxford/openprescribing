@@ -1,6 +1,8 @@
 set default-list
 set dotenv-load
 
+base_dir := shell("git rev-parse --show-toplevel")
+
 browserstacklocal_service := "browserstacklocal"
 dev_service := "dev"
 postgis_service := "postgis"
@@ -35,8 +37,12 @@ _check-docker-compose:
     docker compose config --quiet
 
 # Install development requirements into the virtual environment
-devenv:
+devenv: && install-pre-commit
     uv pip sync requirements.txt requirements.dev.txt
+
+# Install the pre-commit Git hook for the pre-commit Python package
+install-pre-commit:
+    test -f {{ base_dir }}/.git/hooks/pre-commit || uv run pre-commit install
 
 _compile-requirements extension package:
     #!/usr/bin/env bash
@@ -112,23 +118,31 @@ test-browserstack-functional *args: browserstacklocal
 # Install the Node.js dependencies
 [group("Assets")]
 assets-install:
-    #!/usr/bin/env bash
-    set -euo pipefail
-
-    cd openprescribing/media/js
-    npm install -g browserify
-    npm install -g jshint
-    npm install -g less
-    npm install
+    cd openprescribing/media/js && npm install
 
 # Build the Node.js assets
 [group("Assets")]
 assets-build:
-    #!/usr/bin/env bash
-    set -euo pipefail
+    cd openprescribing/media/js && npm run build
 
-    cd openprescribing/media/js
-    npm run build
+# Run `manage.py collectstatic`
+[group("Assets")]
+collectstatic *args: (manage "collectstatic --clear --no-input" args)
+
+# Clean (remove) the built Node.js assets and the collected static files
+[group("Assets")]
+assets-clean:
+    git clean --force -dX -- openprescribing/static
+    rm --force --recursive openprescribing/assets
+
+# Download the latest version of the MatrixStore
+[group("Services")]
+matrixstore-download:
+    scripts/download_matrixstore.sh largeweb2.ebmdatalab.net /mnt/database/matrixstore
+
+# Set the live version of the MatrixStore
+[group("Services")]
+matrixstore-set-live *args: (manage "matrixstore_set_live" args)
 
 # Docker recipes
 # --------------------------------------------------------------------------------------
@@ -253,10 +267,10 @@ docker-build-images:
     # the current directory.
 
     # Build the new base image. This corresponds to the test-production service.
-    docker buildx build --file Dockerfile --tag "$base_image" .
+    docker buildx build --platform linux/amd64 --file Dockerfile --tag "$base_image" .
 
     # Build the new test image. This corresponds to the test service.
-    docker buildx build --file Dockerfile-test --tag "$test_image" .
+    docker buildx build --platform linux/amd64 --file Dockerfile-test --tag "$test_image" .
 
 # Push the base and test images to GHCR
 [confirm("This will push the base and test images to GHCR. Do you wish to continue? (y/n)")]

@@ -1,26 +1,50 @@
-black==26.10.1
+black==26.12.0
     # via -r requirements.dev.in
-click==8.5.0
+cfgv==3.5.0
+    # via pre-commit
+click==8.5.1
     # via black
-flake8==7.4.1
+distlib==0.4.5
+    # via virtualenv
+filelock==4.7.0
+    # via
+    #   python-discovery
+    #   virtualenv
+flake8==7.5.0
     # via -r requirements.dev.in
+identify==2.6.20
+    # via pre-commit
 isort==9.0.2
     # via -r requirements.dev.in
 mccabe==0.7.0
     # via flake8
-mypy-extensions==1.1.0
+mypy-extensions==1.2.0
     # via
     #   black
     #   isort
-packaging==26.3
-    # via black
+nodeenv==1.12.0
+    # via pre-commit
+packaging==26.4
+    # via
+    #   black
+    #   virtualenv
 pathspec==1.1.1
     # via black
-platformdirs==4.13.5
-    # via black
+platformdirs==4.15.1
+    # via
+    #   black
+    #   virtualenv
+pre-commit==4.7.0
+    # via -r requirements.dev.in
 pycodestyle==2.15.0
     # via flake8
-pyflakes==4.0.3
+pyflakes==4.1.0
     # via flake8
+python-discovery==1.9.15
+    # via virtualenv
 pytokens==0.4.1
     # via black
+pyyaml==6.0.5
+    # via pre-commit
+virtualenv==21.19.0
+    # via pre-commit

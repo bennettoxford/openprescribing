@@ -61,22 +61,20 @@
   "OR vpi.ing = 412392009 --Fluvastatin sodium (all strengths) (ing code) \n", 
   "OR vpi.ing = 96306007) --Pravastatin sodium (all strengths) (ing code)"
   ],
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "caroline.acuda@phc.ox.ac.uk",
-  "date_reviewed": "2026-10-20",
-  "next_review": "2028-10-20",
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-02-21",
   "measure_complexity": "medium",
   "measure_type": "dmd",
   "radar_exclude": false,
-  "change_log": [
+    "change_log": [
 	  {
     "date": "2022-05-17",
     "description": "Created measure.",
     "action_by": "richard.croker@phc.ox.ac.uk",
     "checked_by": "christopher.wood@phc.ox.ac.uk"
-    },
+  },
     {
-      "date": "2026-10-20",
+      "date": "2026-12-21",
       "description": "Checked measure, URLs -no changes required. Review dates updated.",
       "action_by": "caroline.acuda@phc.ox.ac.uk",
       "checked_by": "richard.croker@phc.ox.ac.uk"

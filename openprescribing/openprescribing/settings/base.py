@@ -157,7 +157,6 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.request",
                 "frontend.context_processors.support_email",
-                "frontend.context_processors.google_tracking_id",
                 "frontend.context_processors.source_commit_id",
                 "frontend.context_processors.api_host",
                 "frontend.context_processors.debug",
@@ -341,6 +340,12 @@ CRISPY_TEMPLATE_PACK = "bootstrap3"
 
 # For grabbing images that we insert into alert emails
 GRAB_HOST = "https://openprescribing.net"
+
+# PhantomJS fetches pages for screenshots from SCREENSHOT_HOST (the local nginx, to
+# avoid Cloudflare bot protection), sending SCREENSHOT_HOST_HEADER as the Host
+# header with requests to that host.
+SCREENSHOT_HOST = "https://127.0.0.1"
+SCREENSHOT_HOST_HEADER = "openprescribing.net"
 
 # For sending messages to Slack
 # Webhook URLs for posting to different channels can be configured at
