@@ -1,6 +1,8 @@
 set default-list
 set dotenv-load
 
+base_dir := shell("git rev-parse --show-toplevel")
+
 browserstacklocal_service := "browserstacklocal"
 dev_service := "dev"
 postgis_service := "postgis"
@@ -35,8 +37,12 @@ _check-docker-compose:
     docker compose config --quiet
 
 # Install development requirements into the virtual environment
-devenv:
+devenv: && install-pre-commit
     uv pip sync requirements.txt requirements.dev.txt
+
+# Install the pre-commit Git hook for the pre-commit Python package
+install-pre-commit:
+    test -f {{ base_dir }}/.git/hooks/pre-commit || uv run pre-commit install
 
 _compile-requirements extension package:
     #!/usr/bin/env bash
