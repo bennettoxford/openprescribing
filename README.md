@@ -6,6 +6,12 @@ Website code for https://openprescribing.net - a Django application that provide
 
 Information about data sources used on OpenPrescribing can be found [here](https://openprescribing.net/about/).
 
+> [!NOTE]
+> If you're developing OpenPrescribing,
+> then start by running `just` and learning about the recipes.
+> Consider reading [TESTING.md](TESTING.md), too.
+> This information is dated, but it's retained because it's useful.
+
 # Set up the application
 
 You can install the application dependencies either on bare metal or
@@ -130,8 +136,7 @@ database configuration, you'll need to blow away the volume with:
     docker-compose rm -f all
 
 Any time you change the npm or pip dependencies, you should rebuild
-the docker image used by the tests to improve runtime performance of
-travis.
+the docker image used by the tests.
 
     # Base docker image, for production
     docker build -t ebmdatalab/openprescribing-py3-base .
@@ -171,22 +176,6 @@ like that at `contrib/supervisor/nginx/`.  We control the gunicorn process using
 Run migrations:
 
     python manage.py migrate
-
-## Sampling live data
-
-You can copy everything from the production server, if you want, but
-the full set of prescribing data is enormous. To get a sample of that,
-run the following on production:
-
-    mkdir /tmp/sample
-    ./manage.py sample_data dump --dir /tmp/sample
-
-Copy that to a local location (e.g. `/tmp/sample` again), then run:
-
-    ./manage.py sample_data load --dir /tmp/sample
-
-By default, the `dump` invocation extracts data relating to the CCG
-`09X`, but you can override that with the `--ccg` switch.
 
 # Run tests
 
@@ -234,6 +223,8 @@ And the inverse is:
     TEST_SUITE=nonfunctional make test
 
 ### Run the functional tests in BrowserStack
+
+This project is tested with BrowserStack.
 
 In our CI environment we use [BrowserStack](https://www.browserstack.com/) to run
 the functional tests in various browsers. If you are connected to the
@@ -331,52 +322,41 @@ If you add new javascript source files, update the `modules` array at
 
 # Deployment
 
+The production site is deployed automatically on merging to the main branch by [bennettbot](https://github.com/bennettoxford/bennettbot/).
+(See this [job config](https://github.com/bennettoxford/bennettbot/blob/e9e0599aa636f480a7be54e940d942d35153866b/bennettbot/job_configs.py#L125-L129).)
+This happens in response to a webhook configured [here](https://github.com/bennettoxford/openprescribing/settings/hooks/85994427).
+
 Deployment is carried out using [`fabric`](http://www.fabfile.org/).
 
-Your public key must be added to `authorized_keys` for the `hello`
-user, and SSH forwarding should work (this possibly means running
-`ssh-agent add <private-key>` on your workstation - see
-[this helpful debugging guide](https://developer.github.com/guides/using-ssh-agent-forwarding/)
-if you are having problems.
+bennettbot's public key must be added to `authorized_keys` for the `bennettbot` user, and SSH forwarding should work.
+The `bennettbot` user must be a member of the `fabric` group.
 
-Running `fab deploy:production` will:
-
+bennettbot runs `fab deploy:production`, which runs the steps in `fabfile.py`:
 
 * Check if there are any changes to deploy
-* Install `npm` and `pip` as required (you will need sudo access to do this)
 * Update the repo on the server
+* Install `npm` if it is missing
 * Install any new pip and npm dependencies
 * Build JS and CSS artefacts
-* Run pending migations (only for production environment)
-* Reload the server gracefully
+* Run `collectstatic`
+* Run pending migrations
+* Restart the app's systemd service
 * Clear the cloudflare cache
+* Install the crontab
 * Log a deploy to `deploy-log.json` in the deployment directory on the server
+* Post a deploy notification to Slack
 
-You can also deploy to staging:
+The fabfile contains provisions for deploying to a staging server.
+However, the staging site is no longer used.
 
-    fab deploy:staging
+## nginx
 
-Or deploy a specific branch to staging:
+Note that after deploying a change that updates openprescribing.conf, a manual step is required to update nginx config:
 
-    fab deploy:staging,branch=my_amazing_branch
-
-If the fabfile detects no undeployed changes, it will refuse to run. You can force it to do so (for example, to make it rebuild assets), with:
-
-    fab deploy:production,force_build=true
-
-Or for staging:
-
-    fab deploy:staging,force_build=true,branch=deployment
-
-# Development
-
-Various hooks can be run before committing.  Pre-commit hooks are managed by https://github.com/pre-commit/pre-commit-hooks.
-
-To install the hooks, run once:
-
-    pre-commit install
-
-Details of the hooks are in .pre-commit-config.yaml
+```
+$ sudo cp /webapps/openprescribing/contrib/nginx/openprescribing.conf /etc/nginx/sites-available/openprescribing
+$ sudo nginx -t && sudo systemctl reload nginx
+```
 
 # Maintenance
 
