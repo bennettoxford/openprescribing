@@ -15,9 +15,7 @@ django-anymail[mailgun]
 django-cors-headers
 django-crispy-forms
 django-dotenv
-# Django 4.2 is the current LTS release. If you update this remember to update
-# the constraints in .github/dependabot.yml
-django==5.0
+django<6.0
 djangorestframework
 djangorestframework-csv
 google-api-python-client
