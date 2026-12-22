@@ -32,12 +32,14 @@
     {
       "date": "2019-09-26",
       "description": "Created measure.",
-      "action_by": "brian.mackenna@phc.ox.ac.uk"
+      "action_by": "brian.mackenna@phc.ox.ac.uk",
+      "checked_by": ""
     },
     {
       "date": "2026-12-21",
       "description": "Measure reviewed - update to WIM",
-      "action_by": "victoria.speed@phc.ox.ac.uk"
+      "action_by": "victoria.speed@phc.ox.ac.uk",
+      "checked_by": "XXX@phc.ox.ac.uk"
     }
   ]
 }
