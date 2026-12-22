@@ -34,8 +34,8 @@
     "WHERE vtm in (777067000, 44102411000001107) # VTMs for paracetamol, co-codamol \n ",
     "AND LOWER(formulation) in ('effervescent tablet', 'soluble tablet', 'oral tablet', 'oral capsule')"
   ],
-  "date_reviewed": "2026-30-11",
-  "next_review": "2028-30-11",
+  "date_reviewed": "2026-11-30",
+  "next_review": "2028-11-30",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
   "radar_exclude": false,
