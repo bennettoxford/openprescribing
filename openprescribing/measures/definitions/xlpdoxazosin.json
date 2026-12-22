@@ -12,7 +12,7 @@
     "<p><i>Doxazosin is an alpha-adrenoceptor blocking drug that can be used to treat hypertension and benign prostatic hyperplasia. There are two oral forms of the ",
     "medication (immediate release and prolonged release) and both are taken once daily.</i></p>",
     "<p>Prolonged-release doxazosin <a href='https://openprescribing.net/tariff/?codes=0205040D0AAAAAA&codes=0205040D0AAABAB&codes=0205040D0AAAQAQ&codes=0205040D0AAACAC&codes=0205040D0AAARAR&codes=0205040D0AABBBB' target='_blank'>",
-    "has historically cost much more than the immediate-release formulation</a>. <b>However as of January 2026 the 8mg immediate-release formulation is significantly more expensive than the prolonged-release formulation.</b> ",
+    "has historically cost much more than the immediate-release formulation</a>. <b>However as of December 2026 the 8mg immediate-release formulation is five times more expensive than the prolonged-release formulation.</b> ",
     "As the NHS England guidance is still in place we are continuing to show this measure, but have removed the cost differences from the overall low-priority measure, and will continue to review the appropriateness.</p>"
   ],
   "tags": [
@@ -29,12 +29,29 @@
     "0205040D0%AQ # Doxazosin Mesil_Tab 4mg M/R (brands and generic)",
     "0205040D0%AR # Doxazosin Mesil_Tab 8mg M/R (brands and generic)"
   ],
-  "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2026-02-01",
-  "next_review": "2026-07-01",
+  "date_reviewed": "2026-12-22",
+  "next_review": "2027-06-22",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": true,
+  "change_log": [
+	  {
+    "date": "2017-09-27",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-02-01",
+      "description": "reviewed measure and renamed - removed as part low priority monitoring",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "christopher.wood@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-22",
+      "description": "reviewed measure and renamed, slight amendment to text.  Short review period due to cost fluctuations. Removed from improvement radar.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": ""
+    }
+  ]
 }
