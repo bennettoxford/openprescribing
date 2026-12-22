@@ -41,14 +41,26 @@
     "1404000U0 # Yellow Fever",
     "1404000AA # Tick-Borne Encephalitis Vaccine",
     "1404000N0 # Rabies",
-    "0802040X0 # Bacillus Calmette-Guerin (B.C.G.)"
+    "1404000C0 # Bacillus Calmette-Guerin (B.C.G.)"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-03-05",
-  "next_review": "2026-03-05",
+  "date_reviewed": "2026-12-21",
+  "next_review": "2029-01-21",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+	  {
+      "date": "2017-09-27",
+      "description": "Created measure.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Measure reviewed. Corrected BCG vaccine code.",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+    }
+  ]
 }
