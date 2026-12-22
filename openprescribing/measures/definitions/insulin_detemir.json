@@ -27,7 +27,6 @@
     "0601012X0 # Insulin detemir"
   ],
   "denominator_type": "list_size",
-
   "date_reviewed": "2026-12-22",
   "next_review": "2027-05-31",
   "measure_complexity": "low",
