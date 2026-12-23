@@ -1,8 +1,15 @@
 # See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
+default_install_hook_types:
+    - pre-commit
+    - pre-push
 repos:
     - repo: https://github.com/pre-commit/pre-commit-hooks
       rev: v6.0.0
       hooks:
           - id: check-yaml
           - id: check-added-large-files
+    - repo: https://github.com/bennettoxford/emailcheck
+      rev: v1.1.0
+      hooks:
+          - id: emailcheck
