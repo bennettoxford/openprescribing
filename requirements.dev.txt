@@ -30,7 +30,7 @@ packaging==26.4
     #   virtualenv
 pathspec==1.1.1
     # via black
-platformdirs==4.15.1
+platformdirs==4.16.0
     # via
     #   black
     #   virtualenv
