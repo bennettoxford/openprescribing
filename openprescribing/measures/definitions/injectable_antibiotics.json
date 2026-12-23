@@ -8,8 +8,8 @@
     "<p>It is important that we don't overuse antibiotics.  As antimicrobials underpin routine medical practice, ",
     "antimicrobial resistance poses a significant threat to public health.",
     "This measure shows the use of injectable preparations listed in the infections chapter of the British National Formulary, including ",
-    "antibiotics, antivirals and antifungals.  We have excluded <a href='https://openprescribing.net/dmd/vmp/324311004/'>colistimethate ",
-    "sodium</a>, as the injection is more commonly inhaled for the treatment of infections in people with cystic fibrosis.</p>",
+    "antibiotics, antivirals and antifungals.  We have excluded colistimethate ",
+    "sodium, as the injection is more commonly inhaled for the treatment of infections in people with cystic fibrosis.</p>",
     "<p>The prescribing of injectable preparations may vary substantially throughout the country depending on the availability of local ",
     "services such as Antibiotic Outpatient Parenteral Therapy (OPAT), where patients receive injectable antibiotics in their own home.  ",
     "Nevertheless it is important to audit and review the appropriateness of all treatments to support good antimicrobial stewardship.</p>"
@@ -34,12 +34,25 @@
     "~0501070I0 # colistimethate sodium"
   ],
   "denominator_type": "list_size",
-  "authored_by": "brian.mackenna@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-06",
-  "next_review": "2026-02-06",
+  "date_reviewed": "2026-12-23",
+  "next_review": "2029-05-23",
   "measure_complexity": "low",
   "measure_type": "bnf_code+dmd",
   "measure_notebook_url": "https://github.com/ebmdatalab/antibiotics-non-oral-routes-notebook/blob/master/notebooks/injections.ipynb",
-  "radar_exclude": true
+  "radar_exclude": true,
+     "change_log": [
+    {
+    "date": "2020-03-19",
+    "description": "Created measure.",
+    "action_by": "brian.mackenna@phc.ox.ac.uk",
+    "checked_by": "richard.croker@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-23",
+      "description": "Checked measure and guidance. Broken link removed.",
+      "action_by": "caroline.acuda@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+      }
+    ]
+  }
 }
