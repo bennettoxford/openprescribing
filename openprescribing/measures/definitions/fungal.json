@@ -4,12 +4,12 @@
   "description": "Items prescribed for topical treatment of fungal nail infections per 1000 patients",
   "numerator_short": "Topical antifungal items",
   "denominator_short": "1000 patients",
-  "y_label": "Items per 1000 patients",
+  "y_label": "Items per 1000 patients",  
   "why_it_matters": [
-    "These treatments have <a href='https://www.bad.org.uk/pils/fungal-nail-infections/'>a ",
-    "low cure rate</a>, and treatment is required for three to six months.",
-    "Consideration should be given as to whether this is an effective treatment."
-  ],
+  "Topical antifungal treatment of fungal nail infections has a limited role in management. Prescribers should ",
+  "review whether treatment is appropriate in accordance with ",
+  "<a href='https://cks.nice.org.uk/topics/fungal-nail-infection/management/management/'>NICE CKS recommendations. </a>"
+],
   "tags": [
     "core",
     "efficacy",
@@ -25,11 +25,23 @@
     "1310020T0%AA # Tioconazole_Medic Nail Lacquer 283mg/ml (branded and generic)"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-12",
-  "next_review": "2026-02-12",
+  "date_reviewed": "2026-12-23",
+  "next_review": "2028-04-23",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+	  {
+    "date": "2024-02-12",
+    "description": "Created measure",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "andrew.brown@phc.ox.ac.uk"
+    },
+     {
+      "date": "2026-12-23",
+      "description": "Review measure, update why it matters reference source and wording, add change log",
+      "action_by": "caroline.acuda@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+    }
+  ]
 }
