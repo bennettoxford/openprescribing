@@ -43,7 +43,7 @@ SLACK_OP_POST_KEY=slack_op_post_key
 CF_API_KEY=cf_api_key
 
 OTEL_EXPORTER_OTLP_ENDPOINT=https://api.honeycomb.io
-OTEL_EXPORTER_OTLP_HEADERS='x-honeycomb-team=<your-api-key>'
+OTEL_EXPORTER_OTLP_HEADERS='x-honeycomb-team=<honeycomb-ingest-api-key-secret>'
 OTEL_PYTHON_DJANGO_EXCLUDED_URLS='ping'
 OTEL_TRACES_SAMPLER=parentbased_traceidratio
 OTEL_TRACES_SAMPLER_ARG=0.1
