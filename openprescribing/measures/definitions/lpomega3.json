@@ -51,11 +51,22 @@
     "0212000V0 # Omega-3 Marine Triglycerides"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2023-09-18",
-  "next_review": "2025-09-18",
+  "date_reviewed": "2026-12-29",
+  "next_review": "2029-02-29",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+	  {
+      "date": "2017-09-27",
+      "description": "Created measure.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-29",
+      "description": "Measure reviewed. No changes required.",
+      "action_by": "christopher.wood@phc.ox.ac.uk"
+    }
+  ]
 }
