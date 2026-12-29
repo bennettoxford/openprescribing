@@ -8,8 +8,9 @@
     "why_it_matters": [
         "There have been <a href='https://doi.org/10.1093/rheumatology/kes154'>case reports</a>",
         "of selection errors between sulfadiazine and sulfasalazine - two look-alike sound-alike (LASA) drugs.",
-        "Sulfasalazine is most commonly prescribed in primary care to manage rheumatoid arthritis or inflammatory bowel disease, whereas sulfadiazine is a specialist antibacterial drug not usually prescribed in primary care.",
-        "Prescribing the wrong drug can lead to ineffective treatment and potential harm, along with unnecessary costs, especially given the high cost of sulfadiazine.",
+        "The MHRA has also highlighted this drug-name confusion in a <a href='https://www.gov.uk/drug-safety-update/recent-drug-name-confusion'>Drug Safety Update</a>.",
+        "<p>Sulfasalazine is most commonly prescribed in primary care to manage rheumatoid arthritis or inflammatory bowel disease, whereas sulfadiazine is a specialist antibacterial drug not usually prescribed in primary care.",
+        "Prescribing the wrong drug can lead to ineffective treatment and potential harm, along with unnecessary costs, especially given the high cost of sulfadiazine.<p>",
         "<p>Any prescribing on this measure could prompt investigation to ascertain if sulfadiazine was prescribed in error.</p>"
     ],
     "tags": [
@@ -26,11 +27,22 @@
     ],
     "denominator_type": "list_size",
     "no_analyse_url": true,
-    "authored_by": "andrew.brown@phc.ox.ac.uk",
-    "checked_by": "richard.croker@phc.ox.ac.uk",
-    "date_reviewed": "2024-07-30",
-    "next_review": "2026-07-30",
+    "date_reviewed": "2026-12-29",
+    "next_review": "2029-02-29",
     "measure_complexity": "low",
-    "radar_exclude": true
-    
+    "radar_exclude": true,
+    "change_log": [
+    {
+    "date": "2024-07-30",
+    "description": "Created measure.",
+    "action_by": "andrew.brown@phc.ox.ac.uk",
+    "checked_by": "richard.croker@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-29",
+      "description": "Checked measure, including URLs and guidance. Addition of link to MHRA Drug Safety Update.",
+      "action_by": "caroline.acuda@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+      }
+    ]
 }
