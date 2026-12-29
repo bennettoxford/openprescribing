@@ -56,11 +56,27 @@
     "bnf_code LIKE '0501070AE%AD' # Fosfomycin_Sachet 3g (brands and generic)"
   ],
   "no_analyse_url": true,
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-12",
-  "next_review": "2026-02-12",
+  "date_reviewed": "2026-12-29",
+  "next_review": "2029-02-29",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+    {
+      "date": "2016-04-20",
+      "description": "Created measure."
+    },
+    {
+      "date": "2023-04-11",
+      "description": "Fosfomycin sachets included in the measure.",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-29",
+      "description": "Measure reviewed. Minor wording updates.",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+    }
+  ]
 }
