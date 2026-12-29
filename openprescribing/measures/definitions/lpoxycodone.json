@@ -10,8 +10,8 @@
     "NHS England guidance states</a>:</p>",
     "<p><i>Oxycodone and naloxone combination product is used to treat severe pain and can also be used second line in restless legs syndrome. ",
     "The opioid antagonist naloxone is added to counteract opioid-induced constipation by blocking the action of oxycodone at opioid receptors in the gut.</p>",
-    "PrescQIPP CIC has issued a <a href='https://www.prescqipp.info/-oxycodone/naloxone-prolonged-release-tablets/send/105-oxycodone-naloxone-prolonged-release-targinact-tablets/1307-bulletin-56-oxycodone-naloxone-prolonged-release' target='_Blank'>",
-    "bulletin</a>, which does not identify a benefit of oxycodone and naloxone in a single product over other analgesia (with laxatives if necessary).</p>",
+    "PrescQIPP CIC has issued a ",
+    "bulletin, which does not identify a benefit of oxycodone and naloxone in a single product over other analgesia (with laxatives if necessary).</p>",
     "<p>Due to the significant cost of the oxycodone and naloxone combination product and the unclear role of the combination product in therapy compared with individual products, ",
     "the joint clinical working group considered oxycodone and naloxone suitable for inclusion in this guidance.</p></i>",
     "<p><b>For guidance on when prescribing may be appropriate in some exceptional circumstances, please see the ",
@@ -32,11 +32,23 @@
     "0407020AF # Oxycodone hydrochloride/naloxone hydrochloride"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "christopher.wood@phc.ox.ac.uk",
-  "date_reviewed": "2024-03-05",
-  "next_review": "2026-03-05",
+  "date_reviewed": "2026-12-29",
+  "next_review": "2029-01-29",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
-}
+  "radar_exclude": false,
+ "change_log": [
+    {
+    "date": "2023-08-22",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "christopher.wood@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-29",
+      "description": "Checked measure and guidance, removed broken PrescQIPP link.",
+      "action_by": "caroline.acuda@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+      }
+    ]
+  }
