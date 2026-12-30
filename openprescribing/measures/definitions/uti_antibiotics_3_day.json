@@ -6,18 +6,18 @@
   "denominator_short": "Antibiotic items",
   "y_label": "Percentage of antibiotics commonly used for UTIs prescribed as more than a 3 day quantity",
   "why_it_matters": [
-    "<a href='https://www.nice.org.uk/guidance/ng109/resources/visual-summary-pdf-6544021069'>NICE guidance on prescribing for lower urinary-tract infections</a> ",
-    "recommends a three day course of antibiotics for most women. ",
-    "Prescribing longer courses may be unnecessary, and also cost more. ",
+    "<a href='https://www.nice.org.uk/guidance/ng109/resources/visual-summary-pdf-6544021069'>NICE guidance on prescribing for lower urinary tract infections</a> ",
+    "recommends a three-day course of antibiotics for most women. ",
+    "Prescribing antibiotics for longer than necessary may increase the risk of adverse effects and contribute to the development of antimicrobial resistance. ",
     "There are however some groups, such as males and pregnant patients, where longer durations are recommended.</p>",
-    "<p> The antibiotics included in this measure are:",
+    "<p>The antibiotics included in this measure are:</p>",
     "<ul>",
-    "<li>Pivmecillinam 200mg tablets: 400mg immediately then 200mg three times daily for 3 days (quantity: 10 tablets)</li>",
+    "<li>Pivmecillinam 200mg tablets: 400mg immediately then 200mg three times daily for 3 days in total (quantity: 10 tablets)</li>",
     "<li>Trimethoprim 200mg tablets: 200mg twice daily for 3 days (quantity: 6 tablets)</li>",
     "<li>Nitrofurantoin 50mg capsules or tablets: 50mg four times daily for 3 days (quantity: 12 tablets)</li>",
     "<li>Nitrofurantoin 100mg modified-release capsules: 100mg twice daily for 3 days (quantity: 6 tablets)</li>",
-    "<li>Fosfomycin 3g granules sachet: 3g sachet as a single dose (quantity: 1 sachet)</li></p>"
-  
+    "<li>Fosfomycin 3g granules sachet: 3g sachet as a single dose (quantity: 1 sachet)</li>",
+    "</ul>"
   ],
   "tags": [
     "antimicrobial",
@@ -56,11 +56,29 @@
     "bnf_code LIKE '0501070AE%AD' # Fosfomycin_Sachet 3g (brands and generic)"
   ],
   "no_analyse_url": true,
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by": "andrew.brown@phc.ox.ac.uk",
-  "date_reviewed": "2024-02-12",
-  "next_review": "2026-02-12",
+  "date_reviewed": "2026-12-29",
+  "next_review": "2029-02-29",
   "measure_complexity": "low",
   "measure_type": "bnf_code",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+    {
+      "date": "2016-04-20",
+      "description": "Created measure.",
+      "action_by": "richard.croker@phc.ox.ac.uk",
+      "checked_by": "sebastian.bacon@phc.ox.ac.uk"
+    },
+    {
+      "date": "2023-04-11",
+      "description": "Fosfomycin sachets included in the measure.",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-29",
+      "description": "Measure reviewed. Minor wording updates.",
+      "action_by": "christopher.wood@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+    }
+  ]
 }
