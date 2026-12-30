@@ -27,7 +27,7 @@ charset-normalizer==3.5.3
     # via requests
 contourpy==1.4.0
     # via matplotlib
-coverage==7.18.0
+coverage==7.18.1
     # via -r requirements.in
 crispy-bootstrap3==2024.1
     # via -r requirements.in
@@ -173,7 +173,7 @@ idna==3.22
     #   pydata-google-auth
     #   requests
     #   trio
-invoke==3.0.3
+invoke==3.0.4
     # via paramiko
 jinja2==3.1.6
     # via -r requirements.in
@@ -200,7 +200,7 @@ more-itertools==11.2.1
     # via cssutils
 networkx==3.7
     # via -r requirements.in
-numpy==2.5.5
+numpy==2.6.0
     # via
     #   -r requirements.in
     #   contourpy

@@ -40,7 +40,7 @@ pycodestyle==2.15.0
     # via flake8
 pyflakes==4.1.0
     # via flake8
-python-discovery==1.9.15
+python-discovery==1.9.16
     # via virtualenv
 pytokens==0.4.1
     # via black
