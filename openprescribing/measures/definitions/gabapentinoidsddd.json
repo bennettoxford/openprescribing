@@ -9,8 +9,8 @@
     "potential for abuse with these drugs</a>, as well as a risk of respiratory depression with both <a href='https://www.gov.uk/drug-safety-update/pregabalin-lyrica-reports-of-severe-respiratory-depression' target='_Blank'>pregabalin</a> and ",
     "<a href='https://www.gov.uk/drug-safety-update/gabapentin-neurontin-risk-of-severe-respiratory-depression' target='_Blank'>gabapentin</a>.</p>",
     "<p>There appears to be no robust evidence for dose conversion between gabapentin and pregabalin. We have therefore chosen to use the <a href='https://www.who.int/medicines/regulation/medicines-safety/toolkit_ddd/en/' target='_Blank'>",
-    "Defined Daily Dose</a> (DDD) for this measure.  This is a similar dose ratio that <a href='https://www.ncbi.nlm.nih.gov/pubmed/20113408' target='_Blank'>",
-    "Toth described</a> in his paper on the substitution of gabapentin with pregabalin."
+    "Defined Daily Dose</a> (DDD) for this measure.  This is a similar to the 6:1 dose ratio that has become established in <a href='https://sps.nhs.uk/articles/switching-between-gabapentin-and-pregabalin-for-neuropathic-pain/' target='_Blank'>",
+    "local NHS guidance</a>."
   ],
   "numerator_short": "Gabapentin total DDD prescribed + pregabalin total DDD prescribed",
   "denominator_short": "1000 patients",
@@ -48,12 +48,24 @@
     "386845007)  --Gabapentin ing_code"
   ],
   "denominator_type": "list_size",
-  "authored_by": "richard.croker@phc.ox.ac.uk",
-  "checked_by":"andrew.brown@phc.ox.ac.uk",
-  "date_reviewed":"2025-05-13",
-  "next_review": "2026-05-13",
+  "date_reviewed":"2026-12-29",
+  "next_review": "2029-03-29",
   "measure_complexity":"medium",
   "measure_type": "dmd",
-  "radar_exclude": false
+  "radar_exclude": false,
+  "change_log": [
+    {
+    "date": "2019-06-25",
+    "description": "Created measure.",
+    "action_by": "richard.croker@phc.ox.ac.uk",
+    "checked_by": "brian.mackenna@phc.ox.ac.uk"
+    },
+    {
+      "date": "2026-12-21",
+      "description": "Checked measure, including URLs and guidance. Updated reference to more recent guidance from SPS",
+      "action_by": "caroline.acuda@phc.ox.ac.uk",
+      "checked_by": "richard.croker@phc.ox.ac.uk"
+      }
+    ]
 }
 
