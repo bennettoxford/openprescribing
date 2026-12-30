@@ -55,10 +55,10 @@
   "radar_exclude": false,
   "change_log": [
     {
-    "date": "2023-06-12",
+    "date": "2019-06-25",
     "description": "Created measure.",
     "action_by": "richard.croker@phc.ox.ac.uk",
-    "checked_by": "andrew.brown@phc.ox.ac.uk"
+    "checked_by": "brian.mackenna@phc.ox.ac.uk"
     },
     {
       "date": "2026-12-21",
