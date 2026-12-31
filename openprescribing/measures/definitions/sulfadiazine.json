@@ -28,7 +28,7 @@
     "denominator_type": "list_size",
     "no_analyse_url": true,
     "date_reviewed": "2026-12-29",
-    "next_review": "2029-02-29",
+    "next_review": "2029-02-28",
     "measure_complexity": "low",
     "radar_exclude": true,
     "change_log": [
